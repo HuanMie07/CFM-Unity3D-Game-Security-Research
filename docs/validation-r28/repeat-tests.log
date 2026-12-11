@@ -1,0 +1,246 @@
+Internal ctest changing into directory: /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/new-host
+Test project /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/new-host
+    Start  1: live_sampler_tests
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+    Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start  3: tracking_prediction_tests
+1/6 Test  #3: tracking_prediction_tests ........   Passed    0.00 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.26 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.26 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.30 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.32 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.36 sec
+    Start 26: ui_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test #26: ui_tests .........................   Passed    0.35 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.36 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.36 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.33 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.31 sec
+    Start 26: ui_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test #26: ui_tests .........................   Passed    0.34 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.34 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.33 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.31 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.32 sec
+    Start 26: ui_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test #26: ui_tests .........................   Passed    0.30 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.33 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.35 sec
+    Start 26: ui_tests
+    Test #26: ui_tests .........................   Passed    0.31 sec
+    Start 26: ui_tests
+2/6 Test #26: ui_tests .........................   Passed    0.32 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.03 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.03 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.02 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.03 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.03 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.03 sec
+    Start 33: config_tests
+    Test #33: config_tests .....................   Passed    0.03 sec
+    Start 33: config_tests
+3/6 Test #33: config_tests .....................   Passed    0.03 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.47 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.47 sec
+    Start  2: tracking_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.49 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.49 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.47 sec
+    Start  2: tracking_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.66 sec
+    Start  1: live_sampler_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.46 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #2: tracking_tests ...................   Passed    0.47 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.43 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.66 sec
+    Start  1: live_sampler_tests
+    Test  #2: tracking_tests ...................   Passed    0.49 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.47 sec
+    Start  2: tracking_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+    Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  2: tracking_tests
+4/6 Test  #2: tracking_tests ...................   Passed    0.48 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.66 sec
+    Start  1: live_sampler_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+    Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Start  7: runtime_diagnostics_tests
+5/6 Test  #7: runtime_diagnostics_tests ........   Passed    0.02 sec
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.68 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.66 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.66 sec
+    Start  1: live_sampler_tests
+    Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+    Start  1: live_sampler_tests
+6/6 Test  #1: live_sampler_tests ...............   Passed    1.67 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  33.36 sec

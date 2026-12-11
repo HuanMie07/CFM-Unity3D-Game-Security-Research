@@ -1,0 +1,30 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android
+[1/21] Building CXX object CMakeFiles/cfm_reader.dir/src/reader.cpp.o
+[2/21] Building CXX object CMakeFiles/cfm_core.dir/src/core.cpp.o
+[3/21] Building CXX object CMakeFiles/cfm_collision.dir/src/collision.cpp.o
+[4/21] Linking CXX static library libcfm_collision.a
+[5/21] Linking CXX static library libcfm_core.a
+[6/21] Building CXX object CMakeFiles/cfm_input.dir/src/input.cpp.o
+[7/21] Linking CXX static library libcfm_input.a
+[8/21] Building CXX object CMakeFiles/cfm_ui.dir/src/ui.cpp.o
+[9/21] Building CXX object CMakeFiles/cfm_reader.dir/src/physx_reader.cpp.o
+[10/21] Building CXX object CMakeFiles/cfm_ui.dir/src/ui_fonts.cpp.o
+[11/21] Building CXX object CMakeFiles/reader_benchmark.dir/tools/reader_benchmark.cpp.o
+[12/21] Linking CXX static library libcfm_ui.a
+[13/21] Building CXX object CMakeFiles/cfm_reader.dir/src/live_reader.cpp.o
+[14/21] Linking CXX static library libcfm_reader.a
+[15/21] Linking CXX executable reader_benchmark
+[16/21] Building CXX object CMakeFiles/cover_probe.dir/tools/cover_probe.cpp.o
+[17/21] Linking CXX executable cover_probe
+[18/21] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_input.cpp.o
+[19/21] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_ui_assets.cpp.o
+[20/21] Building CXX object CMakeFiles/cfm_overlay.dir/src/main.cpp.o
+[21/21] Linking CXX executable cfm_overlay
+
+Built native ARM64 executables:
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/cfm_overlay
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/driver_probe
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/reader_benchmark
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/cover_probe

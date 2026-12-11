@@ -1,0 +1,95 @@
+Start testing: Oct 14 00:57 CST
+----------------------------------------------------------
+1/6 Testing: gyro_tests
+1/6 Test: gyro_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host/gyro_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host
+"gyro_tests" start time: Oct 14 00:57 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"gyro_tests" end time: Oct 14 00:57 CST
+"gyro_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/6 Testing: driver_tests
+2/6 Test: driver_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host/driver_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host
+"driver_tests" start time: Oct 14 00:57 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"driver_tests" end time: Oct 14 00:57 CST
+"driver_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/6 Testing: core_tests
+3/6 Test: core_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host/core_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host
+"core_tests" start time: Oct 14 00:57 CST
+Output:
+----------------------------------------------------------
+core_tests: all checks passed
+<end of output>
+Test time =   1.21 sec
+----------------------------------------------------------
+Test Passed.
+"core_tests" end time: Oct 14 00:57 CST
+"core_tests" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/6 Testing: live_reader_tests
+4/6 Test: live_reader_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host/live_reader_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host
+"live_reader_tests" start time: Oct 14 00:57 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"live_reader_tests" end time: Oct 14 00:57 CST
+"live_reader_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/6 Testing: input_tests
+5/6 Test: input_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host/input_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host
+"input_tests" start time: Oct 14 00:57 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.43 sec
+----------------------------------------------------------
+Test Passed.
+"input_tests" end time: Oct 14 00:57 CST
+"input_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/6 Testing: ui_tests
+6/6 Test: ui_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host/ui_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-host
+"ui_tests" start time: Oct 14 00:57 CST
+Output:
+----------------------------------------------------------
+ui_tests: all checks passed
+<end of output>
+Test time =   0.58 sec
+----------------------------------------------------------
+Test Passed.
+"ui_tests" end time: Oct 14 00:57 CST
+"ui_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 14 00:57 CST

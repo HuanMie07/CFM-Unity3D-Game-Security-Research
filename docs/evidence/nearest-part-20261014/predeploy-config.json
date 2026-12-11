@@ -1,0 +1,33 @@
+{
+  "time": "2026-10-13T19:12:02.231563+00:00",
+  "source_log": "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/cover-20261014/run-cover-live.log",
+  "last_config_line": "draw_config boxes=1 top_lines=1 skeleton=1 health=1 armor=1 names=1 distances=1 count=1 free_for_all=0 aim_enabled=1 aim_part=chest aim_trigger=scope-or-fire aim_priority=crosshair cover_check=1 aim_radius=500 aim_max_distance=300 aim_speed=200 sensitivity=32 multiplier=0.934467 auto_orientation=1 rotation=1 invert_x=0 invert_y=0 swap_xy=0 show_radius=1",
+  "config": {
+    "boxes": "1",
+    "top_lines": "1",
+    "skeleton": "1",
+    "health": "1",
+    "armor": "1",
+    "names": "1",
+    "distances": "1",
+    "count": "1",
+    "free_for_all": "0",
+    "aim_enabled": "1",
+    "aim_part": "chest",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "cover_check": "1",
+    "aim_radius": "500",
+    "aim_max_distance": "300",
+    "aim_speed": "200",
+    "sensitivity": "32",
+    "multiplier": "0.934467",
+    "auto_orientation": "1",
+    "rotation": "1",
+    "invert_x": "0",
+    "invert_y": "0",
+    "swap_xy": "0",
+    "show_radius": "1"
+  },
+  "binary_sha256": "c22d0aae4ca2d253a4721d6fc7689d0783ded90de665374affdc5eda189145c8"
+}

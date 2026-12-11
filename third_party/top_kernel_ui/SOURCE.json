@@ -1,0 +1,73 @@
+[
+  {
+    "source": "include/Android_draw/ui/ui_anim.h",
+    "destination": "third_party/top_kernel_ui/include/ui/ui_anim.h",
+    "source_sha256": "9a57439b87738d4e3fb3fe714db6bd4c6c4bc3f153f871865f20270a90e5787f"
+  },
+  {
+    "source": "src/Android_draw/ui/ui_anim.cpp",
+    "destination": "third_party/top_kernel_ui/src/ui_anim.cpp",
+    "source_sha256": "305ef3eab8defd3a78ebae29d74888189c194707121387018edf215f04e04f2e"
+  },
+  {
+    "source": "include/Android_draw/ui/ui_theme.h",
+    "destination": "third_party/top_kernel_ui/include/ui/ui_theme.h",
+    "source_sha256": "334e21fc22dd9ab91f0e9e49f6dfc17d8f6627072dd7836ba44dce8e4d7872ca"
+  },
+  {
+    "source": "src/Android_draw/ui/ui_theme.cpp",
+    "destination": "third_party/top_kernel_ui/src/ui_theme.cpp",
+    "source_sha256": "3b71f9571285d1c6adcda4831bed6ebbaec83eb45b9cb5ce1060bb0404ac8145"
+  },
+  {
+    "source": "include/Android_draw/ui/ui_md3.h",
+    "destination": "third_party/top_kernel_ui/include/ui/ui_md3.h",
+    "source_sha256": "aa1e3b26734c6db7b0ae1992a372c9c295226ab0f8f29ec6949e218484f9d2c6"
+  },
+  {
+    "source": "src/Android_draw/ui/ui_md3.cpp",
+    "destination": "third_party/top_kernel_ui/src/ui_md3.cpp",
+    "source_sha256": "52ec98c9e21b47208ca876e62a203384e32f8498a73766649bb823c8e45eb83a",
+    "adaptation": "ScrollArea clips ImGui hit testing together with draw commands; startup animation is not included"
+  },
+  {
+    "source": "include/ImGui/My_font/zh_Font.h",
+    "destination": "third_party/top_kernel_ui/fonts/zh_Font.h",
+    "source_sha256": "2e7da12089a19774a721b5af68cbdb5125252d09fcfc0d4e824928d76e8ba2cb"
+  },
+  {
+    "source": "include/ImGui/My_font/fontawesome-brands.h",
+    "destination": "third_party/top_kernel_ui/fonts/fontawesome-brands.h",
+    "source_sha256": "adad6fb20869ae730fabd6ce414d9f3bc82bb3a06025e3fd7141b3f4d9ba2037"
+  },
+  {
+    "source": "include/ImGui/My_font/fontawesome-regular.h",
+    "destination": "third_party/top_kernel_ui/fonts/fontawesome-regular.h",
+    "source_sha256": "5a54ff6b86c5446e1b7c2c04264e241ec15e3ade69a032a0c843db35e408c38e"
+  },
+  {
+    "source": "include/ImGui/My_font/fontawesome-solid.h",
+    "destination": "third_party/top_kernel_ui/fonts/fontawesome-solid.h",
+    "source_sha256": "70b4e733e43371b95ce3575c1c51b5553c250130604dd869bd4a7704c6188ad5"
+  },
+  {
+    "source": "include/ImGui/My_font/gui_icon.h",
+    "destination": "third_party/top_kernel_ui/fonts/gui_icon.h",
+    "source_sha256": "d0ee36729ab8dee432ddd77f45095d33ca71b7b05c47f7522bd3a11aa37193ce"
+  },
+  {
+    "source": "include/Android_draw/top_brand_icon.h",
+    "destination": "third_party/top_kernel_ui/assets/top_brand_icon.h",
+    "source_sha256": "21b1079779e605caf733cdf95e7b3e3a398b54f04f7fb5f114157ea36248ea74"
+  },
+  {
+    "source": "include/My_Utils/stb_image.h",
+    "destination": "third_party/top_kernel_ui/include/stb_image.h",
+    "source_sha256": "4d70cc3d0f53a5a9bf5fb646bdf0496a56da54adf7d7f4cf4ff2cb32dc96a348"
+  },
+  {
+    "source": "src/My_Utils/stb_image.cpp",
+    "destination": "third_party/top_kernel_ui/src/stb_image.cpp",
+    "source_sha256": "3d306f42e83045b92d0e59a9ca0bf043f4e117809dce310ab832339e643bc6fc"
+  }
+]

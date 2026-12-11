@@ -1,0 +1,15 @@
+CFM Native Overlay | CF 1.0.580.880 ARM64
+  cfm_overlay --demo [--seconds 10]
+  cfm_overlay --live --pid PID [--aim off|head|chest|abdomen|nearest]
+  --read-backend rt|proc (--live only; default: rt)
+  cfm_overlay --inspect --pid PID [--seconds 10]
+  --fps N (30..240; default: device maximum)
+  --radius PX --max-distance N --speed N --sensitivity N --multiplier N
+  --trigger always|fire|scope|scope-or-fire --priority crosshair|distance
+  --no-skeleton --no-boxes --no-top-lines --no-health --no-armor
+  --no-names --no-distances --no-count --free-for-all --menu --show-radius --cover-check
+  Volume up: open menu; volume down: close menu.
+Live uses RT-hook 601/603/608; --read-backend proc uses read-only memory with RT-hook 608.
+Inspect uses read-only /proc/PID/mem and never outputs gyro.
+Demo has synthetic figures and never communicates with RT-hook.
+Stop with SIGINT/SIGTERM. Aim defaults to off and pauses while the menu is open.

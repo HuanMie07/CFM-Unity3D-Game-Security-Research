@@ -1,0 +1,34 @@
+Consolidate compiler generated dependencies of target cfm_launcher
+[  3%] Built target p256m
+[  3%] Built target everest
+[  5%] Built target cfm_launcher
+[  5%] Built target cfm_driver
+[  6%] Built target cfm_gyro
+[  7%] Built target cfm_collision
+[ 10%] Built target cfm_imgui
+[ 11%] Built target cfm_input
+[ 12%] Built target gyro_tests
+[ 13%] Built target driver_probe
+Consolidate compiler generated dependencies of target launcher_tests
+[ 15%] Built target driver_tests
+[ 16%] Built target launcher_tests
+[ 17%] Built target cfm_core
+[ 18%] Built target input_tests
+[ 64%] Built target mbedcrypto
+[ 68%] Built target cfm_reader
+[ 68%] Built target cfm_config
+[ 69%] Built target cover_tests
+[ 75%] Built target mbedx509
+[ 77%] Built target reader_benchmark
+[ 79%] Built target cfm_ui
+[ 80%] Built target cover_probe
+[ 81%] Built target core_tests
+[ 82%] Built target physx_reader_tests
+[ 83%] Built target live_reader_tests
+[ 84%] Built target config_tests
+[ 96%] Built target ui_tests
+[ 96%] Built target mbedtls
+[ 98%] Built target cfm_auth
+Consolidate compiler generated dependencies of target auth_tests
+[ 99%] Built target auth_probe
+[100%] Built target auth_tests

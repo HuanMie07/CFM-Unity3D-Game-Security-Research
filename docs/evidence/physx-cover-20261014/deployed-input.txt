@@ -1,0 +1,983 @@
+6929
+18320
+INPUT MANAGER (dumpsys input)
+
+Input properties:
+  velocitytracker_strategy (flag value) = default
+
+Input Manager State:
+  Display not interactive: {}
+  System UI Lights Out: true
+  Pointer Speed: 0
+  Display with Mouse Scaling Disabled: {}
+  Pointer Gestures Enabled: true
+  Pointer Capture: Disabled, seq=0
+  tpTapToClickEnabled: true
+  tpTapToWakeUpEnabled: false
+  tpTwoFingerTapEuqRightClickEnabled: true
+  tpTwoFingerSwipeToBackEnabled: true
+  tpTwoFingerSwipeToNtfyEnabled: true
+  specialTextAppModeEnabled: false
+  mProjectionMode: false
+  KbDeviceId: -2
+  KbEnable: true
+
+Event Hub State:
+  BuiltInKeyboardId: -2
+  Devices:
+    1: sun-qrd-sku2-snd-card Button Jack
+      Classes: KEYBOARD
+      Path: /dev/input/event9
+      Enabled: true
+      Descriptor: f684eb0d841f1468f2e5993341e8fda586eccbd6
+      Location: ALSA
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: <none>
+      KeyState (pressed): <none>
+    2: sun-qrd-sku2-snd-card Headset Jack
+      Classes: SWITCH
+      Path: /dev/input/event8
+      Enabled: true
+      Descriptor: 4c4441e437473406e29d9a9173c6beb9819f4344
+      Location: ALSA
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: 
+      KeyCharacterMapFile: 
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: <none>
+      SwState (pressed): <none>
+    3: double-headset-input
+      Classes: KEYBOARD
+      Path: /dev/input/event7
+      Enabled: true
+      Descriptor: 993f16f1dc0238ff04f509727d8cb02f98960858
+      Location: 
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/virtual
+      KeyState (pressed): <none>
+    5: NVTCapacitiveTouchScreen
+      Classes: KEYBOARD | TOUCH | TOUCH_MT
+      Path: /dev/input/event5
+      Enabled: true
+      Descriptor: 4d66f665abaf83d5d35852472ba90bd54ccd79ae
+      Location: input/ts
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x001c, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/virtual
+      KeyState (pressed): BTN_TOUCH
+      AbsState: ABS_MT_SLOT=0, ABS_MT_TOUCH_MAJOR=0, ABS_MT_POSITION_X=7719, ABS_MT_POSITION_Y=7337, ABS_MT_TRACKING_ID=-1, ABS_MT_PRESSURE=0
+    6: aw-haptic-hv
+      Classes: VIBRATOR | LIGHT
+      Path: /dev/input/event4
+      Enabled: true
+      Descriptor: c6dc384ec222dab48f056829da5b9f71a9e9f07e
+      Location: 
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: 
+      KeyCharacterMapFile: 
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a98000.i2c/i2c-2/2-005b
+    7: pmic_resin
+      Classes: KEYBOARD
+      Path: /dev/input/event3
+      Enabled: true
+      Descriptor: 653e1ca6257fe659881d6f71b799cb02b0d69ace
+      Location: pmic_resin/input0
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+      KeyState (pressed): <none>
+    8: pmic_pwrkey
+      Classes: KEYBOARD
+      Path: /dev/input/event2
+      Enabled: true
+      Descriptor: 39f0cc2fda6f8287fd99ffa0db53ae80f4837e18
+      Location: pmic_pwrkey/input0
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+      KeyState (pressed): <none>
+    9: aw-haptic-hv
+      Classes: VIBRATOR | LIGHT
+      Path: /dev/input/event1
+      Enabled: true
+      Descriptor: cf8cf66be94d5cba83ba3f82a15df0cd6f33896f
+      Location: 
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: 
+      KeyCharacterMapFile: 
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a98000.i2c/i2c-2/2-005a
+    10: gpio-keys
+      Classes: KEYBOARD
+      Path: /dev/input/event0
+      Enabled: true
+      Descriptor: 485d69228e24f5e46da1598745890b214130dbc4
+      Location: gpio-keys/input0
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x0019, vendor=0x0001, product=0x0001, version=0x0100, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/gpio-keys.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/platform/soc/soc:gpio_keys
+      KeyState (pressed): <none>
+    4: NVTCapacitivePen
+      Classes: KEYBOARD | TOUCH
+      Path: /dev/input/event6
+      Enabled: true
+      Descriptor: ce714a00ec716489a39e1e79bcbb287e4b537c30
+      Location: input/pen
+      ControllerNumber: 0
+      UniqueId: 
+      Identifier: bus=0x001c, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: /sys/devices/virtual
+      KeyState (pressed): <none>
+      AbsState: ABS_X=0, ABS_Y=0, ABS_PRESSURE=0, ABS_DISTANCE=0, ABS_TILT_X=0, ABS_TILT_Y=0
+    -1: Virtual
+      Classes: KEYBOARD | ALPHAKEY | DPAD | VIRTUAL
+      Path: <virtual>
+      Enabled: true
+      Descriptor: a718a782d34bc767f4689c232d64d527998ea7fd
+      Location: 
+      ControllerNumber: 0
+      UniqueId: <virtual>
+      Identifier: bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      KeyCharacterMapFile: /system/usr/keychars/Virtual.kcm
+      ConfigurationFile: 
+      VideoDevice: <none>
+      SysfsDevicePath: <none>
+  Unattached video devices:
+    <none>
+
+Input Reader State (Nums of device: 8):
+  Device 8: sun-qrd-sku2-snd-card Headset Jack
+    EventHub Devices: [ 2 1 ] 
+    Generation: 50
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     <none>
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+    Switch Input Mapper:
+      SwitchValues: 0
+  Device 7: NVTCapacitivePen
+    EventHub Devices: [ 4 ] 
+    Generation: 58
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     /sys/devices/virtual
+    HasMic:     false
+    Sources: KEYBOARD | TOUCHSCREEN | STYLUS
+    KeyboardType: 1
+    ControllerNum: 0
+    Motion Ranges:
+      X: source=TOUCHSCREEN | STYLUS, min=0.000, max=3039.900, flat=0.000, fuzz=0.000, resolution=0.000
+      Y: source=TOUCHSCREEN | STYLUS, min=0.000, max=1903.900, flat=0.000, fuzz=0.000, resolution=0.000
+      PRESSURE: source=TOUCHSCREEN | STYLUS, min=0.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      ORIENTATION: source=TOUCHSCREEN | STYLUS, min=-3.142, max=3.142, flat=0.000, fuzz=0.000, resolution=0.000
+      DISTANCE: source=TOUCHSCREEN | STYLUS, min=0.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      TILT: source=TOUCHSCREEN | STYLUS, min=0.000, max=1.571, flat=0.000, fuzz=0.000, resolution=0.000
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+    Touch Input Mapper (mode - DIRECT):
+      Parameters:
+        GestureMode: MULTI_TOUCH
+        DeviceType: TOUCH_SCREEN
+        AssociatedDisplay: hasAssociatedDisplay=true, isExternal=false, displayId=''
+        OrientationAware: true
+        Orientation: Rotation0
+        UsiVersion: <not set>
+        EnableForInactiveViewport: false
+      Raw Touch Axes:
+        X: min=0, max=19040, flat=0, fuzz=0, resolution=0
+        Y: min=0, max=30400, flat=0, fuzz=0, resolution=0
+        Pressure: min=0, max=4095, flat=0, fuzz=0, resolution=0
+        TouchMajor: unknown range
+        TouchMinor: unknown range
+        ToolMajor: unknown range
+        ToolMinor: unknown range
+        Orientation: unknown range
+        Distance: min=0, max=1, flat=0, fuzz=0, resolution=0
+        TiltX: min=-60, max=60, flat=0, fuzz=0, resolution=0
+        TiltY: min=-60, max=60, flat=0, fuzz=0, resolution=0
+        TrackingId: unknown range
+        Slot: unknown range
+      Calibration:
+        touch.size.calibration: NONE
+        touch.pressure.calibration: physical
+        touch.orientation.calibration: none
+        touch.distance.calibration: scaled
+      Affine Transformation:
+        X scale: 1.000
+        X ymix: 0.000
+        X offset: 0.000
+        Y xmix: 0.000
+        Y scale: 1.000
+        Y offset: 0.000
+      Viewport INTERNAL: displayId=0, uniqueId=local:4630946261688083603, port=147, orientation=1, logicalFrame=[0, 0, 3040, 1904], physicalFrame=[0, 0, 3040, 1904], deviceSize=[3040, 1904], isActive=[1]
+      DisplayBounds: 1904x3040
+      PhysicalFrameInRotatedDisplay: Rect{0, 0, 3040, 1904}
+      InputDeviceOrientation: Rotation0
+      Translation and Scaling Factors:
+        RawToDisplay Transform: (ROT_0) (SCALE TRANSLATE)
+            0.1000  0.0000  0.1000
+            0.0000  0.1000  0.0000
+            0.0000  0.0000  1.0000
+        RawRotation Transform: (ROT_0) (IDENTITY)
+        OrientedXPrecision: 10.001
+        OrientedYPrecision: 10.000
+        GeometricScale: 0.100
+        PressureScale: 0.000
+        SizeScale: 0.000
+        OrientationScale: 0.000
+        DistanceScale: 1.000
+        HaveTilt: true
+        TiltXCenter: 0.000
+        TiltXScale: 0.017
+        TiltYCenter: 0.000
+        TiltYScale: 0.017
+      Last Raw Button State: 0x00000000
+      Last Raw Touch:
+        When: -9223372036854775808
+        Read time: 0
+        Button state: 0x00000000
+        Raw pointer data:
+          0 pointers:
+          ID bits: hovering = 0x00000000, touching = 0x00000000, canceled = 0x00000000
+      Last Cooked Button State: 0x00000000
+      Last Cooked Touch: pointerCount=0
+      Stylus Fusion:
+        ExternalStylusPresence: NONE
+        Fused External Stylus Pointer ID: <not set>
+        External Stylus Data Timeout: 9223372036854775807
+        External Stylus Buttons Applied: 0x00000000
+      External Stylus State:
+        When: 0
+        Pressure: <not set>
+        Button State: 0x00000000
+        Tool Type: UNKNOWN
+  Device 5: pmic_resin
+    EventHub Devices: [ 7 ] 
+    Generation: 54
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  Device 4: pmic_pwrkey
+    EventHub Devices: [ 8 ] 
+    Generation: 55
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  Device 2: gpio-keys
+    EventHub Devices: [ 10 ] 
+    Generation: 57
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     /sys/devices/platform/soc/soc:gpio_keys
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  Device 6: NVTCapacitiveTouchScreen
+    EventHub Devices: [ 5 ] 
+    Generation: 52
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     /sys/devices/virtual
+    HasMic:     false
+    Sources: KEYBOARD | TOUCHSCREEN
+    KeyboardType: 1
+    ControllerNum: 0
+    Motion Ranges:
+      X: source=TOUCHSCREEN, min=0.000, max=3039.900, flat=0.000, fuzz=0.000, resolution=0.000
+      Y: source=TOUCHSCREEN, min=0.000, max=1903.900, flat=0.000, fuzz=0.000, resolution=0.000
+      PRESSURE: source=TOUCHSCREEN, min=0.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      SIZE: source=TOUCHSCREEN, min=0.000, max=1.000, flat=0.000, fuzz=0.000, resolution=0.000
+      TOUCH_MAJOR: source=TOUCHSCREEN, min=0.000, max=3587.034, flat=0.000, fuzz=0.000, resolution=0.000
+      TOUCH_MINOR: source=TOUCHSCREEN, min=0.000, max=3587.034, flat=0.000, fuzz=0.000, resolution=0.000
+      TOOL_MAJOR: source=TOUCHSCREEN, min=0.000, max=3587.034, flat=0.000, fuzz=0.000, resolution=0.000
+      TOOL_MINOR: source=TOUCHSCREEN, min=0.000, max=3587.034, flat=0.000, fuzz=0.000, resolution=0.000
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+    Touch Input Mapper (mode - DIRECT):
+      Parameters:
+        GestureMode: MULTI_TOUCH
+        DeviceType: TOUCH_SCREEN
+        AssociatedDisplay: hasAssociatedDisplay=true, isExternal=false, displayId=''
+        OrientationAware: true
+        Orientation: Rotation0
+        UsiVersion: <not set>
+        EnableForInactiveViewport: false
+      Raw Touch Axes:
+        X: min=0, max=19040, flat=0, fuzz=0, resolution=0
+        Y: min=0, max=30400, flat=0, fuzz=0, resolution=0
+        Pressure: min=0, max=1, flat=0, fuzz=0, resolution=0
+        TouchMajor: min=0, max=255, flat=0, fuzz=0, resolution=0
+        TouchMinor: unknown range
+        ToolMajor: unknown range
+        ToolMinor: unknown range
+        Orientation: unknown range
+        Distance: unknown range
+        TiltX: unknown range
+        TiltY: unknown range
+        TrackingId: min=0, max=65535, flat=0, fuzz=0, resolution=0
+        Slot: min=0, max=9, flat=0, fuzz=0, resolution=0
+      Calibration:
+        touch.size.calibration: GEOMETRIC
+        touch.pressure.calibration: physical
+        touch.orientation.calibration: none
+        touch.distance.calibration: none
+      Affine Transformation:
+        X scale: 1.000
+        X ymix: 0.000
+        X offset: 0.000
+        Y xmix: 0.000
+        Y scale: 1.000
+        Y offset: 0.000
+      Viewport INTERNAL: displayId=0, uniqueId=local:4630946261688083603, port=147, orientation=1, logicalFrame=[0, 0, 3040, 1904], physicalFrame=[0, 0, 3040, 1904], deviceSize=[3040, 1904], isActive=[1]
+      DisplayBounds: 1904x3040
+      PhysicalFrameInRotatedDisplay: Rect{0, 0, 3040, 1904}
+      InputDeviceOrientation: Rotation0
+      Translation and Scaling Factors:
+        RawToDisplay Transform: (ROT_0) (SCALE TRANSLATE)
+            0.1000  0.0000  0.1000
+            0.0000  0.1000  0.0000
+            0.0000  0.0000  1.0000
+        RawRotation Transform: (ROT_0) (IDENTITY)
+        OrientedXPrecision: 10.001
+        OrientedYPrecision: 10.000
+        GeometricScale: 0.100
+        PressureScale: 1.000
+        SizeScale: 0.004
+        OrientationScale: 0.000
+        DistanceScale: 0.000
+        HaveTilt: false
+        TiltXCenter: 0.000
+        TiltXScale: 0.000
+        TiltYCenter: 0.000
+        TiltYScale: 0.000
+      Last Raw Button State: 0x00000000
+      Last Raw Touch:
+        When: 5180669099000
+        Read time: 5180669113127
+        Button state: 0x00000000
+        Raw pointer data:
+          1 pointers:
+            [0]: id=0, x=7719, y=7337, pressure=1, touchMajor=10, touchMinor=10, toolMajor=0, toolMinor=0, orientation=0, tiltX=0, tiltY=0, distance=0, toolType=FINGER, isHovering=0
+          ID bits: hovering = 0x00000000, touching = 0x80000000, canceled = 0x00000000
+      Last Cooked Button State: 0x00000000
+      Last Cooked Touch: pointerCount=1
+        [0]: id=0, x=771.959, y=733.676, dx=0.000, dy=0.000, pressure=1.000, touchMajor=1.000, touchMinor=1.000, toolMajor=1.000, toolMinor=1.000, orientation=0.000, tilt=0.000, distance=0.000, toolType=FINGER, isHovering=false
+      Stylus Fusion:
+        ExternalStylusPresence: NONE
+        Fused External Stylus Pointer ID: <not set>
+        External Stylus Data Timeout: 9223372036854775807
+        External Stylus Buttons Applied: 0x00000000
+      External Stylus State:
+        When: 0
+        Pressure: <not set>
+        Button State: 0x00000000
+        Tool Type: UNKNOWN
+  Device 3: aw-haptic-hv
+    EventHub Devices: [ 9 6 3 ] 
+    Generation: 56
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a98000.i2c/i2c-2/2-005a
+    HasMic:     false
+    Sources: KEYBOARD
+    KeyboardType: 1
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+    Vibrator Input Mapper:
+      Vibrating: false
+    Vibrator Input Mapper:
+      Vibrating: false
+    Input Controller:
+      Lights:
+        Id: 1        Name: vibrator_r        Type: INPUT        Capability flags: BRIGHTNESS        Color: 0x0
+      RawLights:
+        Id:	 Name:	 Flags:	 Max brightness:	 Brightness
+        1        vibrator_r        BRIGHTNESS | MAX_BRIGHTNESS        255        -1
+  Device -1: Virtual
+    EventHub Devices: [ -1 ] 
+    Generation: 59
+    IsExternal: false
+    IsWaking: false
+    KBEnable: true
+    KBID: -2
+    isEnabled: 1
+    AssociatedDisplayPort: <none>
+    AssociatedDisplayUniqueIdByPort: <none>
+    AssociatedDisplayUniqueIdByDescriptor: <none>
+    SysfsRootPath:     <none>
+    HasMic:     false
+    Sources: KEYBOARD | DPAD
+    KeyboardType: 2
+    ControllerNum: 0
+    Keyboard Input Mapper:
+      Parameters:
+        OrientationAware: false
+        HandlesKeyRepeat: false
+      Orientation: Rotation0
+      KeyDowns: 0 keys currently down
+      MetaState: 0x0
+      KeyboardLayoutInfo: <not set>
+  NextTimeout: 9223372036854775807
+  Configuration:
+    ExcludedDeviceNames: [qti-haptics, qcom-hv-haptics]
+    VirtualKeyQuietTime: 0.0ms
+    PointerVelocityControlParameters: scale=1.000, lowThreshold=500.000, highThreshold=3000.000, acceleration=3.000
+    WheelVelocityControlParameters: scale=1.000, lowThreshold=15.000, highThreshold=50.000, acceleration=4.000
+    PointerGesture:
+      Enabled: true
+      QuietInterval: 100.0ms
+      DragMinSwitchSpeed: 50.0px/s
+      TapInterval: 150.0ms
+      TapDragInterval: 300.0ms
+      TapSlop: 20.0px
+      MultitouchSettleInterval: 100.0ms
+      MultitouchMinDistance: 15.0px
+      SwipeTransitionAngleCosine: 0.3
+      SwipeMaxWidthRatio: 0.2
+      MovementSpeedRatio: 0.8
+      ZoomSpeedRatio: 0.3
+      Viewports:
+        Viewport INTERNAL: displayId=0, uniqueId=local:4630946261688083603, port=147, orientation=1, logicalFrame=[0, 0, 3040, 1904], physicalFrame=[0, 0, 3040, 1904], deviceSize=[3040, 1904], isActive=[1]
+
+UnwantedInteractionBlocker:
+  mPreferStylusOverTouchBlocker:
+    mActiveStyli: {}
+    mLastTouchEvents: 
+    mDevicesWithMixedToolType: {}
+    mCanceledDevices: {}
+  mEnablePalmRejection: 0
+  isPalmRejectionEnabled (flag value): 0
+  mPalmRejectors: None
+
+PointerChoreographer:
+  Show Touches Enabled: false
+  Stylus PointerIcon Enabled: true
+  Accessibility Pointer Motion Filter Enabled: false
+  MousePointerControllers:
+DefaultMouseDisplayId: 0
+  TouchPointerControllers:
+  StylusPointerControllers:
+  DrawingTabletControllers:
+  DisplayTopologyGraph:
+    PrimaryDisplayId: -1
+    TopologyGraph:
+    
+    DisplaysDensity:
+    
+
+
+Input Processor State:
+  Motion Classifier:
+    <nullptr>
+
+InputDeviceMetricsCollector:
+  Logged device IDs: {2, 3, 4, 5, 6, 7, 8}
+  Devices with active usage sessions: {2, 6}
+
+InputFilter:
+
+Input Dispatcher State:
+  DispatchEnabled: true
+  DispatchFrozen: false
+  InputFilterEnabled: false
+  FocusedDisplayId: 0
+  FocusedApplications:
+    displayId=0, name='ActivityRecord{195818520 u0 com.tencent.tmgp.cf/.AFMainActivity t8, isEmbedded=false}', dispatchingTimeout=5000ms
+  FocusedWindows:
+    displayId=0, name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity'
+  FocusRequests:
+    displayId=0, name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity' result='OK'
+  Pointer Capture Requested: false
+  Current Window with Pointer Capture: None
+  TouchStatesByDisplay:
+    0 :     Windows:
+        0 : name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity', targetFlags=FOREGROUND | SPLIT | WINDOW_IS_PARTIALLY_OBSCURED, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER)], downTimeInTarget=5179442846000, hoveringPointers=[], pilferingPointerIds=<none>]
+        1 : name='[Gesture Monitor] GameHelperMonitorInput', targetFlags=SPLIT, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER)], downTimeInTarget=5179442846000, hoveringPointers=[], pilferingPointerIds=<none>]
+        2 : name='[Gesture Monitor] swipe-up', targetFlags=SPLIT, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER)], downTimeInTarget=5179442846000, hoveringPointers=[], pilferingPointerIds=<none>]
+        3 : name='[Gesture Monitor] edge-swipe', targetFlags=SPLIT, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER)], downTimeInTarget=5179442846000, hoveringPointers=[], pilferingPointerIds=<none>]
+  CursorStatesByDisplay: <no displays touched by cursor>
+  Display: 0
+    logicalSize=3040x1904
+        transform (ROT_270) (ROTATE TRANSLATE)
+            0.0000  1.0000  0.0000
+            -1.0000  0.0000  1904.0000
+            0.0000  0.0000  1.0000
+    Windows:
+      0: name=abdcb5c ScreenDecorHwcOverlay, id=78, displayId=0, inputConfig=NOT_FOCUSABLE | NOT_TOUCHABLE | TRUSTED_OVERLAY | SLIPPERY, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=3274, ownerUid=10191, dispatchingTimeout=5000ms, token=0xb400007dfb7c0f90, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      1: name=[BBQ] CFM Native Overlay#492#493, id=493, displayId=0, inputConfig=NO_INPUT_CHANNEL | TRUSTED_OVERLAY, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=18320, ownerUid=0, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      2: name=Embedded{}, id=55, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | TRUSTED_OVERLAY, alpha=1, frame=[0,0][1904,3040], globalScale=0, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1904,3040], ownerPid=2828, ownerUid=1000, dispatchingTimeout=5000ms, token=0xb400007dfb82c090, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      3: name=[Gesture Monitor] GameHelperMonitorInput, id=251, displayId=0, inputConfig=NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY, alpha=1, frame=[1904,0][1904,0], globalScale=1, applicationInfo.name=[Gesture Monitor] GameHelperMonitorInput, applicationInfo.token=<null>, touchableRegion=[-17136,-30400][20944,30400], ownerPid=6961, ownerUid=10118, dispatchingTimeout=5000ms, token=0xb400007dfb799390, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      4: name=[Gesture Monitor] swipe-up, id=91, displayId=0, inputConfig=NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY, alpha=1, frame=[1904,0][1904,0], globalScale=1, applicationInfo.name=[Gesture Monitor] swipe-up, applicationInfo.token=<null>, touchableRegion=[-17136,-30400][20944,30400], ownerPid=3682, ownerUid=10122, dispatchingTimeout=5000ms, token=0xb400007dfb796690, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      5: name=[Gesture Monitor] edge-swipe, id=80, displayId=0, inputConfig=NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY, alpha=1, frame=[1904,0][1904,0], globalScale=1, applicationInfo.name=[Gesture Monitor] edge-swipe, applicationInfo.token=<null>, touchableRegion=[-17136,-30400][20944,30400], ownerPid=3274, ownerUid=10191, dispatchingTimeout=5000ms, token=0xb400007dfb7c2390, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      6: name=44c4ea3 Taskbar, id=102, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | TRUSTED_OVERLAY | WATCH_OUTSIDE_TOUCH | SLIPPERY, alpha=1, frame=[-33,0][489,3040], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[-33,138][0,2902], ownerPid=3682, ownerUid=10122, dispatchingTimeout=5000ms, token=0xb400007dfb7b8010, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  489.0000
+          0.0000  0.0000  1.0000
+      7: name=6e299e1 StatusBar, id=94, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | TRUSTED_OVERLAY, alpha=1, frame=[1904,0][2011,3040], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[1904,0][2011,3040], ownerPid=3274, ownerUid=10191, dispatchingTimeout=5000ms, token=0xb400007dfb7d2350, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  2011.0000
+          0.0000  0.0000  1.0000
+      8: name=80a28b6 com.zui.game.service, id=257, displayId=0, inputConfig=NOT_FOCUSABLE, alpha=1, frame=[932,0][1108,82], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[932,0][1108,82], ownerPid=6961, ownerUid=10118, dispatchingTimeout=5000ms, token=0xb400007dfb7ac6d0, touchOcclusionMode=USE_OPACITY
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1108.0000
+          0.0000  0.0000  1.0000
+      9: name=Embedded{Caption of Task=8}, id=318, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | TRUSTED_OVERLAY, alpha=1, frame=[1797,1451][1904,1589], globalScale=0, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[1797,1451][1904,1589], ownerPid=3274, ownerUid=10191, dispatchingTimeout=5000ms, token=0xb400007dfb79a310, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  -1451.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      10: name=252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity, id=306, displayId=0, inputConfig=0x0, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=ActivityRecord{195818520 u0 com.tencent.tmgp.cf/.AFMainActivity t8, isEmbedded=false}, applicationInfo.token=0xb400007cdb80aed0, touchableRegion=[0,0][1904,3040], ownerPid=6929, ownerUid=10280, dispatchingTimeout=5000ms, token=0xb400007dfb832390, touchOcclusionMode=BLOCK_UNTRUSTED, canOccludePresentation
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      11: name=4972c68 SurfaceView[com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity](BLAST)#311, id=311, displayId=0, inputConfig=NO_INPUT_CHANNEL, alpha=1, frame=[1103,0][1904,1280], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=6929, ownerUid=10280, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED, canOccludePresentation
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      12: name=Background for 4972c68 SurfaceView[com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity]#312, id=312, displayId=0, inputConfig=NO_INPUT_CHANNEL, alpha=1, frame=[1904,0][1904,0], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=6929, ownerUid=10280, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED, canOccludePresentation
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      13: name=f266e71 ActivityRecordInputSink com.tencent.tmgp.cf/.AFMainActivity, id=188, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=1, frame=[1904,0][1904,0], globalScale=0, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[-17136,-30400][20944,30400], ownerPid=2828, ownerUid=1000, dispatchingTimeout=0ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      14: name=recents_animation_input_consumer, id=97, displayId=0, inputConfig=NOT_VISIBLE | TRUSTED_OVERLAY, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=recents_animation_input_consumer, applicationInfo.token=0xb400007cdb760110, touchableRegion=[0,0][1904,3040], ownerPid=2828, ownerUid=1000, dispatchingTimeout=5000ms, token=0xb400007dfb7ce610, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      15: name=fa3ba7d ActivityRecordInputSink bin.mt.plus/.Main, id=128, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=0, frame=[1701,2058][1701,2058], globalScale=0, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[1541,2058][1739,2256], ownerPid=2828, ownerUid=1000, dispatchingTimeout=0ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (SCALE ROTATE TRANSLATE)
+          0.0000  15.3535  -31597.5723
+          -15.3535  0.0000  26114.8574
+          0.0000  0.0000  1.0000
+      16: name=10da6c1 ActivityRecordInputSink com.zui.launcher/.drawer.NormalLauncher, id=106, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE, alpha=1, frame=[1904,0][1904,0], globalScale=0, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[0,0][1904,3040], ownerPid=2828, ownerUid=1000, dispatchingTimeout=0ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      17: name=Split Background Layer#59, id=59, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE | TRUSTED_OVERLAY, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=3274, ownerUid=10191, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+          0.0000  0.0000  1.0000
+      18: name=Wallpaper BBQ wrapper#71, id=71, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_VISIBLE, alpha=1, frame=[-842,-274][2746,3314], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=3274, ownerUid=10191, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (SCALE ROTATE TRANSLATE)
+          0.0000  0.8360  229.2675
+          -0.8360  0.0000  2295.8796
+          0.0000  0.0000  1.0000
+      19: name=cf78682 com.android.systemui.wallpapers.ImageWallpaper, id=70, displayId=0, inputConfig=NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE | IS_WALLPAPER, alpha=1, frame=[2746,-274][2746,-274], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=3274, ownerUid=10191, dispatchingTimeout=5000ms, token=0xb400007dfb7c9150, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (SCALE ROTATE TRANSLATE)
+          0.0000  0.8360  229.2675
+          -0.8360  0.0000  2295.8796
+          0.0000  0.0000  1.0000
+  mMaximumObscuringOpacityForTouch: 0.800000
+  DisplayTopologyGraph:
+    PrimaryDisplayId: -1
+    TopologyGraph:
+    
+    DisplaysDensity:
+    
+  
+  Global monitors on display 0:
+    0: 'PointerEventDispatcher0', 
+  Connections:
+    684: channelName='Embedded{Caption of Task=8}', status=NORMAL, monitor=false, responsive=true
+    649: channelName='80a28b6 com.zui.game.service', status=NORMAL, monitor=false, responsive=true
+    490: channelName='[Gesture Monitor] GameHelperMonitorInput', status=NORMAL, monitor=false, responsive=true
+      InputState: mMotionMementos: {deviceId=6, hovering=0, downTime=5179442846000}, 
+    768: channelName='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity', status=NORMAL, monitor=false, responsive=true
+      WaitQueue: length=2
+          MotionEvent, seq=2620871, targetFlags=FOREGROUND | SPLIT | WINDOW_IS_PARTIALLY_OBSCURED, age=7ms, wait=7ms
+          MotionEvent, seq=2620876, targetFlags=FOREGROUND | SPLIT | WINDOW_IS_PARTIALLY_OBSCURED, age=2ms, wait=2ms
+      InputState: mMotionMementos: {deviceId=6, hovering=0, downTime=5179442846000}, 
+    541: channelName='cf78682 com.android.systemui.wallpapers.ImageWallpaper', status=NORMAL, monitor=false, responsive=true
+    264: channelName='PointerEventDispatcher0', status=NORMAL, monitor=true, responsive=true
+      InputState: mMotionMementos: {deviceId=6, hovering=0, downTime=5179442846000}, 
+    911: channelName='recents_animation_input_consumer', status=NORMAL, monitor=false, responsive=true
+    578: channelName='[Gesture Monitor] edge-swipe', status=NORMAL, monitor=false, responsive=true
+      InputState: mMotionMementos: {deviceId=6, hovering=0, downTime=5179442846000}, 
+    585: channelName='cf99b92 bin.mt.plus/bin.mt.plus.MainLightIcon', status=NORMAL, monitor=false, responsive=true
+    854: channelName='2a848d1 AOD', status=NORMAL, monitor=false, responsive=true
+    844: channelName='309363f AOD', status=NORMAL, monitor=false, responsive=true
+    950: channelName='4446575 com.zui.launcher/com.zui.launcher.drawer.NormalLauncher', status=NORMAL, monitor=false, responsive=true
+    861: channelName='9b3ca14 ShellDropTarget', status=NORMAL, monitor=false, responsive=true
+    587: channelName='6e299e1 StatusBar', status=NORMAL, monitor=false, responsive=true
+    935: channelName='44c4ea3 Taskbar', status=NORMAL, monitor=false, responsive=true
+    581: channelName='14d0fe7 ZuiEdgeBackGestureHandler0', status=NORMAL, monitor=false, responsive=true
+    569: channelName='[Gesture Monitor] swipe-up', status=NORMAL, monitor=false, responsive=true
+      WaitQueue: length=1
+          MotionEvent, seq=2620878, targetFlags=SPLIT, age=2ms, wait=2ms
+      InputState: mMotionMementos: {deviceId=6, hovering=0, downTime=5179442846000}, 
+    960: channelName='621fe30 InputMethod', status=NORMAL, monitor=false, responsive=true
+    481: channelName='Embedded{}', status=NORMAL, monitor=false, responsive=true
+    559: channelName='4bee7af ScreenDecorOverlay', status=NORMAL, monitor=false, responsive=true
+    553: channelName='abdcb5c ScreenDecorHwcOverlay', status=NORMAL, monitor=false, responsive=true
+    583: channelName='872bea9 NotificationShade', status=NORMAL, monitor=false, responsive=true
+    572: channelName='39fa7b5 ScreenDecorOverlayBottom', status=NORMAL, monitor=false, responsive=true
+  RecentQueue: length=10
+    MotionEvent, age=41ms
+    MotionEvent, age=36ms
+    MotionEvent, age=31ms
+    MotionEvent, age=26ms
+    MotionEvent, age=21ms
+    MotionEvent, age=16ms
+    MotionEvent, age=12ms
+    MotionEvent, age=7ms
+    MotionEvent, age=7ms
+    MotionEvent, age=2ms
+  PendingEvent: <none>
+  InboundQueue: <empty>
+  CommandQueue: <empty>
+  TouchModePerDisplay:
+    Display: 0 TouchMode: 1
+  Configuration:
+    KeyRepeatDelay: 50ms
+    KeyRepeatTimeout: 400ms
+    LatencyTracker:
+      mTimelines.size() = 916
+      mEventTimes.size() = 916
+    LatencyAggregatorWithHistograms:
+     Histograms:
+      Identifier: vendor 0, product 0, sources: {1}, action: 6
+       0: 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       1: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       2: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       3: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       4: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       5: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       6: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      Identifier: vendor 0, product 0, sources: {15}, action: 1
+       0: 3109, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       1: 4, 2, 3, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       2: 0, 0, 2, 1, 3, 2, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       3: 5, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       4: 2, 3, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1
+       5: 0, 0, 0, 0, 0, 0, 0, 3, 5, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0
+       6: 0, 5, 2, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      Identifier: vendor 0, product 0, sources: {15}, action: 2
+       0: 507495, 1, 1, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       1: 60, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       2: 39, 9, 3, 2, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 5
+       3: 0, 2, 2, 6, 21, 19, 11, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0
+       4: 1, 18, 29, 14, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       5: 0, 0, 0, 0, 0, 0, 3, 9, 3, 34, 1, 6, 8, 1, 0, 0, 0, 0, 0, 0
+       6: 0, 44, 20, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      Identifier: vendor 0, product 0, sources: {15}, action: 3
+       0: 3108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       1: 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       2: 8, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       3: 9, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       4: 1, 3, 4, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       5: 0, 0, 0, 0, 0, 3, 1, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0
+       6: 0, 8, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      Identifier: vendor 1, product 1, sources: {1}, action: 6
+       0: 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       1: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       2: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       3: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       4: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       5: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+       6: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      mLastSlowEventTime=0
+      mNumEventsSinceLastSlowEventReport = 87
+      mNumSkippedSlowEvents = 0
+  InputTracer: Disabled
+
+Input Manager Service (Java) State:
+  Gesture Monitors (implemented as spy windows):
+    0: name='[Gesture Monitor] swipe-up', inputChannelToken=android.os.BinderProxy@e3107fc displayId=0
+    1: name='[Gesture Monitor] GameHelperMonitorInput', inputChannelToken=android.os.BinderProxy@bd712c9 displayId=0
+    2: name='[Gesture Monitor] edge-swipe', inputChannelToken=android.os.BinderProxy@2f49e0b displayId=0
+  mAdditionalDisplayInputProperties:
+    <none>
+  BatteryController:
+    State: Polling = true, Interactive = true
+    Listeners: 1 battery listeners
+      0: pid=3274, monitored devices=[7]
+    Device Monitors: 1 monitors
+      0: DeviceId=7, Name='NVTCapacitivePen', NativeBattery=State{<not present>}, UEventListener=none, BluetoothState=null
+  KbdBacklightController: 0 keyboard backlights
+  KeyboardLedController: 0 keyboard mic mute lights
+  KeyboardLedController: 0 keyboard volume mute lights
+  KeyboardGlyphManager: 0 glyph maps
+  KeyGestureController:
+    mCurrentUserId = 0
+    mSystemPid = 2828
+    mPendingMetaAction = false
+    mPendingCapsLockToggle = false
+    mPendingHideRecentSwitcher = false
+    mSearchKeyBehavior = 0
+    mSettingsKeyBehavior = 0
+    mRingerToggleChord = 0
+    mPowerVolUpBehavior = 1
+    mKeyGestureEventListenerRecords = {3274}
+    mKeyGestureHandlerRecords = {2828, 3274}
+    mSupportedKeyGestures = [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 25, 27, 28, 31, 32, 33, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 64, 65, 66, 67, 68, 69, 70, 71, 75, 200, 201, 202, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313]
+  Last handled KeyGestureEvents: 
+    KeyGestureEvent { deviceId = 2, keycodes = [24], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_VOLUME_UP, action = 2, displayId = 0, flags = 0, appLaunchData = null }
+    KeyGestureEvent { deviceId = -1, keycodes = [24, 26], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_RINGER_TOGGLE_CHORD, action = 2, displayId = 0, flags = 1, appLaunchData = null }
+    KeyGestureEvent { deviceId = 5, keycodes = [25], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_VOLUME_DOWN, action = 2, displayId = 0, flags = 0, appLaunchData = null }
+    KeyGestureEvent { deviceId = -1, keycodes = [25, 26], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_SCREENSHOT_CHORD, action = 2, displayId = 0, flags = 1, appLaunchData = null }
+    KeyGestureEvent { deviceId = 2, keycodes = [24], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_VOLUME_UP, action = 2, displayId = 0, flags = 0, appLaunchData = null }
+    KeyGestureEvent { deviceId = -1, keycodes = [24, 26], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_RINGER_TOGGLE_CHORD, action = 2, displayId = 0, flags = 1, appLaunchData = null }
+    KeyGestureEvent { deviceId = 5, keycodes = [25], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_VOLUME_DOWN, action = 2, displayId = 0, flags = 0, appLaunchData = null }
+    KeyGestureEvent { deviceId = -1, keycodes = [25, 26], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_SCREENSHOT_CHORD, action = 2, displayId = 0, flags = 1, appLaunchData = null }
+    KeyGestureEvent { deviceId = 2, keycodes = [24], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_VOLUME_UP, action = 2, displayId = 0, flags = 0, appLaunchData = null }
+    KeyGestureEvent { deviceId = -1, keycodes = [24, 26], modifierState = 0, keyGestureType = KEY_GESTURE_TYPE_RINGER_TOGGLE_CHORD, action = 2, displayId = 0, flags = 1, appLaunchData = null }
+  KeyCombination rules:
+    KEYCODE_VOLUME_DOWN + KEYCODE_POWER
+    KEYCODE_VOLUME_DOWN + KEYCODE_VOLUME_UP
+    KEYCODE_VOLUME_UP + KEYCODE_POWER
+  AppLaunchShortcutManager:
+    InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_U, mModifierState=65536}, action = Action[keyGestureType=51, appLaunchData=CategoryData{mCategory='android.intent.category.APP_CALCULATOR'}] }
+    InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_B, mModifierState=65536}, action = Action[keyGestureType=51, appLaunchData=CategoryData{mCategory='android.intent.category.APP_BROWSER'}] }
+    InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_C, mModifierState=65536}, action = Action[keyGestureType=51, appLaunchData=CategoryData{mCategory='android.intent.category.APP_CONTACTS'}] }
+    InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_K, mModifierState=65536}, action = Action[keyGestureType=51, appLaunchData=CategoryData{mCategory='android.intent.category.APP_CALENDAR'}] }
+  InputGestureManager:
+    System Shortcuts:
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_E, mModifierState=65536}, action = Action[keyGestureType=307, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_A, mModifierState=65536}, action = Action[keyGestureType=302, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_VIRTUAL_TOGGLE, mModifierState=69632}, action = Action[keyGestureType=200, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_LEFT, mModifierState=65536}, action = Action[keyGestureType=312, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_LEFT, mModifierState=69632}, action = Action[keyGestureType=27, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_UP, mModifierState=65536}, action = Action[keyGestureType=53, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_UP, mModifierState=69632}, action = Action[keyGestureType=53, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_T, mModifierState=4097}, action = Action[keyGestureType=308, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_8, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_6, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_N, mModifierState=65536}, action = Action[keyGestureType=8, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_4, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_6, mModifierState=65538}, action = Action[keyGestureType=66, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_L, mModifierState=65536}, action = Action[keyGestureType=301, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_2, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_4, mModifierState=65538}, action = Action[keyGestureType=67, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_LEFT_BRACKET, mModifierState=65536}, action = Action[keyGestureType=68, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_H, mModifierState=65536}, action = Action[keyGestureType=1, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_VIRTUAL_SPLIT_SCREEN, mModifierState=69632}, action = Action[keyGestureType=202, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_MINUS, mModifierState=65536}, action = Action[keyGestureType=70, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DEL, mModifierState=65536}, action = Action[keyGestureType=3, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_D, mModifierState=65536}, action = Action[keyGestureType=1, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_TAB, mModifierState=65536}, action = Action[keyGestureType=2, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_RIGHT, mModifierState=65536}, action = Action[keyGestureType=312, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_RIGHT, mModifierState=69632}, action = Action[keyGestureType=28, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_DOWN, mModifierState=65536}, action = Action[keyGestureType=52, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_DPAD_DOWN, mModifierState=69632}, action = Action[keyGestureType=52, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_W, mModifierState=65536}, action = Action[keyGestureType=305, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_7, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_S, mModifierState=65536}, action = Action[keyGestureType=300, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_ESCAPE, mModifierState=65536}, action = Action[keyGestureType=3, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_5, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_SLASH, mModifierState=65536}, action = Action[keyGestureType=12, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_SLASH, mModifierState=4096}, action = Action[keyGestureType=12, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_3, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_5, mModifierState=65538}, action = Action[keyGestureType=64, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_1, mModifierState=65536}, action = Action[keyGestureType=309, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_RIGHT_BRACKET, mModifierState=65536}, action = Action[keyGestureType=69, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_3, mModifierState=65538}, action = Action[keyGestureType=65, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_M, mModifierState=65536}, action = Action[keyGestureType=201, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_EQUALS, mModifierState=65536}, action = Action[keyGestureType=71, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_I, mModifierState=65536}, action = Action[keyGestureType=7, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_MINIMIZE_FREEFORM_GROUP, mModifierState=69632}, action = Action[keyGestureType=201, appLaunchData=null] }
+      InputGestureData { trigger = KeyTrigger{mKeycode=KEYCODE_ENTER, mModifierState=65536}, action = Action[keyGestureType=1, appLaunchData=null] }
+    Blocklisted Triggers:
+      KeyTrigger{mKeycode=KEYCODE_C, mModifierState=4096}
+      KeyTrigger{mKeycode=KEYCODE_B, mModifierState=65536}
+      KeyTrigger{mKeycode=KEYCODE_SPACE, mModifierState=4096}
+      KeyTrigger{mKeycode=KEYCODE_C, mModifierState=65536}
+      KeyTrigger{mKeycode=KEYCODE_A, mModifierState=4096}
+      KeyTrigger{mKeycode=KEYCODE_SPACE, mModifierState=4097}
+      KeyTrigger{mKeycode=KEYCODE_TAB, mModifierState=2}
+      KeyTrigger{mKeycode=KEYCODE_TAB, mModifierState=3}
+      KeyTrigger{mKeycode=KEYCODE_Z, mModifierState=4096}
+      KeyTrigger{mKeycode=KEYCODE_Y, mModifierState=4096}
+      KeyTrigger{mKeycode=KEYCODE_Z, mModifierState=4098}
+      KeyTrigger{mKeycode=KEYCODE_X, mModifierState=4096}
+      KeyTrigger{mKeycode=KEYCODE_V, mModifierState=4096}
+      KeyTrigger{mKeycode=KEYCODE_U, mModifierState=65536}
+      KeyTrigger{mKeycode=KEYCODE_K, mModifierState=65536}
+    Custom Gestures:

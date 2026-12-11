@@ -1,0 +1,127 @@
+Start testing: Oct 14 02:28 CST
+----------------------------------------------------------
+1/8 Testing: gyro_tests
+1/8 Test: gyro_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/gyro_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"gyro_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"gyro_tests" end time: Oct 14 02:28 CST
+"gyro_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: driver_tests
+2/8 Test: driver_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/driver_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"driver_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"driver_tests" end time: Oct 14 02:28 CST
+"driver_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: core_tests
+3/8 Test: core_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/core_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"core_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+core_tests: all checks passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"core_tests" end time: Oct 14 02:28 CST
+"core_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: live_reader_tests
+4/8 Test: live_reader_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/live_reader_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"live_reader_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"live_reader_tests" end time: Oct 14 02:28 CST
+"live_reader_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: input_tests
+5/8 Test: input_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/input_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"input_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"input_tests" end time: Oct 14 02:28 CST
+"input_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/8 Testing: ui_tests
+6/8 Test: ui_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/ui_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"ui_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+ui_tests: all checks passed
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"ui_tests" end time: Oct 14 02:28 CST
+"ui_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/8 Testing: cover_tests
+7/8 Test: cover_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/cover_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"cover_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+cover_tests: all checks passed
+<end of output>
+Test time =   1.00 sec
+----------------------------------------------------------
+Test Passed.
+"cover_tests" end time: Oct 14 02:28 CST
+"cover_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: physx_reader_tests
+8/8 Test: physx_reader_tests
+Command: "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2/physx_reader_tests"
+Directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/host-final2
+"physx_reader_tests" start time: Oct 14 02:28 CST
+Output:
+----------------------------------------------------------
+physx_reader_tests: all checks passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"physx_reader_tests" end time: Oct 14 02:28 CST
+"physx_reader_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 14 02:28 CST

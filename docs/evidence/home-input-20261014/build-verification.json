@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-14",
+  "host_build_exit": 0,
+  "android_build_exit": 0,
+  "host_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "device_runtime_test": false,
+  "binaries": [
+    {
+      "path": "bin/cfm_overlay",
+      "size": 21754112,
+      "sha256": "3b2e61b24a877d6b7480bbb7676570f89f98dd4c342ead639e6c4ddfbd3c704d"
+    },
+    {
+      "path": "bin/driver_probe",
+      "size": 647456,
+      "sha256": "04635ca39457ac05429db62cbd70b9f8f21f85fc2a68f0f23bfb091187221170"
+    },
+    {
+      "path": "bin/reader_benchmark",
+      "size": 2653968,
+      "sha256": "c3be1269f725fc2bc2dc478dfc0c776aba57c53396fa944e7d30ed0e84132be5"
+    },
+    {
+      "path": "bin/cover_probe",
+      "size": 4013736,
+      "sha256": "3b4325b37ba1bcd32675d14261436bf117aaa54028db949707248b13c37cfc69"
+    },
+    {
+      "path": "bin/auth_probe",
+      "size": 6960056,
+      "sha256": "c8e91f2e3bd6407a3f42b05b85b602a22196803df37e884c5ffc2014f2daf8ea"
+    }
+  ]
+}

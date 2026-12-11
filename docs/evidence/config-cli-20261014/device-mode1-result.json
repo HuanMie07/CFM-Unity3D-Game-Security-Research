@@ -1,0 +1,11 @@
+{
+  "launcher_exit": 0,
+  "child_pid": 28389,
+  "parent_pid": 1,
+  "session_id": 28389,
+  "terminal_logs_after_launcher_exit": true,
+  "runtime_log_unchanged": true,
+  "card_not_echoed": true,
+  "purple_banner": true,
+  "child_normal_shutdown": true
+}

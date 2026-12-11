@@ -1,0 +1,99 @@
+0xc5faa4 mov x4, x0
+0xc5faa8 add x2, x0, #0xb0
+0xc5faac ldr w0, [x0, #0x16c]
+0xc5fab0 tbz w0, #9, #0xc5fabc
+0xc5fab4 ldr x2, [x4, #0x60]
+0xc5fab8 add x2, x2, #0xd0
+0xc5fabc ldr s5, [x2, #0x18]
+0xc5fac0 mov x0, x8
+0xc5fac4 ldr s7, [x2, #0x10]
+0xc5fac8 ldr s16, [x2, #0x14]
+0xc5facc fneg s5, s5
+0xc5fad0 fneg s7, s7
+0xc5fad4 fneg s16, s16
+0xc5fad8 ldr s2, [x2]
+0xc5fadc fadd s5, s5, s5
+0xc5fae0 fadd s7, s7, s7
+0xc5fae4 fadd s16, s16, s16
+0xc5fae8 ldr s1, [x2, #4]
+0xc5faec ldr s0, [x2, #8]
+0xc5faf0 fmul s25, s5, s2
+0xc5faf4 fmul s24, s16, s0
+0xc5faf8 fmul s19, s7, s1
+0xc5fafc fmul s20, s16, s1
+0xc5fb00 fnmsub s25, s7, s0, s25
+0xc5fb04 fnmsub s24, s5, s1, s24
+0xc5fb08 fnmsub s19, s16, s2, s19
+0xc5fb0c ldr s6, [x2, #0xc]
+0xc5fb10 fmadd s20, s7, s2, s20
+0xc5fb14 ldr s17, [x4, #0x138]
+0xc5fb18 ldr s4, [x4, #0x130]
+0xc5fb1c fmov s23, #-0.50000000
+0xc5fb20 ldr s3, [x4, #0x134]
+0xc5fb24 fmadd s26, s6, s6, s23
+0xc5fb28 fmul s25, s6, s25
+0xc5fb2c fmul s24, s6, s24
+0xc5fb30 fmul s19, s6, s19
+0xc5fb34 fmadd s20, s5, s0, s20
+0xc5fb38 fneg s22, s2
+0xc5fb3c fneg s21, s1
+0xc5fb40 ldr s18, [x4, #0x13c]
+0xc5fb44 fnmsub s16, s16, s26, s25
+0xc5fb48 fnmsub s7, s7, s26, s24
+0xc5fb4c fnmsub s5, s5, s26, s19
+0xc5fb50 fneg s26, s0
+0xc5fb54 fmadd s23, s18, s18, s23
+0xc5fb58 ldr s28, [x4, #0x140]
+0xc5fb5c ldr s27, [x4, #0x144]
+0xc5fb60 fmul s19, s6, s4
+0xc5fb64 fmadd s1, s1, s20, s16
+0xc5fb68 fmadd s2, s2, s20, s7
+0xc5fb6c fmadd s0, s0, s20, s5
+0xc5fb70 fmul s5, s6, s3
+0xc5fb74 fmadd s19, s18, s22, s19
+0xc5fb78 ldr s29, [x4, #0x148]
+0xc5fb7c fmadd s7, s18, s21, s5
+0xc5fb80 fadd s1, s1, s1
+0xc5fb84 fadd s2, s2, s2
+0xc5fb88 fadd s0, s0, s0
+0xc5fb8c fmul s25, s1, s17
+0xc5fb90 fmul s20, s2, s3
+0xc5fb94 fmul s5, s1, s3
+0xc5fb98 fmul s24, s0, s4
+0xc5fb9c fnmsub s25, s0, s3, s25
+0xc5fba0 fnmsub s20, s1, s4, s20
+0xc5fba4 fmul s16, s6, s17
+0xc5fba8 fnmsub s24, s2, s17, s24
+0xc5fbac fmadd s5, s2, s4, s5
+0xc5fbb0 fmadd s19, s3, s26, s19
+0xc5fbb4 fmul s30, s4, s22
+0xc5fbb8 fmadd s16, s18, s26, s16
+0xc5fbbc fmadd s7, s17, s22, s7
+0xc5fbc0 fmul s25, s18, s25
+0xc5fbc4 fnmsub s6, s6, s18, s30
+0xc5fbc8 fmadd s5, s0, s17, s5
+0xc5fbcc fmul s24, s18, s24
+0xc5fbd0 fmul s20, s18, s20
+0xc5fbd4 fmadd s2, s2, s23, s25
+0xc5fbd8 fmsub s19, s17, s21, s19
+0xc5fbdc fmadd s1, s1, s23, s24
+0xc5fbe0 fmadd s0, s0, s23, s20
+0xc5fbe4 fmadd s16, s4, s21, s16
+0xc5fbe8 fmsub s21, s3, s21, s6
+0xc5fbec fmsub s7, s4, s26, s7
+0xc5fbf0 fmadd s2, s4, s5, s2
+0xc5fbf4 str s19, [x8]
+0xc5fbf8 fmadd s1, s3, s5, s1
+0xc5fbfc fmadd s5, s17, s5, s0
+0xc5fc00 fmsub s22, s3, s22, s16
+0xc5fc04 fmsub s17, s17, s26, s21
+0xc5fc08 str s7, [x8, #4]
+0xc5fc0c fadd s2, s2, s28
+0xc5fc10 fadd s1, s1, s27
+0xc5fc14 fadd s5, s5, s29
+0xc5fc18 str s22, [x8, #8]
+0xc5fc1c str s2, [x8, #0x10]
+0xc5fc20 str s17, [x8, #0xc]
+0xc5fc24 str s1, [x8, #0x14]
+0xc5fc28 str s5, [x8, #0x18]
+0xc5fc2c ret 

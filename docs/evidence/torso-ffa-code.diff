@@ -1,0 +1,624 @@
+--- a/include/cfm/core.hpp
++++ b/include/cfm/core.hpp
+@@ -14,6 +14,7 @@
+ // A provider using Unity column-major memory must transpose on import.
+ struct Matrix4 { std::array<float, 16> v{}; };
+ enum class Bone : std::uint8_t {
++    // Chest is the legacy slot for b_Spine (lower torso), not the aim point.
+     Head, Neck, Chest, Pelvis,
+     LeftShoulder, LeftUpperArm, LeftForearm, LeftHand,
+     RightShoulder, RightUpperArm, RightForearm, RightHand,
+@@ -43,6 +44,8 @@
+ struct Frame {
+     std::uint64_t timestamp_ms = 0;
+     bool valid = false;
++    // Records the roster interpretation used by this snapshot.
++    bool free_for_all = false;
+     float width = 0, height = 0, horizontal_fov = 0;
+     Matrix4 view_projection{};
+     // Local input/weapon state belongs to this actor snapshot. Missing reads
+@@ -87,8 +90,9 @@
+ struct DrawConfig {
+     bool skeleton = true, boxes = true, top_lines = true;
+     bool health = true, armor = true, names = true, distances = true, enemy_count = true;
++    bool free_for_all = false;
+ };
+-enum class AimPart { Head, Chest };
++enum class AimPart { Head, Chest, Abdomen };
+ enum class AimTrigger { Always, Fire, Scope, ScopeOrFire };
+ enum class AimPriority { Crosshair, Distance };
+ struct AimConfig {
+@@ -106,7 +110,10 @@
+ std::optional<Vec2> Project(const Matrix4&, Vec3, float width, float height);
+ bool ClipSegment(Segment&, float width, float height);
+ Drawing BuildDrawing(const Frame&, const DrawConfig&);
++// Counts the scene roster, including off-screen actors; the caller checks age.
++std::size_t CountDrawActors(const Frame&, const DrawConfig&);
+ bool AimTriggered(const Frame&, AimTrigger);
++const char* AimPartName(AimPart);
+ const char* AimTriggerName(AimTrigger);
+ const char* AimPriorityName(AimPriority);
+ std::optional<Target> SelectTarget(const Frame&, const AimConfig&);
+--- a/include/cfm/reader.hpp
++++ b/include/cfm/reader.hpp
+@@ -8,7 +8,7 @@
+ using MemoryRead = std::function<bool(std::uint64_t,void*,std::size_t)>;
+ using PositionResolver = std::function<bool(std::uint64_t,Vec3&)>;
+ using CameraResolver = std::function<bool(Matrix4&,float&)>;
+-// Return only a positively identified Chest transform, never an array guess.
++// Return the verified lower-spine transform, never an array guess.
+ using ChestResolver = std::function<std::uint64_t(std::uint64_t)>;
+ struct BoneReferences {
+     std::array<std::uint64_t,kBoneCount> semantic{};
+@@ -34,7 +34,9 @@
+ class GameReader {
+ public:
+     GameReader(MemoryRead memory,SceneProvider provider);
+-    bool read(Frame&,float width,float height,std::uint64_t timestamp_ms);
++    // SceneProvider excludes the local pawn. In free-for-all every remaining
++    // player is an opponent, regardless of the engine's camp value.
++    bool read(Frame&,float width,float height,std::uint64_t timestamp_ms,bool free_for_all=false);
+     // Refresh the projection in an existing actor snapshot.  The actor
+     // timestamp is intentionally preserved so aim freshness remains strict;
+     // callers may still use the newer camera for drawing.
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -58,6 +58,38 @@
+     const float offset=radius+1.5f;
+     return {{head.x+direction.x*offset,head.y+direction.y*offset},radius};
+ }
++std::optional<Vec2> AimPoint(const Frame& frame,const Actor& actor,AimPart part) {
++    switch (part) {
++    case AimPart::Head: {
++        const auto head=ProjectJoint(frame,actor,Bone::Head);
++        if (!head) return {};
++        return MakeHeadMarker(*head,ProjectJoint(frame,actor,Bone::Neck),
++                              ProjectJoint(frame,actor,Bone::Chest)).center;
++    }
++    case AimPart::Chest: {
++        // The verified tree has b_Spine -> b_Neck, with no separate chest
++        // joint. b_Spine is the old low target: place the upper chest 65%
++        // along the animated torso in world space, then project it once.
++        const auto& spine=actor.joints[Idx(Bone::Chest)];
++        const auto& neck=actor.joints[Idx(Bone::Neck)];
++        if (!spine.valid || !neck.valid) return {};
++        const Vec3 delta{neck.world.x-spine.world.x,neck.world.y-spine.world.y,
++                         neck.world.z-spine.world.z};
++        if (delta.x*delta.x+delta.y*delta.y+delta.z*delta.z<=0.00000001f) return {};
++        constexpr float upper_chest=0.65f;
++        const Vec3 chest{spine.world.x+delta.x*upper_chest,
++                         spine.world.y+delta.y*upper_chest,
++                         spine.world.z+delta.z*upper_chest};
++        return Project(frame.view_projection,chest,frame.width,frame.height);
++    }
++    case AimPart::Abdomen:
++        return ProjectJoint(frame,actor,Bone::Chest);
++    }
++    return {};
++}
++bool DrawActor(const Actor& actor,const DrawConfig& config) {
++    return actor.alive && (actor.enemy || config.free_for_all);
++}
+ }
+ 
+ std::optional<Vec2> Project(const Matrix4& matrix, Vec3 p, float width, float height) {
+@@ -98,7 +130,7 @@
+     Drawing result;
+     if (!frame.valid || !Viewport(frame.width, frame.height)) return result;
+     for (const auto& actor: frame.actors) {
+-        if (!actor.alive || !actor.enemy) continue;
++        if (!DrawActor(actor,config)) continue;
+         std::array<std::optional<Vec2>,kBoneCount> points;
+         for (std::size_t i=0;i<kBoneCount;++i) {
+             // Project every joint with this frame's camera. Smoothing screen
+@@ -175,6 +207,11 @@
+     return result;
+ }
+ 
++std::size_t CountDrawActors(const Frame& frame,const DrawConfig& config) {
++    return static_cast<std::size_t>(std::count_if(frame.actors.begin(),frame.actors.end(),
++        [&](const Actor& actor){return DrawActor(actor,config);}));
++}
++
+ bool AimTriggered(const Frame& frame,AimTrigger trigger) {
+     if (frame.weapon_type!=WeaponType::Main && frame.weapon_type!=WeaponType::Sidearm)
+         return false;
+@@ -187,6 +224,14 @@
+     }
+     return false;
+ }
++const char* AimPartName(AimPart part) {
++    switch (part) {
++    case AimPart::Head: return "head";
++    case AimPart::Chest: return "chest";
++    case AimPart::Abdomen: return "abdomen";
++    }
++    return "unknown";
++}
+ const char* AimTriggerName(AimTrigger trigger) {
+     switch (trigger) {
+     case AimTrigger::Always: return "always";
+@@ -212,10 +257,7 @@
+     for (const auto& actor: frame.actors) {
+         if (!actor.alive || !actor.enemy || !actor.id || !std::isfinite(actor.distance) ||
+             actor.distance<0 || actor.distance>config.max_distance) continue;
+-        auto p=ProjectJoint(frame,actor,config.part==AimPart::Head?Bone::Head:Bone::Chest);
+-        if (p && config.part==AimPart::Head)
+-            p=MakeHeadMarker(*p,ProjectJoint(frame,actor,Bone::Neck),
+-                            ProjectJoint(frame,actor,Bone::Chest)).center;
++        const auto p=AimPoint(frame,actor,config.part);
+         if (!p || !InViewport(*p,frame.width,frame.height)) continue;
+         const float distance=std::hypot(p->x-frame.width*0.5f,p->y-frame.height*0.5f);
+         if (distance>config.radius_pixels) continue;
+--- a/src/reader.cpp
++++ b/src/reader.cpp
+@@ -77,18 +77,20 @@
+ 
+ GameReader::GameReader(MemoryRead memory,SceneProvider provider)
+     :memory_(std::move(memory)),provider_(std::move(provider)) {}
+-bool GameReader::read(Frame& frame,float width,float height,std::uint64_t timestamp) {
++bool GameReader::read(Frame& frame,float width,float height,std::uint64_t timestamp,bool free_for_all) {
+     frame={};
+     if (!provider_.scene || !provider_.position) {
+         error_="Live scene/Transform resolver is not verified for this build"; return false;
+     }
+     if (!provider_.scene(frame)) { frame={}; error_="Scene snapshot failed"; return false; }
++    frame.free_for_all=free_for_all;
+     if (frame.actors.size()>256) { frame={}; error_="Actor count exceeds 256"; return false; }
+     std::unordered_set<std::uint64_t> active;
+     for (auto& actor:frame.actors) {
+         std::uint8_t alive=0;
+         if (!Read(memory_,actor.id,sdk::Pawn::m_IsAlive,alive) || alive!=1) { actor.alive=false; continue; }
+         actor.alive=true;
++        if (free_for_all) actor.enemy=true;
+         if (!actor.enemy) continue;
+         active.insert(actor.id);
+         // Resolve the current named model first. Avoid rereading the managed
+--- a/src/live_reader.cpp
++++ b/src/live_reader.cpp
+@@ -578,7 +578,9 @@
+                 actor.distance=std::sqrt(dx*dx+dy*dy+dz*dz);
+             }
+             actor.enemy=othercamp>0&&othercamp<=6&&othercamp!=camp&&othercamp!=3;
+-            if(actor.alive&&actor.enemy)Details(pawn,info,actor);
++            // Keep details available for all other living players. Their
++            // more expensive poses are requested only by the drawing mode.
++            if(actor.alive)Details(pawn,info,actor);
+             frame.actors.push_back(actor);
+         }
+         std::uint64_t check=0;std::int32_t check_count=0;
+--- a/src/ui.cpp
++++ b/src/ui.cpp
+@@ -68,10 +68,10 @@
+        status.gyro_available){aim.enabled=enabled;changed=true;}
+     changed|=Card(dl,right,x1,y,font,"显示范围","准星中心 · 白色圆圈",aim.show_radius,"##aim_circle");
+     y+=kCardHeight+kCardGap;
+-    static const char* parts[]={"头部","胸部"};
+-    int part=aim.part==AimPart::Chest?1:0;
+-    if(DropdownCard(dl,x0,x1,y,font,"瞄准部位",part,parts,2,"##aim_part")){
+-        aim.part=part?AimPart::Chest:AimPart::Head;changed=true;
++    static const char* parts[]={"头部","胸部","腹部"};
++    int part=static_cast<int>(aim.part);
++    if(DropdownCard(dl,x0,x1,y,font,"瞄准部位",part,parts,3,"##aim_part")){
++        aim.part=static_cast<AimPart>(part);changed=true;
+     }
+     y+=kFieldStep;
+     static const char* triggers[]={"强锁自瞄","开火自瞄","开镜自瞄","开镜或开火"};
+@@ -166,7 +166,7 @@
+     const int content_vertex=dl->VtxBuffer.Size;
+     const ImVec2 content_min{min.x+sidebar+pad,min.y+pad};
+     const ImVec2 content_max{max.x-pad-4,max.y-pad-52};
+-    const float content_height=tab_==0?100+4*(kCardHeight+kCardGap):AimContentHeight(aim,aim_status);
++    const float content_height=tab_==0?100+5*(kCardHeight+kCardGap):AimContentHeight(aim,aim_status);
+     float y=Md3::ScrollArea(dl,tab_==0?"##drawing_scroll":"##aim_scroll",content_min,content_max,content_height,scroll_[tab_]);
+     const float x0=content_min.x,x1=content_max.x-40;
+     bool changed=false;
+@@ -186,7 +186,8 @@
+     card(4,"护甲","方框左侧 · 橙色",config.armor,"##draw_armor");
+     card(5,"名字","人物方框上方",config.names,"##draw_names");
+     card(6,"距离","人物方框下方 · m",config.distances,"##draw_distances");
+-    card(7,"局内人数","顶部显示全局存活敌人数",config.enemy_count,"##draw_enemy_count");
++    card(7,"局内人数","顶部显示当前模式局内人数",config.enemy_count,"##draw_enemy_count");
++    card(8,"个人战模式","所有其他玩家均为敌人",config.free_for_all,"##draw_free_for_all");
+     }
+     Md3::ScrollAreaEnd(dl);Md3::EndFrameOverlays(dl,font_);
+     UiAnim_ApplyLayer(dl,content_vertex,motion.content_alpha,motion.content_offset_y);
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -47,14 +47,14 @@
+ void Usage() {
+     std::cout<<"CFM Native Overlay | CF 1.0.580.880 ARM64\n"
+         "  cfm_overlay --demo [--seconds 10]\n"
+-        "  cfm_overlay --live --pid PID [--aim off|head|chest]\n"
++        "  cfm_overlay --live --pid PID [--aim off|head|chest|abdomen]\n"
+         "  --read-backend rt|proc (--live only; default: rt)\n"
+         "  cfm_overlay --inspect --pid PID [--seconds 10]\n"
+         "  --fps N (30..240; default: device maximum)\n"
+         "  --radius PX --max-distance N --speed N --sensitivity N --multiplier N\n"
+         "  --trigger always|fire|scope|scope-or-fire --priority crosshair|distance\n"
+         "  --no-skeleton --no-boxes --no-top-lines --no-health --no-armor\n"
+-        "  --no-names --no-distances --no-count --menu --show-radius\n"
++        "  --no-names --no-distances --no-count --free-for-all --menu --show-radius\n"
+         "  Volume up: open menu; volume down: close menu.\n"
+         "Live uses RT-hook 601/603/608; --read-backend proc uses read-only memory with RT-hook 608.\n"
+         "Inspect uses read-only /proc/PID/mem and never outputs gyro.\n"
+@@ -100,9 +100,11 @@
+             else if (arg=="--aim") {
+                 if (++i>=argc) throw std::invalid_argument("missing aim part");
+                 const std::string part=argv[i];
+-                if (part!="off" && part!="head" && part!="chest") throw std::invalid_argument("aim must be off/head/chest");
++                if (part!="off" && part!="head" && part!="chest" && part!="abdomen")
++                    throw std::invalid_argument("aim must be off/head/chest/abdomen");
+                 out.aim.enabled=part!="off";
+-                out.aim.part=part=="chest"?cfm::AimPart::Chest:cfm::AimPart::Head;
++                out.aim.part=part=="abdomen"?cfm::AimPart::Abdomen:
++                    part=="chest"?cfm::AimPart::Chest:cfm::AimPart::Head;
+             } else if (arg=="--trigger") {
+                 if (++i>=argc) throw std::invalid_argument("missing aim trigger");
+                 const std::string trigger=argv[i];
+@@ -125,6 +127,7 @@
+             else if (arg=="--no-names") out.draw.names=false;
+             else if (arg=="--no-distances") out.draw.distances=false;
+             else if (arg=="--no-count") out.draw.enemy_count=false;
++            else if (arg=="--free-for-all") out.draw.free_for_all=true;
+             else if (arg=="--menu") out.menu=true;
+             else throw std::invalid_argument("unknown option: "+arg);
+         }
+@@ -231,10 +234,11 @@
+         std::uint64_t attempts=0,successes=0;
+         double total_ms=0,last_ms=0;
+     };
+-    void start(cfm::GameReader& reader, float width, float height,int frame_rate) {
++    void start(cfm::GameReader& reader, float width, float height,int frame_rate,bool all_actors) {
+         reader_ = &reader;
+         width_.store(width, std::memory_order_relaxed);
+         height_.store(height, std::memory_order_relaxed);
++        all_actors_.store(all_actors,std::memory_order_relaxed);
+         stop_.store(false, std::memory_order_release);
+         period_=std::chrono::nanoseconds(1000000000LL/frame_rate);
+         worker_ = std::thread([this] { run(); });
+@@ -243,6 +247,10 @@
+     void resize(float width, float height) {
+         width_.store(width, std::memory_order_relaxed);
+         height_.store(height, std::memory_order_relaxed);
++    }
++
++    void draw_all_actors(bool enabled) {
++        all_actors_.store(enabled,std::memory_order_relaxed);
+     }
+ 
+     bool snapshot(cfm::Frame& frame, std::string& error,Stats& stats) const {
+@@ -279,7 +287,8 @@
+             const auto timestamp = Now();
+             const bool ok = reader_ && reader_->read(
+                 next, width_.load(std::memory_order_relaxed),
+-                height_.load(std::memory_order_relaxed), timestamp);
++                height_.load(std::memory_order_relaxed), timestamp,
++                all_actors_.load(std::memory_order_relaxed));
+             {
+                 std::lock_guard<std::mutex> lock(mutex_);
+                 ++stats_.attempts;
+@@ -306,6 +315,7 @@
+     std::atomic<bool> stop_{true};
+     std::atomic<float> width_{0};
+     std::atomic<float> height_{0};
++    std::atomic<bool> all_actors_{false};
+     std::thread worker_;
+     mutable std::mutex mutex_;
+     cfm::Frame latest_;
+@@ -391,7 +401,8 @@
+     bool pointer_down=false,cancel_until_release=false;
+     int input_rotation=graphics.rotation;
+     LiveSampler sampler;
+-    if (reader) sampler.start(*reader, static_cast<float>(graphics.width), static_cast<float>(graphics.height),options.frame_rate);
++    if (reader) sampler.start(*reader, static_cast<float>(graphics.width), static_cast<float>(graphics.height),
++                              options.frame_rate,options.draw.free_for_all);
+     LiveSampler::Stats sample_stats{},last_sample_stats{};
+     cfm::Matrix4 last_camera{};
+     float last_fov=0;
+@@ -460,6 +471,12 @@
+         if (control && !driver.gyro_ready()) options.aim.enabled=false;
+         const cfm::AimMenuStatus aim_status{control && driver.gyro_ready(),bool(control)};
+         const bool menu_changed=menu.draw(options.draw,options.aim,aim_status,&graphics.brand,io.DeltaTime);
++        if (reader) sampler.draw_all_actors(options.draw.free_for_all);
++        if (reader && frame.free_for_all!=options.draw.free_for_all) {
++            // A mode switch must wait for a roster classified in that mode;
++            // neither drawing nor gyro may reuse the previous team rules.
++            frame.valid=false;frame.actors.clear();
++        }
+         if (menu.take_gyro_connect_request() && control) {
+             options.aim.enabled=false;
+             const bool connected=control->stop() && driver.connect_gyro();
+@@ -497,8 +514,8 @@
+             const auto& d=options.draw;const auto& a=options.aim;const auto& g=a.gyro;
+             std::cout<<"draw_config boxes="<<d.boxes<<" top_lines="<<d.top_lines<<" skeleton="<<d.skeleton
+                      <<" health="<<d.health<<" armor="<<d.armor<<" names="<<d.names
+-                     <<" distances="<<d.distances<<" count="<<d.enemy_count
+-                     <<" aim_enabled="<<a.enabled<<" aim_part="<<(a.part==cfm::AimPart::Head?"head":"chest")
++                     <<" distances="<<d.distances<<" count="<<d.enemy_count<<" free_for_all="<<d.free_for_all
++                     <<" aim_enabled="<<a.enabled<<" aim_part="<<cfm::AimPartName(a.part)
+                      <<" aim_trigger="<<cfm::AimTriggerName(a.trigger)<<" aim_priority="<<cfm::AimPriorityName(a.priority)
+                      <<" aim_radius="<<a.radius_pixels<<" aim_max_distance="<<a.max_distance
+                      <<" aim_speed="<<g.aim_speed<<" sensitivity="<<g.sensitivity
+@@ -538,9 +555,7 @@
+         // the top-centre counter. Expired scene data cannot retain a count.
+         const bool roster_fresh=frame.timestamp_ms && now>=frame.timestamp_ms &&
+             now-frame.timestamp_ms<=kDrawFrameAgeMs;
+-        const auto enemy_count=roster_fresh?static_cast<std::size_t>(std::count_if(
+-            frame.actors.begin(),frame.actors.end(),
+-            [](const cfm::Actor& actor){return actor.alive&&actor.enemy;})):0;
++        const auto enemy_count=roster_fresh?cfm::CountDrawActors(frame,options.draw):0;
+         char enemy_text[16]{};
+         std::snprintf(enemy_text,sizeof(enemy_text),"%zu",enemy_count);
+         constexpr float enemy_font_size=52.0f;
+@@ -569,10 +584,11 @@
+                      <<" boxes="<<drawing.boxes.size()
+                      <<" bars="<<drawing.bars.size()<<" labels="<<drawing.labels.size()
+                      <<" enemies="<<enemy_count
++                     <<" free_for_all="<<options.draw.free_for_all
+                      <<" gyro_ready="<<(control && driver.gyro_ready())
+                      <<" aim_enabled="<<options.aim.enabled<<" aim_paused="<<menu.blocks_aim()
+                      <<" aim_target="<<(control && control->target()?control->target()->id:0)
+-                     <<" aim_part="<<(options.aim.part==cfm::AimPart::Head?"head":"chest")
++                     <<" aim_part="<<cfm::AimPartName(options.aim.part)
+                      <<" aim_trigger="<<cfm::AimTriggerName(options.aim.trigger)
+                      <<" aim_priority="<<cfm::AimPriorityName(options.aim.priority)
+                      <<" local_fire="<<(frame.firing?(*frame.firing?"1":"0"):"unknown")
+--- a/tests/core_tests.cpp
++++ b/tests/core_tests.cpp
+@@ -30,14 +30,14 @@
+         DrawConfig hidden;hidden.skeleton=false;
+         Check(BuildDrawing(frame,hidden).head_markers.empty()&&SelectTarget(frame,aim),
+               "hiding skeleton does not disable head targeting");
+-        aim.part=AimPart::Chest;
+-        const auto chest=SelectTarget(frame,aim);
+-        if (pose==3) Check(!chest,"head marker fallback does not fabricate chest target");
++        aim.part=AimPart::Abdomen;
++        const auto abdomen=SelectTarget(frame,aim);
++        if (pose==3) Check(!abdomen,"head marker fallback does not fabricate abdomen target");
+         else {
+             const auto projected=Project(frame.view_projection,
+                 joints[static_cast<std::size_t>(Bone::Chest)].world,1000,600);
+-            Check(chest&&projected&&Near(chest->screen.x,projected->x)&&Near(chest->screen.y,projected->y),
+-                  "chest targeting retains measured chest location");
++            Check(abdomen&&projected&&Near(abdomen->screen.x,projected->x)&&Near(abdomen->screen.y,projected->y),
++                  "abdomen targeting retains measured lower spine location");
+         }
+         aim.part=AimPart::Head;
+     }
+@@ -59,6 +59,133 @@
+     joints[static_cast<std::size_t>(Bone::Neck)].world={0,-0.1f,0};
+     aim.radius_pixels=10;
+     Check(!SelectTarget(frame,aim),"aim radius is tested against final head centre");
++}
++void TorsoTargeting() {
++    using namespace cfm;
++    const auto spine_index=static_cast<std::size_t>(Bone::Chest);
++    const auto neck_index=static_cast<std::size_t>(Bone::Neck);
++    AimConfig aim;aim.enabled=true;aim.radius_pixels=1000;
++    for (float scale:{1.0f,4.0f}) for (int pose=0;pose<3;++pose) {
++        auto frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++        frame.view_projection.v[15]=scale;frame.view_projection.v[14]=0.4f;
++        auto& joints=frame.actors[0].joints;
++        joints[spine_index]={{0.1f,-0.2f,0},true};
++        // Standing, crouching and leaning with a depth change.
++        const Vec3 necks[]={{0.1f,0.5f,0},{0.1f,0.1f,0},{0.4f,0.3f,0.4f}};
++        joints[neck_index]={necks[pose],true};
++        aim.part=AimPart::Abdomen;
++        const auto abdomen=SelectTarget(frame,aim);
++        const auto lower=Project(frame.view_projection,joints[spine_index].world,1000,600);
++        aim.part=AimPart::Chest;
++        const auto chest=SelectTarget(frame,aim);
++        const auto upper=Project(frame.view_projection,joints[neck_index].world,1000,600);
++        Check(abdomen&&lower&&chest&&upper,"three animated torso poses produce both targets");
++        Check(Near(abdomen->screen.x,lower->x)&&Near(abdomen->screen.y,lower->y),
++              "abdomen uses the original lower target");
++        Check(chest->screen.y<abdomen->screen.y&&chest->screen.y>upper->y,
++              "chest is above abdomen and below neck at near and far scales");
++        Check(chest->screen.y<(abdomen->screen.y+upper->y)*0.5f,
++              "chest stays in the upper half of the torso");
++        if (pose==2) {
++            Check(chest->screen.x>abdomen->screen.x&&chest->screen.x<upper->x,
++                  "chest follows the leaning torso sideways");
++            const float screen_lerp=lower->y+(upper->y-lower->y)*0.65f;
++            Check(std::abs(chest->screen.y-screen_lerp)>0.1f,
++                  "perspective uses a world target rather than a screen interpolation");
++        }
++        const auto point=chest->screen;
++        // An affine camera pan preserves depth. Centring the final target
++        // must zero the gyro for either selectable torso part.
++        const float w=scale+0.4f*(necks[pose].z*0.65f);
++        frame.view_projection.v[3]=(500-point.x)*w/500;
++        frame.view_projection.v[7]=(point.y-300)*w/300;
++        int writes=0;
++        AimController control([&](float x,float y,bool on) {
++            if (on) {++writes;Check(Near(x,0)&&Near(y,0),"centred upper chest has zero gyro error");}
++            return true;
++        });
++        Check(control.update(frame,aim,101)&&writes==1,"chest target drives the controller");
++    }
++    auto frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++    auto& joints=frame.actors[0].joints;
++    joints[neck_index].valid=false;aim.part=AimPart::Chest;
++    Check(!SelectTarget(frame,aim),"missing neck cannot silently aim at abdomen");
++    aim.part=AimPart::Abdomen;
++    Check(SelectTarget(frame,aim).has_value(),"abdomen does not need neck");
++    joints[spine_index].valid=false;
++    Check(!SelectTarget(frame,aim),"missing lower spine excludes abdomen");
++    joints[spine_index]={{0,0,0},true};joints[neck_index]=joints[spine_index];
++    aim.part=AimPart::Chest;
++    Check(!SelectTarget(frame,aim),"collapsed torso does not masquerade as upper chest");
++    joints[neck_index]={{NAN,0,0},true};
++    Check(!SelectTarget(frame,aim),"nonfinite torso excluded");
++    frame=DemoFrame(1000,600,100);
++    frame.actors[0].joints[spine_index]={{0,0,0},true};
++    frame.actors[0].joints[neck_index]={{0,0.8f,0},true};frame.actors[0].distance=1;
++    frame.actors[1].joints[spine_index]={{0.12f,-0.3f,0},true};
++    frame.actors[1].joints[neck_index]={{0.12f,0.46f,0},true};frame.actors[1].distance=10;
++    aim.radius_pixels=120;
++    for (auto priority:{AimPriority::Crosshair,AimPriority::Distance}) {
++        aim.priority=priority;aim.part=AimPart::Chest;
++        Check(SelectTarget(frame,aim)->id==2,"both priorities filter the corrected chest against radius");
++        aim.part=AimPart::Abdomen;
++        Check(SelectTarget(frame,aim)->id==1,"switching to abdomen changes the actual target");
++    }
++    frame.actors.resize(1);aim.part=AimPart::Chest;aim.radius_pixels=1000;
++    frame.actors[0].joints[neck_index].world.y=2;
++    Check(!SelectTarget(frame,aim),"off-screen chest rejected even when abdomen is visible");
++    Check(std::string(AimPartName(AimPart::Abdomen))=="abdomen","third part has distinct log name");
++}
++void FreeForAllDrawing() {
++    using namespace cfm;
++    auto frame=DemoFrame(1000,600,100);frame.actors[1].enemy=false;
++    Actor dead=frame.actors[1];dead.id=3;dead.alive=false;frame.actors.push_back(dead);
++    DrawConfig config;
++    Check(!config.free_for_all&&CountDrawActors(frame,config)==1,"team mode remains the default");
++    Check(BuildDrawing(frame,config).skeleton.size()==18,"normal drawing excludes same-camp roles");
++    config.free_for_all=true;
++    const auto all=BuildDrawing(frame,config);
++    Check(all.skeleton.size()==36&&all.boxes.size()==2&&all.top_lines.size()==2&&
++          all.head_markers.size()==2&&all.bars.size()==4&&all.labels.size()==4,
++          "free-for-all covers every visual for both camps while excluding dead actors");
++    Check(CountDrawActors(frame,config)==2,"free-for-all roster count includes same-camp roles");
++    frame.view_projection.v[15]=-1;
++    Check(BuildDrawing(frame,config).boxes.empty()&&CountDrawActors(frame,config)==2,
++          "roster count is independent of the view direction");
++    config.boxes=false;config.skeleton=false;config.top_lines=false;
++    Check(CountDrawActors(frame,config)==2,"visual switches do not alter the roster count");
++
++    constexpr std::uint64_t enemy=0x200000,friend_id=0x210000;
++    bool have_pose=true;std::size_t poses=0;
++    SceneProvider provider;
++    provider.scene=[&](Frame& out) {
++        out=DemoFrame(1000,600,0);out.actors[0].id=enemy;out.actors[1].id=friend_id;
++        out.actors[1].enemy=false;out.actors[1].distance=1;
++        for(auto& actor:out.actors)actor.joints={};return true;
++    };
++    provider.position=[](std::uint64_t,Vec3&){return false;};
++    provider.semantic_bones=[&](std::uint64_t,Actor& actor) {
++        ++poses;if(!have_pose)return false;
++        actor.joints=DemoFrame(1000,600,0).actors[0].joints;return true;
++    };
++    MemoryRead memory=[](std::uint64_t address,void* out,std::size_t size) {
++        if(size!=1 || (address!=enemy+sdk::Pawn::m_IsAlive&&address!=friend_id+sdk::Pawn::m_IsAlive))return false;
++        *static_cast<std::uint8_t*>(out)=1;return true;
++    };
++    GameReader reader(memory,provider);
++    Check(reader.read(frame,1000,600,100)&&poses==1&&!frame.actors[1].joints[0].valid,
++          "normal mode avoids excluded-camp bone walks");
++    Check(reader.read(frame,1000,600,101,true)&&poses==3&&frame.actors[1].joints[0].valid&&
++          frame.actors[1].enemy&&frame.free_for_all,
++          "free-for-all classifies every other player as an enemy and resolves their pose");
++    AimConfig aim;aim.radius_pixels=1000;aim.priority=AimPriority::Distance;
++    Check(SelectTarget(frame,aim)->id==friend_id,"free-for-all enemies are eligible targets irrespective of camp");
++    Check(reader.read(frame,1000,600,102)&&poses==4&&!frame.actors[1].joints[0].valid&&
++          !frame.actors[1].enemy&&!frame.free_for_all,
++          "normal mode restores camp rules and drops the excluded actor cache");
++    have_pose=false;
++    Check(reader.read(frame,1000,600,103,true)&&!frame.actors[1].joints[0].valid,
++          "re-enabling cannot restore an old same-camp pose");
+ }
+ void FootDrawing() {
+     using namespace cfm;
+@@ -187,6 +314,8 @@
+     using namespace cfm;
+     AimModes();
+     HeadAimAlignment();
++    TorsoTargeting();
++    FreeForAllDrawing();
+     FootDrawing();
+     auto frame=DemoFrame(1000,600,100);
+     const auto center=Project(frame.view_projection,{0,0,0},1000,600);
+--- a/tests/live_reader_tests.cpp
++++ b/tests/live_reader_tests.cpp
+@@ -294,6 +294,13 @@
+     assert(provider.scene(frame));Near(frame.actors[0].health->current,72.5f);
+     Near(frame.actors[0].armor->current,45);Near(frame.actors[0].armor->maximum,100);
+     assert(frame.actors[0].name==u8"玩家😀�");
++    // Same-camp actors still carry live details for free-for-all drawing;
++    // the local pawn in the same roster remains excluded at the source.
++    Put(info+0x138,std::int32_t{1});
++    assert(provider.scene(frame)&&frame.actors.size()==1&&!frame.actors[0].enemy);
++    assert(frame.actors[0].id==pawn&&frame.actors[0].health&&frame.actors[0].armor);
++    assert(frame.actors[0].name==u8"玩家😀�");
++    Put(info+0x138,std::int32_t{2});
+     Put(info+0x148,Vitals{0,100,20,NAN,100});assert(provider.scene(frame));
+     assert(!frame.actors[0].health&&frame.actors[0].armor&&frame.actors[0].armor->current==0);
+     // A replacement/invalid IL2CPP string must invalidate the name cache.
+--- a/tests/ui_tests.cpp
++++ b/tests/ui_tests.cpp
+@@ -68,6 +68,9 @@
+     for(std::size_t card=0;card<toggles.size();++card){
+         assert(tap(card%2?2050:1534,654+160*(card/2)));assert(!*toggles[card]);
+     }
++    assert(!config.free_for_all);
++    assert(tap(1534,1294)&&config.free_for_all);
++    assert(tap(1534,1294)&&!config.free_for_all);
+     // The new navigation keeps drawing settings and aim settings independent.
+     assert(!tap(960,770));
+     assert(tap(1534,654)&&aim.enabled);
+@@ -77,6 +80,11 @@
+     tap(1650,759);for(int i=0;i<90;++i)frame();
+     assert(tap(1650,885)&&aim.part==cfm::AimPart::Chest);
+     assert(aim.radius_pixels==old_radius&&aim.max_distance==old_distance);
++    tap(1650,759);for(int i=0;i<90;++i)frame();
++    assert(tap(1650,925)&&aim.part==cfm::AimPart::Abdomen);
++    assert(aim.radius_pixels==old_radius&&aim.max_distance==old_distance);
++    tap(1650,759);for(int i=0;i<90;++i)frame();
++    assert(tap(1650,845)&&aim.part==cfm::AimPart::Head);
+     // Both new dropdowns are independently selectable and modal over sliders.
+     tap(1500,883);for(int i=0;i<90;++i)frame();
+     assert(tap(1500,1009)&&aim.trigger==cfm::AimTrigger::Fire);
+@@ -117,11 +125,14 @@
+     io.AddMouseButtonEvent(0,false);small_frame();
+     io.AddMousePosEvent(700,400);io.AddMouseWheelEvent(0,-10);small_frame();small_frame();
+     // Both columns remain reachable when a smaller screen must scroll.
+-    io.AddMousePosEvent(615,432);small_frame();
++    io.AddMousePosEvent(615,272);small_frame();
+     io.AddMouseButtonEvent(0,true);assert(small_frame()&&!small_config.distances);
+     io.AddMouseButtonEvent(0,false);small_frame();small_frame();
+-    io.AddMousePosEvent(769,432);small_frame();
++    io.AddMousePosEvent(769,272);small_frame();
+     io.AddMouseButtonEvent(0,true);assert(small_frame()&&!small_config.enemy_count);
++    io.AddMouseButtonEvent(0,false);small_frame();
++    io.AddMousePosEvent(615,432);small_frame();
++    io.AddMouseButtonEvent(0,true);assert(small_frame()&&small_config.free_for_all);
+     io.AddMouseButtonEvent(0,false);small_frame();
+     io.DisplaySize={3040,1904};
+     ImGui::DestroyContext();std::puts("ui_tests: all checks passed");
+--- a/tools/run_device.sh
++++ b/tools/run_device.sh
+@@ -28,7 +28,7 @@
+ parser.add_argument('--adb', default=os.environ.get('CFM_ADB', os.environ.get('ADB', 'adb')),
+                     help='adb executable path (may contain spaces)')
+ parser.add_argument('--pid', type=int, help='optional PID; must match the current game process')
+-parser.add_argument('--aim', choices=['off', 'head', 'chest'], default='off')
++parser.add_argument('--aim', choices=['off', 'head', 'chest', 'abdomen'], default='off')
+ parser.add_argument('--trigger', choices=['always', 'fire', 'scope', 'scope-or-fire'], default='always')
+ parser.add_argument('--priority', choices=['crosshair', 'distance'], default='crosshair')
+ parser.add_argument('--read-backend', choices=['rt', 'proc'], default=None,
+@@ -49,13 +49,14 @@
+ parser.add_argument('--no-names', action='store_true')
+ parser.add_argument('--no-distances', action='store_true')
+ parser.add_argument('--no-count', action='store_true')
++parser.add_argument('--free-for-all', action='store_true', help='draw all other living players')
+ parser.add_argument('--menu', action='store_true', help='start with the drawing menu expanded')
+ parser.add_argument('--show-radius', action='store_true', help='show the aim radius circle')
+ parser.add_argument('--dry-run', action='store_true')
+ args = parser.parse_args(sys.argv[2:])
+ 
+ if args.aim != 'off' and not args.live:
+-    parser.error('--aim head/chest requires --live')
++    parser.error('--aim head/chest/abdomen requires --live')
+ if args.read_backend is not None and not args.live:
+     parser.error('--read-backend requires --live')
+ if args.fps is not None and not 30 <= args.fps <= 240:
+@@ -121,7 +122,7 @@
+         if value is not None:
+             argv += ['--' + name.replace('_', '-'), str(value)]
+     for name in ['no_skeleton', 'no_boxes', 'no_top_lines', 'no_health', 'no_armor',
+-                 'no_names', 'no_distances', 'no_count', 'menu', 'show_radius']:
++                 'no_names', 'no_distances', 'no_count', 'free_for_all', 'menu', 'show_radius']:
+         if getattr(args, name):
+             argv.append('--' + name.replace('_', '-'))
+     return argv

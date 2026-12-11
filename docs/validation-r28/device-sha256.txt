@@ -1,0 +1,3 @@
+4cafe527c1ed249a00b53263ad4da0a15d423f237ac10357791b24587b2af1bc  /sdcard/HUANMIE-CFM-tracking-activation-r28.sh
+2fbd9a1cc57cb0c7756d4c2e2ccb00520cc78877d338d97f4380e6a419e5b9bd  /sdcard/HUANMIE-CFM-diagnostics-20s-r28.sh
+0d1ab4a908e5058c0f5fc48c9f2b2df128ef18572f2884f25e98db7ab50897bc  /sdcard/HUANMIE-CFM-diagnostics-180s-r28.sh

@@ -1,0 +1,63 @@
+Consolidate compiler generated dependencies of target p256m
+Consolidate compiler generated dependencies of target everest
+Consolidate compiler generated dependencies of target cfm_launcher
+Consolidate compiler generated dependencies of target cfm_driver
+[  3%] Built target p256m
+[  3%] Built target everest
+[  4%] Built target cfm_driver
+[  5%] Built target cfm_launcher
+Consolidate compiler generated dependencies of target cfm_collision
+Consolidate compiler generated dependencies of target cfm_input
+Consolidate compiler generated dependencies of target cfm_imgui
+[  6%] Built target cfm_gyro
+[  7%] Built target cfm_collision
+[  8%] Built target cfm_input
+[ 11%] Built target cfm_imgui
+Consolidate compiler generated dependencies of target driver_probe
+Consolidate compiler generated dependencies of target input_tests
+[ 12%] Built target gyro_tests
+Consolidate compiler generated dependencies of target driver_tests
+[ 13%] Built target driver_probe
+[ 14%] Built target input_tests
+[ 16%] Built target driver_tests
+Consolidate compiler generated dependencies of target launcher_tests
+[ 17%] Built target launcher_tests
+Consolidate compiler generated dependencies of target cfm_core
+[ 18%] Built target cfm_core
+Consolidate compiler generated dependencies of target cfm_config
+Consolidate compiler generated dependencies of target cover_tests
+[ 19%] Built target cover_tests
+Consolidate compiler generated dependencies of target cfm_reader
+[ 20%] Built target cfm_config
+Consolidate compiler generated dependencies of target mbedcrypto
+[ 23%] Built target cfm_reader
+Consolidate compiler generated dependencies of target config_tests
+[ 69%] Built target mbedcrypto
+Consolidate compiler generated dependencies of target cfm_ui
+[ 70%] Built target config_tests
+Consolidate compiler generated dependencies of target reader_benchmark
+[ 70%] Building CXX object CMakeFiles/cfm_ui.dir/src/ui.cpp.o
+[ 71%] Built target reader_benchmark
+Consolidate compiler generated dependencies of target cover_probe
+Consolidate compiler generated dependencies of target core_tests
+[ 72%] Built target cover_probe
+[ 73%] Built target core_tests
+Consolidate compiler generated dependencies of target live_reader_tests
+Consolidate compiler generated dependencies of target physx_reader_tests
+[ 74%] Built target live_reader_tests
+Consolidate compiler generated dependencies of target mbedx509
+[ 75%] Built target physx_reader_tests
+[ 81%] Built target mbedx509
+Consolidate compiler generated dependencies of target mbedtls
+[ 91%] Built target mbedtls
+Consolidate compiler generated dependencies of target cfm_auth
+[ 93%] Built target cfm_auth
+Consolidate compiler generated dependencies of target auth_probe
+Consolidate compiler generated dependencies of target auth_tests
+[ 95%] Built target auth_probe
+[ 95%] Built target auth_tests
+[ 96%] Linking CXX static library libcfm_ui.a
+[ 98%] Built target cfm_ui
+Consolidate compiler generated dependencies of target ui_tests
+[ 99%] Linking CXX executable ui_tests
+[100%] Built target ui_tests

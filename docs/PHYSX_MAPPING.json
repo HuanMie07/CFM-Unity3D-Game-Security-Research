@@ -1,0 +1,142 @@
+{
+  "game_package": "com.tencent.tmgp.cf",
+  "game_version": "1.0.580.880",
+  "unity_version": "5.6.4p4",
+  "architecture": "arm64-v8a",
+  "provenance": "Live decrypted ARM64 code, Capstone disassembly and production read-only runtime probe. No IDA session.",
+  "modules": {
+    "unity": "libunity.so",
+    "il2cpp": "libil2cpp.so"
+  },
+  "scene": {
+    "module": "unity",
+    "slot": "0x143a8b8",
+    "vtable": "0x129d600",
+    "actors_pointer": "0x15f8",
+    "actor_count": "0x1600",
+    "actor_capacity": "0x1604"
+  },
+  "actor": {
+    "type_uint16": "0x8",
+    "static_type": 6,
+    "dynamic_type": 5,
+    "static_vtable_unity": "0x129f0e0",
+    "dynamic_vtable_unity": "0x129eb00",
+    "shape_storage": "0x28",
+    "shape_count_uint16": "0x30",
+    "single_shape_direct": true,
+    "static_pose": "0x90",
+    "static_control": "0x58",
+    "static_pose_buffer_bit": 6,
+    "stream_pointer": "0x60",
+    "static_buffer_pose": "0xb0",
+    "dynamic_body_to_actor": "0xb0",
+    "dynamic_control": "0x16c",
+    "dynamic_buffer_bit": 9,
+    "dynamic_buffer_body_to_actor": "0xd0",
+    "dynamic_body_to_world": "0x130",
+    "dynamic_global_pose": "bodyToWorld * inverse(bodyToActor)"
+  },
+  "shape": {
+    "vtable_unity": "0x129da20",
+    "type_uint16": "0x8",
+    "type": 7,
+    "control": "0x38",
+    "stream_pointer": "0x40",
+    "query_filter_data": "0x50",
+    "query_layer_word": 0,
+    "local_pose": "0x70",
+    "flags_byte": "0x90",
+    "geometry": "0x98",
+    "geometry_size": 48,
+    "scene_query_flag": 2,
+    "trigger_flag": 4,
+    "buffer_geometry_bit": 0,
+    "buffer_geometry": "0x38",
+    "buffer_local_pose_bit": 2,
+    "buffer_local_pose": "0x0",
+    "buffer_flags_bit": 6,
+    "buffer_flags_byte": "0x34",
+    "geometry_type": {
+      "sphere": 0,
+      "plane": 1,
+      "capsule": 2,
+      "box": 3,
+      "convex_mesh": 4,
+      "triangle_mesh": 5,
+      "heightfield_unverified": 6
+    }
+  },
+  "triangle_mesh": {
+    "vtable_unity": "0x12a3a30",
+    "type": 3,
+    "vertex_count": "0x20",
+    "triangle_count": "0x24",
+    "vertices_pointer": "0x28",
+    "indices_pointer": "0x30",
+    "flags_byte": "0xe0",
+    "uint16_index_bit": 1
+  },
+  "convex_mesh": {
+    "vtable_unity": "0x12a3210",
+    "type": 2,
+    "edge_count_uint16": "0x44",
+    "vertex_count_uint8": "0x46",
+    "polygon_count_uint8": "0x12",
+    "polygons_pointer": "0x48",
+    "polygon_stride": 20,
+    "polygon_index_base_uint16": "0x10",
+    "vertices": "polygons + polygonCount * 20",
+    "indices": "polygons + polygonCount * 20 + vertexCount * 15 + edgeCount * 2"
+  },
+  "layers": {
+    "module": "il2cpp",
+    "type_info_pointer_slot": "0xc8acdf0",
+    "chain": "module+slot -> pointer slot -> Il2CppClass* -> (+0xa0) staticFields",
+    "expected_class": "Layers",
+    "cover_fields": [
+      {
+        "index": 2,
+        "name": "World",
+        "layer": 12
+      },
+      {
+        "index": 5,
+        "name": "StaticActor",
+        "layer": 14
+      },
+      {
+        "index": 6,
+        "name": "SmallActor",
+        "layer": 17
+      },
+      {
+        "index": 7,
+        "name": "MediumActor",
+        "layer": 18
+      },
+      {
+        "index": 25,
+        "name": "Vehicle",
+        "layer": 28
+      }
+    ]
+  },
+  "snapshot": {
+    "max_age_ms": 150,
+    "update_interval_ms": 33,
+    "read_budget_bytes": 8388608,
+    "update_budget_ms": 65,
+    "identity_fields": [
+      "World",
+      "Game",
+      "Physics scene"
+    ],
+    "unknown_stops_lock": true
+  },
+  "limits": [
+    "Offsets are build-specific; process addresses must be refreshed.",
+    "Heightfield layout is unverified and invalidates the model when relevant.",
+    "Collision query layers do not implement material penetration or damage."
+  ]
+}

@@ -1,0 +1,24 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-android-probe
+[1/16] Building CXX object CMakeFiles/cfm_input.dir/src/input.cpp.o
+[2/16] Linking CXX static library libcfm_input.a
+[3/16] Building CXX object CMakeFiles/cfm_reader.dir/src/reader.cpp.o
+[4/16] Building CXX object CMakeFiles/cfm_core.dir/src/core.cpp.o
+[5/16] Linking CXX static library libcfm_core.a
+[6/16] Building CXX object CMakeFiles/cfm_ui.dir/src/ui.cpp.o
+[7/16] Building CXX object CMakeFiles/cfm_ui.dir/src/ui_fonts.cpp.o
+[8/16] Linking CXX static library libcfm_ui.a
+[9/16] Building CXX object CMakeFiles/reader_benchmark.dir/tools/reader_benchmark.cpp.o
+[10/16] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_ui_assets.cpp.o
+[11/16] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_input.cpp.o
+[12/16] Building CXX object CMakeFiles/cfm_reader.dir/src/live_reader.cpp.o
+[13/16] Linking CXX static library libcfm_reader.a
+[14/16] Building CXX object CMakeFiles/cfm_overlay.dir/src/main.cpp.o
+[15/16] Linking CXX executable reader_benchmark
+[16/16] Linking CXX executable cfm_overlay
+
+Built native ARM64 executables:
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-android-probe/cfm_overlay
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-android-probe/driver_probe
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/platform/cmake-android-probe/reader_benchmark

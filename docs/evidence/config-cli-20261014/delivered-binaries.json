@@ -1,0 +1,22 @@
+{
+  "cfm_overlay": {
+    "size": 21712768,
+    "sha256": "866593ddf9ae35e9e459a7aa4287f3faa0a1cbd819cb2ca16a334f0b1094a9e9"
+  },
+  "driver_probe": {
+    "size": 647456,
+    "sha256": "cdee8c5a7cb1a2b585ca03f1ae020d90ee90f7cfca250e6b71a608d43052b37e"
+  },
+  "reader_benchmark": {
+    "size": 2654200,
+    "sha256": "13a7bc74139ed5402f273622f2baac17beeba3b657b74808c890037269f9d40e"
+  },
+  "cover_probe": {
+    "size": 4014288,
+    "sha256": "676ed1c84e394c47567944f372a30bb3ed236e9031d60cb07d652c3dee69b431"
+  },
+  "auth_probe": {
+    "size": 6983248,
+    "sha256": "b4936a472a6c228d4115d3659ab5fd918e78b4c61327d2e9c72c0d7f7158020b"
+  }
+}

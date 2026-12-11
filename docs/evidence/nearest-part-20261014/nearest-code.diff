@@ -1,0 +1,310 @@
+--- before/include/cfm/core.hpp
++++ after/include/cfm/core.hpp
+@@ -96,7 +96,7 @@
+     bool health = true, armor = true, names = true, distances = true, enemy_count = true;
+     bool free_for_all = false;
+ };
+-enum class AimPart { Head, Chest, Abdomen };
++enum class AimPart { Head, Chest, Abdomen, Nearest };
+ enum class AimTrigger { Always, Fire, Scope, ScopeOrFire };
+ enum class AimPriority { Crosshair, Distance };
+ struct AimConfig {
+--- before/src/core.cpp
++++ after/src/core.cpp
+@@ -85,10 +85,13 @@
+     }
+     case AimPart::Abdomen:
+         return ProjectJoint(frame,actor,Bone::Chest);
++    case AimPart::Nearest:
++        return {};
+     }
+     return {};
+ }
+ std::optional<Vec3> AimWorldPoint(const Frame& frame,const Actor& actor,AimPart part,Vec2 screen){
++    if(part==AimPart::Nearest)return {};
+     const auto& spine=actor.joints[Idx(Bone::Chest)];
+     if(part==AimPart::Head){
+         const auto& head=actor.joints[Idx(Bone::Head)];
+@@ -103,11 +106,15 @@
+ }
+ std::optional<Target> ActorTarget(const Frame& frame,const Actor& actor,const AimConfig& config,
+                                 const std::optional<Vec3>& eye){
++    const bool nearest=config.part==AimPart::Nearest;
++    std::optional<Target> best;
+     const auto candidate=[&](Vec2 screen,const std::optional<Vec3>& world,const char* name,bool fallback)
+         ->std::optional<Target>{
+         if(!InViewport(screen,frame.width,frame.height))return {};
+         const float distance=ScreenDistance(screen,{frame.width*0.5f,frame.height*0.5f});
+         if(distance>config.radius_pixels)return {};
++        // A farther point cannot win, so avoid an unnecessary PhysX query.
++        if(best&&distance>=best->center_distance)return {};
+         if(config.cover_check&&(!world||!eye||frame.cover->model->raycast(*eye,*world).state!=Occlusion::Clear))return {};
+         return Target{actor.id,screen,distance,world.value_or(Vec3{}),name,fallback};
+     };
+@@ -116,16 +123,15 @@
+         const auto target=candidate(*selected,AimWorldPoint(frame,actor,config.part,*selected),AimPartName(config.part),false);
+         if(target)return target;
+     }
+-    if(!config.cover_check)return {};
+-    std::optional<Target> best;
++    if(!config.cover_check&&!nearest)return {};
+     const auto keep=[&](const std::optional<Target>& t){
+         if(t&&(!best||t->center_distance<best->center_distance))best=t;
+     };
+-    // The selected part wins even when another point is closer to the reticle.
+-    // Only after it fails do other exposed parts compete by reticle distance.
++    // Fixed parts retain priority. Nearest ranks every eligible body sample,
++    // applying the same visibility filter only when cover checking is enabled.
+     for(auto part:{AimPart::Head,AimPart::Chest,AimPart::Abdomen})if(part!=config.part){
+         const auto point=AimPoint(frame,actor,part);
+-        if(point)keep(candidate(*point,AimWorldPoint(frame,actor,part,*point),AimPartName(part),true));
++        if(point)keep(candidate(*point,AimWorldPoint(frame,actor,part,*point),AimPartName(part),!nearest));
+     }
+     static constexpr std::array<const char*,kBoneCount> names{{
+         "head","neck","abdomen","pelvis","left-shoulder","left-upper-arm","left-elbow","left-hand",
+@@ -134,7 +140,7 @@
+     }};
+     const auto world_candidate=[&](Vec3 p,const char* name){
+         const auto projected=Project(frame.view_projection,p,frame.width,frame.height);
+-        if(projected)keep(candidate(*projected,p,name,true));
++        if(projected)keep(candidate(*projected,p,name,!nearest));
+     };
+     for(std::size_t i=Idx(Bone::Pelvis);i<kBoneCount;++i)if(actor.joints[i].valid)
+         world_candidate(actor.joints[i].world,names[i]);
+@@ -290,6 +296,7 @@
+     case AimPart::Head: return "head";
+     case AimPart::Chest: return "chest";
+     case AimPart::Abdomen: return "abdomen";
++    case AimPart::Nearest: return "nearest";
+     }
+     return "unknown";
+ }
+--- before/src/main.cpp
++++ after/src/main.cpp
+@@ -48,7 +48,7 @@
+ void Usage() {
+     std::cout<<"CFM Native Overlay | CF 1.0.580.880 ARM64\n"
+         "  cfm_overlay --demo [--seconds 10]\n"
+-        "  cfm_overlay --live --pid PID [--aim off|head|chest|abdomen]\n"
++        "  cfm_overlay --live --pid PID [--aim off|head|chest|abdomen|nearest]\n"
+         "  --read-backend rt|proc (--live only; default: rt)\n"
+         "  cfm_overlay --inspect --pid PID [--seconds 10]\n"
+         "  --fps N (30..240; default: device maximum)\n"
+@@ -102,10 +102,10 @@
+             else if (arg=="--aim") {
+                 if (++i>=argc) throw std::invalid_argument("missing aim part");
+                 const std::string part=argv[i];
+-                if (part!="off" && part!="head" && part!="chest" && part!="abdomen")
+-                    throw std::invalid_argument("aim must be off/head/chest/abdomen");
++                if (part!="off" && part!="head" && part!="chest" && part!="abdomen" && part!="nearest")
++                    throw std::invalid_argument("aim must be off/head/chest/abdomen/nearest");
+                 out.aim.enabled=part!="off";
+-                out.aim.part=part=="abdomen"?cfm::AimPart::Abdomen:
++                out.aim.part=part=="nearest"?cfm::AimPart::Nearest:part=="abdomen"?cfm::AimPart::Abdomen:
+                     part=="chest"?cfm::AimPart::Chest:cfm::AimPart::Head;
+             } else if (arg=="--trigger") {
+                 if (++i>=argc) throw std::invalid_argument("missing aim trigger");
+--- before/src/ui.cpp
++++ after/src/ui.cpp
+@@ -68,9 +68,9 @@
+        status.gyro_available){aim.enabled=enabled;changed=true;}
+     changed|=Card(dl,right,x1,y,font,"显示范围","准星中心 · 白色圆圈",aim.show_radius,"##aim_circle");
+     y+=kCardHeight+kCardGap;
+-    static const char* parts[]={"头部","胸部","腹部"};
++    static const char* parts[]={"头部","胸部","腹部","最近部位"};
+     int part=static_cast<int>(aim.part);
+-    if(DropdownCard(dl,x0,x1,y,font,"瞄准部位",part,parts,3,"##aim_part")){
++    if(DropdownCard(dl,x0,x1,y,font,"瞄准部位",part,parts,4,"##aim_part")){
+         aim.part=static_cast<AimPart>(part);changed=true;
+     }
+     y+=kFieldStep;
+@@ -85,7 +85,9 @@
+         aim.priority=priority?AimPriority::Distance:AimPriority::Crosshair;changed=true;
+     }
+     y+=kFieldStep;
+-    changed|=SliderCard(dl,x0,split,y,font,"自瞄范围 · px",aim.radius_pixels,30,500,"##aim_radius");
++    const auto display=ImGui::GetIO().DisplaySize;
++    const float radius_limit=std::clamp(std::ceil(std::hypot(display.x,display.y)*0.5f),500.0f,10000.0f);
++    changed|=SliderCard(dl,x0,split,y,font,"自瞄范围 · px",aim.radius_pixels,30,radius_limit,"##aim_radius");
+     changed|=SliderCard(dl,right,x1,y,font,"最大距离 · m",aim.max_distance,1,300,"##aim_distance");
+     y+=kFieldStep;
+     changed|=SliderCard(dl,x0,split,y,font,"自瞄速度",aim.gyro.aim_speed,1,200,"##aim_speed");
+@@ -96,7 +98,8 @@
+     }
+     y+=kFieldStep;
+     changed|=SliderCard(dl,x0,split,y,font,"移动倍率",aim.gyro.multiplier,0.1f,4,"##aim_multiplier");
+-    changed|=Card(dl,right,x1,y,font,"掩体判断","所选部位优先 · 瞄准露出部位",aim.cover_check,"##aim_cover",kFieldHeight);
++    changed|=Card(dl,right,x1,y,font,"掩体判断",aim.part==AimPart::Nearest?
++        "露出部位 · 选择准星最近点":"所选部位优先 · 瞄准露出部位",aim.cover_check,"##aim_cover",kFieldHeight);
+     y+=kFieldStep;
+     Md3::Text(dl,font,Md3::M().label_fs,{x0,y+8},theme.on_surface_var,"方向设置");y+=44;
+     changed|=Card(dl,x0,split,y,font,"自动方向","跟随当前屏幕方向",aim.gyro.auto_orientation,"##aim_auto_orientation");
+--- before/tests/core_tests.cpp
++++ after/tests/core_tests.cpp
+@@ -135,6 +135,66 @@
+     frame.actors[0].joints[neck_index].world.y=2;
+     Check(!SelectTarget(frame,aim),"off-screen chest rejected even when abdomen is visible");
+     Check(std::string(AimPartName(AimPart::Abdomen))=="abdomen","third part has distinct log name");
++}
++void NearestTargeting() {
++    using namespace cfm;
++    auto frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++    auto& actor=frame.actors[0];actor.joints={};
++    const auto joint=[&](Bone bone,Vec3 p){actor.joints[static_cast<std::size_t>(bone)]={p,true};};
++    joint(Bone::Head,{0.3f,0.5f,0});joint(Bone::Neck,{0.3f,0.4f,0});
++    joint(Bone::Chest,{0.3f,0.2f,0});joint(Bone::RightHand,{0.5f,0,0});
++    joint(Bone::LeftToes,{-0.6f,-0.8f,0});
++    AimConfig aim;aim.enabled=true;aim.part=AimPart::Nearest;aim.radius_pixels=1000;
++    Check(std::string(AimPartName(aim.part))=="nearest","nearest has a distinct CLI/log name");
++    for(const auto& point:{std::pair<Vec3,const char*>{{0.3f,0.33f,0},"chest"},
++                          {{0.3f,0.2f,0},"abdomen"},{{0.5f,0,0},"right-hand"},
++                          {{-0.6f,-0.8f,0},"left-toes"}}) {
++        frame.view_projection.v[3]=-point.first.x;frame.view_projection.v[7]=-point.first.y;
++        const auto target=SelectTarget(frame,aim);
++        Check(target&&std::string(target->point_name)==point.second&&
++              Near(target->center_distance,0)&&!target->cover_fallback,
++              "nearest follows the reticle across torso, hand and foot without cover checking");
++    }
++    frame.view_projection.v[3]=0;frame.view_projection.v[7]=0;
++    const auto ring=BuildDrawing(frame,{}).head_markers.front();
++    frame.view_projection.v[3]=(500-ring.center.x)/500;
++    frame.view_projection.v[7]=(ring.center.y-300)/300;
++    const auto head=SelectTarget(frame,aim);
++    Check(head&&std::string(head->point_name)=="head"&&Near(head->center_distance,0),
++          "nearest head uses the hollow head-ring centre");
++
++    frame.view_projection.v[3]=0;frame.view_projection.v[7]=0;actor.joints={};
++    joint(Bone::RightForearm,{-0.2f,0.2f,0});joint(Bone::RightHand,{0.2f,-0.2f,0});
++    const auto middle=SelectTarget(frame,aim);
++    Check(middle&&Near(middle->center_distance,0)&&Near(middle->world.x,0)&&Near(middle->world.y,0),
++          "nearest considers the middle of a limb between its joints");
++    actor.joints={};joint(Bone::RightHand,{0.2f,0,0});
++    joint(Bone::LeftHand,{NAN,0,0});joint(Bone::LeftToes,{0,0,2});
++    joint(Bone::LeftShoulder,{2,0,0});
++    const auto valid=SelectTarget(frame,aim);
++    Check(valid&&std::string(valid->point_name)=="right-hand",
++          "nearest ignores missing, non-finite, clipped and off-screen samples");
++    aim.radius_pixels=99;Check(!SelectTarget(frame,aim),"nearest enforces the radius");
++    aim.radius_pixels=100;Check(SelectTarget(frame,aim).has_value(),"nearest includes the radius boundary");
++    actor.distance=301;Check(!SelectTarget(frame,aim),"nearest enforces world range");
++    actor.distance=20;actor.enemy=false;Check(!SelectTarget(frame,aim),"nearest excludes teammates");
++    actor.enemy=true;actor.alive=false;Check(!SelectTarget(frame,aim),"nearest excludes dead actors");
++    actor.alive=true;
++    Actor other=actor;other.id=2;other.distance=5;
++    other.joints[static_cast<std::size_t>(Bone::RightHand)].world.x=0.3f;
++    frame.actors.push_back(other);aim.radius_pixels=1000;
++    Check(SelectTarget(frame,aim)->id==1,"nearest part retains crosshair enemy priority");
++    aim.priority=AimPriority::Distance;
++    Check(SelectTarget(frame,aim)->id==2,"nearest part retains distance enemy priority");
++
++    frame=DemoFrame(3040,1904,100);frame.actors.resize(1);frame.actors[0].joints={};
++    auto& hand=frame.actors[0].joints[static_cast<std::size_t>(Bone::RightHand)];
++    hand={{1,1,0},true};aim.radius_pixels=500;
++    Check(!SelectTarget(frame,aim),"old radius excludes a distant screen corner");
++    aim.radius_pixels=std::ceil(std::hypot(frame.width,frame.height)*0.5f);
++    for(float x:{-1.0f,1.0f})for(float y:{-1.0f,1.0f}) {
++        hand.world={x,y,0};Check(SelectTarget(frame,aim).has_value(),"expanded range includes all four screen corners");
++    }
+ }
+ void FreeForAllDrawing() {
+     using namespace cfm;
+@@ -315,6 +375,7 @@
+     AimModes();
+     HeadAimAlignment();
+     TorsoTargeting();
++    NearestTargeting();
+     FreeForAllDrawing();
+     FootDrawing();
+     auto frame=DemoFrame(1000,600,100);
+--- before/tests/cover_tests.cpp
++++ after/tests/cover_tests.cpp
+@@ -136,6 +136,29 @@
+     assert(SelectTarget(frame,aim,101)->id==1);aim.priority=AimPriority::Distance;
+     assert(SelectTarget(frame,aim,101)->id==2);
+ }
++void NearestExposure(){
++    auto frame=Scene();frame.actors[0].joints={};
++    frame.actors[0].joints[static_cast<std::size_t>(Bone::RightForearm)]={{0,0,10},true};
++    frame.actors[0].joints[static_cast<std::size_t>(Bone::RightHand)]={{2,0,10},true};
++    AimConfig aim;aim.enabled=true;aim.part=AimPart::Nearest;aim.radius_pixels=1000;
++    SetCover(frame,{Box({0,0,5},{0.15f,5,0.01f})});
++    auto target=SelectTarget(frame,aim,101);assert(target&&Near(target->center_distance,0));
++    aim.cover_check=true;target=SelectTarget(frame,aim,101);
++    assert(target&&!target->cover_fallback&&Near(target->world.x,0.5f));
++    assert(frame.cover->model->raycast({},target->world).state==Occlusion::Clear);
++    // A blocked point closest to the reticle cannot beat a farther clear point.
++    assert(Near(target->center_distance,25));
++    assert(!SelectTarget(frame,aim,251)&&!SelectTarget(frame,aim,99));
++    auto changed=frame;++changed.physics_scene;assert(!SelectTarget(changed,aim,101));
++    int writes=0,stops=0;
++    AimController control([&](float,float,bool on){on?++writes:++stops;return true;});
++    assert(control.update(frame,aim,101)&&writes==1);
++    SetCover(frame,{Box({0,0,5},{5,5,0.1f})});
++    assert(!SelectTarget(frame,aim,102));
++    assert(control.update(frame,aim,102)&&stops==1&&!control.target());
++    aim.cover_check=false;
++    assert(control.update(frame,aim,103)&&writes==2&&control.target());
++}
+ void FreshnessAndStops(){
+     auto frame=Scene();SetCover(frame,{Box({100,100,5},{1,1,1})});
+     AimConfig aim;aim.enabled=true;aim.cover_check=true;aim.radius_pixels=1000;
+@@ -159,4 +182,4 @@
+     frame.weapon_type=WeaponType::Melee;assert(control.update(frame,aim,105)&&stops==2);
+ }
+ }
+-int main(){Geometry();CameraMath();Exposure();FreshnessAndStops();std::puts("cover_tests: all checks passed");}
++int main(){Geometry();CameraMath();Exposure();NearestExposure();FreshnessAndStops();std::puts("cover_tests: all checks passed");}
+--- before/tests/ui_tests.cpp
++++ after/tests/ui_tests.cpp
+@@ -84,6 +84,9 @@
+     assert(tap(1650,925)&&aim.part==cfm::AimPart::Abdomen);
+     assert(aim.radius_pixels==old_radius&&aim.max_distance==old_distance);
+     tap(1650,759);for(int i=0;i<90;++i)frame();
++    assert(tap(1650,965)&&aim.part==cfm::AimPart::Nearest);
++    assert(aim.radius_pixels==old_radius&&aim.max_distance==old_distance);
++    tap(1650,759);for(int i=0;i<90;++i)frame();
+     assert(tap(1650,845)&&aim.part==cfm::AimPart::Head);
+     // Both new dropdowns are independently selectable and modal over sliders.
+     tap(1500,883);for(int i=0;i<90;++i)frame();
+@@ -93,6 +96,10 @@
+     assert(tap(1990,1009)&&aim.priority==cfm::AimPriority::Distance);
+     assert(aim.radius_pixels==old_radius&&aim.max_distance==old_distance);
+     assert(tap(1500,1006)&&aim.radius_pixels!=old_radius);
++    assert(tap(1582,1006));
++    const float full_screen_radius=std::ceil(std::hypot(io.DisplaySize.x,io.DisplaySize.y)*0.5f);
++    assert(aim.radius_pixels==full_screen_radius&&aim.radius_pixels>500);
++    aim.radius_pixels=old_radius;
+     assert(!aim.cover_check);
+     const auto old_part=aim.part;const auto old_trigger=aim.trigger;const auto old_priority=aim.priority;
+     // The right-column cover switch shares the multiplier row, while all
+--- before/tools/cover_probe.cpp
++++ after/tools/cover_probe.cpp
+@@ -61,7 +61,7 @@
+             if(eye&&frame.cover->model){
+                 std::printf("eye=%.4f,%.4f,%.4f\n",eye->x,eye->y,eye->z);
+                 for(const auto& actor:frame.actors)if(actor.alive&&actor.enemy){
+-                    for(auto part:{cfm::AimPart::Head,cfm::AimPart::Chest,cfm::AimPart::Abdomen}){
++                    for(auto part:{cfm::AimPart::Head,cfm::AimPart::Chest,cfm::AimPart::Abdomen,cfm::AimPart::Nearest}){
+                         auto one=frame;one.actors={actor};cfm::AimConfig aim;aim.part=part;
+                         aim.radius_pixels=10000;const auto selected=cfm::SelectTarget(one,aim);
+                         if(selected){
+--- before/tools/run_device.sh
++++ after/tools/run_device.sh
+@@ -28,7 +28,7 @@
+ parser.add_argument('--adb', default=os.environ.get('CFM_ADB', os.environ.get('ADB', 'adb')),
+                     help='adb executable path (may contain spaces)')
+ parser.add_argument('--pid', type=int, help='optional PID; must match the current game process')
+-parser.add_argument('--aim', choices=['off', 'head', 'chest', 'abdomen'], default='off')
++parser.add_argument('--aim', choices=['off', 'head', 'chest', 'abdomen', 'nearest'], default='off')
+ parser.add_argument('--trigger', choices=['always', 'fire', 'scope', 'scope-or-fire'], default='always')
+ parser.add_argument('--priority', choices=['crosshair', 'distance'], default='crosshair')
+ parser.add_argument('--read-backend', choices=['rt', 'proc'], default=None,
+@@ -57,7 +57,7 @@
+ args = parser.parse_args(sys.argv[2:])
+ 
+ if args.aim != 'off' and not args.live:
+-    parser.error('--aim head/chest/abdomen requires --live')
++    parser.error('--aim head/chest/abdomen/nearest requires --live')
+ if args.read_backend is not None and not args.live:
+     parser.error('--read-backend requires --live')
+ if args.cover_check and args.demo:

@@ -1,0 +1,10 @@
+{
+  "stopped_pid": 11424,
+  "restored_pid": 21344,
+  "launcher_exit": 0,
+  "parent_pid": 1,
+  "session_id": 21344,
+  "restored_config_unchanged": true,
+  "target_fps": 165,
+  "screenshot": "device-drawing-restored.png"
+}

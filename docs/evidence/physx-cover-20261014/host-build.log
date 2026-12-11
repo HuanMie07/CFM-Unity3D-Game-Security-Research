@@ -1,0 +1,43 @@
+Consolidate compiler generated dependencies of target cfm_gyro
+Consolidate compiler generated dependencies of target cfm_collision
+Consolidate compiler generated dependencies of target cfm_driver
+Consolidate compiler generated dependencies of target cfm_input
+[  4%] Built target cfm_input
+[  8%] Built target cfm_gyro
+[ 12%] Built target cfm_driver
+[ 17%] Built target cfm_collision
+Consolidate compiler generated dependencies of target cfm_imgui
+Consolidate compiler generated dependencies of target gyro_tests
+Consolidate compiler generated dependencies of target input_tests
+Consolidate compiler generated dependencies of target driver_probe
+[ 27%] Built target cfm_imgui
+[ 31%] Built target gyro_tests
+[ 36%] Built target input_tests
+[ 40%] Built target driver_probe
+Consolidate compiler generated dependencies of target driver_tests
+Consolidate compiler generated dependencies of target cfm_core
+Consolidate compiler generated dependencies of target cfm_ui
+[ 44%] Built target driver_tests
+[ 48%] Built target cfm_core
+[ 61%] Built target cfm_ui
+Consolidate compiler generated dependencies of target cfm_reader
+Consolidate compiler generated dependencies of target ui_tests
+[ 63%] Building CXX object CMakeFiles/cover_tests.dir/tests/cover_tests.cpp.o
+[ 65%] Building CXX object CMakeFiles/ui_tests.dir/tests/ui_tests.cpp.o
+[ 74%] Built target cfm_reader
+Consolidate compiler generated dependencies of target reader_benchmark
+[ 76%] Building CXX object CMakeFiles/cover_probe.dir/tools/cover_probe.cpp.o
+[ 80%] Built target reader_benchmark
+Consolidate compiler generated dependencies of target core_tests
+[ 85%] Built target core_tests
+Consolidate compiler generated dependencies of target live_reader_tests
+[ 89%] Built target live_reader_tests
+[ 91%] Building CXX object CMakeFiles/physx_reader_tests.dir/tests/physx_reader_tests.cpp.o
+[ 93%] Linking CXX executable ui_tests
+[ 93%] Built target ui_tests
+[ 95%] Linking CXX executable cover_probe
+[ 95%] Built target cover_probe
+[ 97%] Linking CXX executable cover_tests
+[100%] Linking CXX executable physx_reader_tests
+[100%] Built target cover_tests
+[100%] Built target physx_reader_tests

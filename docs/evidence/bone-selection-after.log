@@ -1,0 +1,72 @@
+pawn=7181a29000 mesh=70d1a1f160 root=73aa494840 samples=240 valid=240
+SELECTED native=73aa8db7e0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips
+SELECTED native=73aa869a80 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine
+SELECTED native=73aa9087e0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck
+SELECTED native=73aa8b92e0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav
+SELECTED native=73aa876f20 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm
+SELECTED native=73aa8762c0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm
+SELECTED native=73aa8fada0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand
+SELECTED native=73aa8c3f00 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand/b_RightWeapon
+SELECTED native=73aa8c2e20 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand/b_RightThumb1
+SELECTED native=73aa865ca0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand/b_RightIndex1
+SELECTED native=73aa8e2080 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav
+SELECTED native=73aa87bf00 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm
+SELECTED native=73aa8670e0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm
+SELECTED native=73aa8d88a0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand
+SELECTED native=73aa878ea0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand/b_LeftWeapon
+SELECTED native=73aa9115a0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand/b_LeftThumb1
+SELECTED native=73aa8aa340 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand/b_LeftIndex1
+SELECTED native=73aa8b87a0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_Spine/b_Neck/b_Head
+SELECTED native=73aa89cea0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_RightLegUpper
+SELECTED native=73aa911900 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_RightLegUpper/b_RightLeg
+SELECTED native=73aa89d8c0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_RightLegUpper/b_RightLeg/b_RightAnkle
+SELECTED native=73aa8fa6e0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_RightLegUpper/b_RightLeg/b_RightAnkle/b_RightToe
+SELECTED native=73aa945620 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_LeftLegUpper
+SELECTED native=73aa8c1e60 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_LeftLegUpper/b_LeftLeg
+SELECTED native=73aa88a900 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_LeftLegUpper/b_LeftLeg/b_LeftAnkle
+SELECTED native=73aa8d25a0 sampled=0 path=/CF_BaChangWanOu(Clone)/Bip01/b_Hips/b_LeftLegUpper/b_LeftLeg/b_LeftAnkle/b_LeftToe
+SELECTED native=73aa32b520 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root
+SELECTED native=73a9f11220 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips
+SELECTED native=73aa91e140 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine
+SELECTED native=73aa860a80 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck
+SELECTED native=73aa8ee440 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav
+SELECTED native=73aa8665a0 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm
+SELECTED native=73aa8fd1a0 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm
+SELECTED native=73aa8b63a0 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand
+SELECTED native=73aa866b40 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand/b_RightWeapon
+SELECTED native=73aa8df5c0 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand/b_RightThumb1
+SELECTED native=73aa901880 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_RightClav/b_RightArm/b_RightForeArm/b_RightHand/b_RightIndex1
+SELECTED native=73aa86e280 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav
+SELECTED native=73aa938060 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm
+SELECTED native=73aa940400 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm
+SELECTED native=73aa8b7b40 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand
+SELECTED native=73aa8f3540 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand/b_LeftWeapon
+SELECTED native=73aa913880 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand/b_LeftThumb1
+SELECTED native=73aa8e8140 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_LeftClav/b_LeftArm/b_LeftForeArm/b_LeftHand/b_LeftIndex1
+SELECTED native=73aa8bbda0 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_Spine/b_Neck/b_Head
+SELECTED native=73aa8cf9c0 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_RightLegUpper
+SELECTED native=73aa940f40 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_RightLegUpper/b_RightLeg
+SELECTED native=73aa8b8560 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_RightLegUpper/b_RightLeg/b_RightAnkle
+SELECTED native=73aa8d2fc0 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_RightLegUpper/b_RightLeg/b_RightAnkle/b_RightToe
+SELECTED native=73aa1c8ce0 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_LeftLegUpper
+SELECTED native=73aa1bfe00 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_LeftLegUpper/b_LeftLeg
+SELECTED native=73a9de8a00 sampled=240 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_LeftLegUpper/b_LeftLeg/b_LeftAnkle
+SELECTED native=73a9de7020 sampled=0 path=/CF_BaChangWanOu(Clone)/b_Root/Bip01/b_Hips/b_LeftLegUpper/b_LeftLeg/b_LeftAnkle/b_LeftToe
+RELATIVE_POSE joint=Head valid=240 changes=179 max_delta=0.013174
+RELATIVE_POSE joint=Neck valid=240 changes=179 max_delta=0.011566
+RELATIVE_POSE joint=Chest valid=240 changes=0 max_delta=0.000001
+RELATIVE_POSE joint=Pelvis valid=240 changes=0 max_delta=0.000000
+RELATIVE_POSE joint=LeftShoulder valid=240 changes=179 max_delta=0.010642
+RELATIVE_POSE joint=LeftUpperArm valid=240 changes=179 max_delta=0.011033
+RELATIVE_POSE joint=LeftForearm valid=240 changes=179 max_delta=0.009492
+RELATIVE_POSE joint=LeftHand valid=240 changes=179 max_delta=0.008783
+RELATIVE_POSE joint=RightShoulder valid=240 changes=179 max_delta=0.010699
+RELATIVE_POSE joint=RightUpperArm valid=240 changes=179 max_delta=0.011041
+RELATIVE_POSE joint=RightForearm valid=240 changes=179 max_delta=0.009496
+RELATIVE_POSE joint=RightHand valid=240 changes=179 max_delta=0.008725
+RELATIVE_POSE joint=LeftThigh valid=240 changes=0 max_delta=0.000001
+RELATIVE_POSE joint=LeftCalf valid=240 changes=179 max_delta=0.018198
+RELATIVE_POSE joint=LeftFoot valid=240 changes=179 max_delta=0.012973
+RELATIVE_POSE joint=RightThigh valid=240 changes=0 max_delta=0.000001
+RELATIVE_POSE joint=RightCalf valid=240 changes=179 max_delta=0.013104
+RELATIVE_POSE joint=RightFoot valid=240 changes=179 max_delta=0.012729

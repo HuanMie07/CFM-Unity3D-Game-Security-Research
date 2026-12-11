@@ -1,0 +1,8 @@
+{
+  "ui_reset": true,
+  "default_config_written": true,
+  "fps_before_reset": 60,
+  "fps_after_reset": 165,
+  "aim_enabled": false,
+  "default_rotation_before_auto_orientation": 2
+}

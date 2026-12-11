@@ -1,0 +1,60 @@
+{
+  "snapshot_time": "2026-10-14T03:44:28+08:00",
+  "serial": "HA2AG76J",
+  "game_pid": 6929,
+  "overlay_pid": 8918,
+  "deployed_path": "/data/local/tmp/cfm_native_overlay/cfm_overlay",
+  "binary_sha256": "c22d0aae4ca2d253a4721d6fc7689d0783ded90de665374affdc5eda189145c8",
+  "remote_hash_output": "c22d0aae4ca2d253a4721d6fc7689d0783ded90de665374affdc5eda189145c8  /data/local/tmp/cfm_native_overlay/cfm_overlay\nc22d0aae4ca2d253a4721d6fc7689d0783ded90de665374affdc5eda189145c8  /proc/8918/exe",
+  "local_deployed_running_hashes_match": true,
+  "binaries": {
+    "cfm_overlay": {
+      "sha256": "c22d0aae4ca2d253a4721d6fc7689d0783ded90de665374affdc5eda189145c8",
+      "matches_android_build": true
+    },
+    "driver_probe": {
+      "sha256": "cdee8c5a7cb1a2b585ca03f1ae020d90ee90f7cfca250e6b71a608d43052b37e",
+      "matches_android_build": true
+    },
+    "reader_benchmark": {
+      "sha256": "13a7bc74139ed5402f273622f2baac17beeba3b657b74808c890037269f9d40e",
+      "matches_android_build": true
+    },
+    "cover_probe": {
+      "sha256": "676ed1c84e394c47567944f372a30bb3ed236e9031d60cb07d652c3dee69b431",
+      "matches_android_build": true
+    }
+  },
+  "last_logged_config_line": "draw_config boxes=1 top_lines=0 skeleton=1 health=1 armor=1 names=1 distances=1 count=1 free_for_all=0 aim_enabled=1 aim_part=nearest aim_trigger=scope-or-fire aim_priority=crosshair cover_check=0 aim_radius=1794 aim_max_distance=300 aim_speed=200 sensitivity=32 multiplier=0.934467 auto_orientation=1 rotation=1 invert_x=0 invert_y=0 swap_xy=0 show_radius=1",
+  "last_logged_config": {
+    "boxes": "1",
+    "top_lines": "0",
+    "skeleton": "1",
+    "health": "1",
+    "armor": "1",
+    "names": "1",
+    "distances": "1",
+    "count": "1",
+    "free_for_all": "0",
+    "aim_enabled": "1",
+    "aim_part": "nearest",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "cover_check": "0",
+    "aim_radius": "1794",
+    "aim_max_distance": "300",
+    "aim_speed": "200",
+    "sensitivity": "32",
+    "multiplier": "0.934467",
+    "auto_orientation": "1",
+    "rotation": "1",
+    "invert_x": "0",
+    "invert_y": "0",
+    "swap_xy": "0",
+    "show_radius": "1"
+  },
+  "observed_user_menu": "expanded",
+  "processes_left_running": true,
+  "log_snapshot_sha256": "036a08541f15523da65343b3038180fb87b4755493128df8e62a179a14393c69",
+  "config_note": "Deployment preserved the actual predeployment configuration; the user subsequently selected nearest and radius=1794. No configuration is changed during evidence collection."
+}

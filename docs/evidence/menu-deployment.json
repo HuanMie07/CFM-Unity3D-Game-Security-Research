@@ -1,0 +1,27 @@
+{
+  "game_pid": 5007,
+  "previous_overlay_pids": [
+    20174
+  ],
+  "overlay_pid": 27329,
+  "command": [
+    "/data/local/tmp/cfm_native_overlay/cfm_overlay",
+    "--inspect",
+    "--pid",
+    "5007",
+    "--aim",
+    "off",
+    "--seconds",
+    "0",
+    "--menu"
+  ],
+  "log": "/data/local/tmp/cfm_native_overlay/run-menu-leg-fixed-20261013.log",
+  "sha256": {
+    "cfm_overlay": "e66e20240a6578d1dcbba9d5f34a9282b5c6c469bf5d6c94dbefad73d48b874c",
+    "driver_probe": "18184e34e2f6b3ae3b0a5d2a5d7dc018d5d03f0a7ba64cd8a4eab4482507d8a3",
+    "reader_benchmark": "266df533a87f753b6aebc5d1fd2b52227b4b06fcd1b960880dcb588d6bd424c6"
+  },
+  "old_layer_removed": true,
+  "fps_option_omitted": true,
+  "time_local": "2026-10-13T20:30:30.079081+08:00"
+}

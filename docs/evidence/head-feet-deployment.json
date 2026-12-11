@@ -1,0 +1,37 @@
+{
+  "time": "2026-10-14T00:19:15.887505+08:00",
+  "config": {
+    "boxes": "1",
+    "top_lines": "1",
+    "skeleton": "1",
+    "health": "1",
+    "armor": "1",
+    "names": "1",
+    "distances": "1",
+    "count": "1",
+    "aim_enabled": "1",
+    "aim_part": "head",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "aim_radius": "500",
+    "aim_max_distance": "300",
+    "aim_speed": "200",
+    "sensitivity": "39",
+    "multiplier": "0.491476",
+    "auto_orientation": "1",
+    "rotation": "1",
+    "invert_x": "0",
+    "invert_y": "0",
+    "swap_xy": "0",
+    "show_radius": "1"
+  },
+  "binaries": {
+    "driver_probe": "e8da89940ba902f1aea5870097c44097ac84ff0f597a249d966d5e0b8b77fc0a",
+    "cfm_overlay": "4a1477322e0f40b46a245b25a61fe9ee7dafd6628fedcc71e02e37db87bc5152",
+    "reader_benchmark": "3c3fee0800e251b74bc9fd207f9dc90399a8f96aff10eb3ed689662ff4090698"
+  },
+  "verified_at": "2026-10-14T00:20:56.976417+08:00",
+  "device_state": "8544\n14234\n4a1477322e0f40b46a245b25a61fe9ee7dafd6628fedcc71e02e37db87bc5152  /data/local/tmp/cfm_native_overlay/cfm_overlay\n",
+  "overlay_matches": true,
+  "replay": "sh tools/run_device.sh --live --read-backend proc --seconds 0 --aim head --trigger scope-or-fire --priority crosshair --radius 500 --max-distance 300 --speed 200 --sensitivity 39 --multiplier 0.491476 --show-radius"
+}

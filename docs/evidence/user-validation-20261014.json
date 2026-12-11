@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-10-14T00:27:20.528138+08:00",
+  "source": "user_reply_in_current_session",
+  "head_and_feet": {
+    "question": "新版已运行，请测试头部自瞄是否对准白色头圈中心，以及左右脚部连线是否显示正常。",
+    "answer": "头部和脚部都正常"
+  },
+  "earlier_trigger_regression": {
+    "answer": "都没有问题了"
+  },
+  "device_policy": "保持当前游戏和绘制运行供用户测试"
+}

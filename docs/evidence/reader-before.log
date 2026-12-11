@@ -1,0 +1,4 @@
+samples=56 ok=25 sample_hz=24.5 mean_ms=16.146 p95_ms=44.139 max_ms=51.469 reads/sample=8058.5 camera_ok=10 camera_reads=9.5 actors=6 joint_actors=6
+samples=52 ok=29 sample_hz=28.7 mean_ms=17.314 p95_ms=33.783 max_ms=35.054 reads/sample=10058.6 camera_ok=15 camera_reads=9.9 actors=6 joint_actors=6
+samples=40 ok=29 sample_hz=28.8 mean_ms=23.108 p95_ms=35.844 max_ms=36.481 reads/sample=13066.4 camera_ok=22 camera_reads=10.7 actors=6 joint_actors=6
+samples=42 ok=30 sample_hz=29.7 mean_ms=21.946 p95_ms=34.643 max_ms=35.053 reads/sample=12873.7 camera_ok=19 camera_reads=10.4 actors=6 joint_actors=6

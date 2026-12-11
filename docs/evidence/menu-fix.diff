@@ -1,0 +1,2955 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -35,6 +35,27 @@
+ target_link_libraries(cfm_reader PUBLIC cfm_core)
+ target_compile_options(cfm_reader PRIVATE -Wall -Wextra)
+ 
++add_library(cfm_input STATIC src/input.cpp)
++target_include_directories(cfm_input PUBLIC include)
++target_compile_options(cfm_input PRIVATE -Wall -Wextra)
++
++if(CFM_BUILD_OVERLAY OR CFM_BUILD_TESTS)
++    add_library(cfm_imgui STATIC
++        third_party/imgui/imgui.cpp
++        third_party/imgui/imgui_draw.cpp
++        third_party/imgui/imgui_tables.cpp
++        third_party/imgui/imgui_widgets.cpp)
++    target_include_directories(cfm_imgui PUBLIC third_party/imgui)
++    add_library(cfm_ui STATIC src/ui.cpp src/ui_fonts.cpp
++        third_party/top_kernel_ui/src/ui_anim.cpp
++        third_party/top_kernel_ui/src/ui_md3.cpp
++        third_party/top_kernel_ui/src/ui_theme.cpp)
++    target_include_directories(cfm_ui PUBLIC include third_party/top_kernel_ui/include
++        PRIVATE third_party/top_kernel_ui)
++    target_link_libraries(cfm_ui PUBLIC cfm_imgui)
++    target_compile_options(cfm_ui PRIVATE -Wall -Wextra)
++endif()
++
+ add_executable(driver_probe tools/driver_probe.cpp)
+ target_link_libraries(driver_probe PRIVATE cfm_driver)
+ 
+@@ -45,22 +66,21 @@
+     if(NOT ANDROID)
+         message(FATAL_ERROR "The native overlay target is Android-only; build host tests without CFM_BUILD_OVERLAY")
+     endif()
+-    add_library(cfm_imgui STATIC
+-        third_party/imgui/imgui.cpp
+-        third_party/imgui/imgui_draw.cpp
+-        third_party/imgui/imgui_tables.cpp
+-        third_party/imgui/imgui_widgets.cpp
+-        third_party/imgui/imgui_impl_opengl3.cpp)
+-    target_include_directories(cfm_imgui PUBLIC third_party/imgui)
+-    target_compile_definitions(cfm_imgui PUBLIC IMGUI_IMPL_OPENGL_ES3)
+-    target_link_libraries(cfm_imgui PUBLIC GLESv3)
++    add_library(cfm_imgui_gl STATIC third_party/imgui/imgui_impl_opengl3.cpp)
++    target_compile_definitions(cfm_imgui_gl PUBLIC IMGUI_IMPL_OPENGL_ES3)
++    target_link_libraries(cfm_imgui_gl PUBLIC cfm_imgui GLESv3)
+ 
+     add_executable(cfm_overlay
+         src/main.cpp
+-        src/platform/android_surface.cpp)
+-    target_include_directories(cfm_overlay PRIVATE include third_party/native_surface)
++        src/platform/android_surface.cpp
++        src/platform/android_input.cpp
++        src/platform/android_ui_assets.cpp
++        third_party/top_kernel_ui/src/stb_image.cpp)
++    set_source_files_properties(third_party/top_kernel_ui/src/stb_image.cpp
++        PROPERTIES COMPILE_DEFINITIONS STBI_ONLY_PNG)
++    target_include_directories(cfm_overlay PRIVATE include third_party/native_surface third_party/top_kernel_ui)
+     target_compile_options(cfm_overlay PRIVATE -Wall -Wextra)
+-    target_link_libraries(cfm_overlay PRIVATE cfm_reader cfm_core cfm_driver cfm_gyro cfm_imgui
++    target_link_libraries(cfm_overlay PRIVATE cfm_reader cfm_core cfm_driver cfm_gyro cfm_input cfm_ui cfm_imgui_gl
+         android log dl EGL GLESv3 Threads::Threads)
+     install(TARGETS cfm_overlay driver_probe RUNTIME DESTINATION bin)
+ endif()
+@@ -75,7 +95,11 @@
+     target_link_libraries(core_tests PRIVATE cfm_reader cfm_core)
+     add_executable(live_reader_tests tests/live_reader_tests.cpp)
+     target_link_libraries(live_reader_tests PRIVATE cfm_reader)
+-    foreach(test_target IN ITEMS gyro_tests driver_tests core_tests live_reader_tests)
++    add_executable(input_tests tests/input_tests.cpp)
++    target_link_libraries(input_tests PRIVATE cfm_input)
++    add_executable(ui_tests tests/ui_tests.cpp)
++    target_link_libraries(ui_tests PRIVATE cfm_ui)
++    foreach(test_target IN ITEMS gyro_tests driver_tests core_tests live_reader_tests input_tests ui_tests)
+         # The checks use assert; keep them active under Release builds too.
+         target_compile_options(${test_target} PRIVATE -Wall -Wextra -UNDEBUG)
+         add_test(NAME ${test_target} COMMAND ${test_target})
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ 针对 CF `1.0.580.880` / Unity `5.6.4p4` / Android ARM64 的原生 C++ 工程。
+ 
+-当前版本包含人物骨骼、人物方框、从屏幕顶部中心到头部的天线，以及头部／胸部两种陀螺仪目标选择。RT-hook 使用用户提供的 `kernel.h` 协议；`601` 读内存、`603` 查询模块、`608` 陀螺仪输出。`fd=-1` 保留原协议约定。
++当前版本包含人物骨骼、方框、顶部天线、血量、护甲、名字、距离和局内人数，以及 Top-Kernel 风格的 ImGui 绘制菜单。八项绘制功能可独立开关，菜单每行两张卡片；音量加展开、音量减收起。保留菜单展开收起及组件动画，已删除程序启动动画和菜单音量键提示。另有头部／胸部两种陀螺仪目标选择。RT-hook 使用用户提供的 `kernel.h` 协议；`601` 读内存、`603` 查询模块、`608` 陀螺仪输出。`fd=-1` 保留原协议约定。
+ 
+ 驱动协议适配已实现。早期 RT-hook 预检返回 `EBADF`；用户随后刷入驱动，本轮绘制修复没有重新验证该通道。本次真机运行与证据使用只读 `--inspect --aim off`。历史探测和包内模块的静态兼容性证据见 [驱动预检](docs/DRIVER_PREFLIGHT.md)。
+ 
+@@ -12,7 +12,7 @@
+ - `bin/driver_probe`：只发送模块查询和读取的独立探测器。
+ - `bin/reader_benchmark`：只读采样基准工具，接受当前游戏 PID 和运行秒数。
+ - `include/`、`src/`：完整源码，绘图、游戏数据、陀螺算法和驱动分别封装。
+-- `tests/`：数学、绘制、目标选择、读链、驱动 ABI、陀螺停止及失败处理测试。
++- `tests/`：数学、绘制、目标选择、读链、驱动 ABI、陀螺停止、触摸解析和菜单交互测试。
+ - `docs/`：SDK 字段来源、原生布局证据、驱动分析、验证记录及 `evidence/` 中的本轮日志与截图。
+ - `tools/`：NDK 构建与设备启动脚本。
+ 
+@@ -47,7 +47,7 @@
+ ```sh
+ # 独立绘图演示；假人坐标，不读取游戏，也不输出陀螺仪。
+ ./cfm_overlay --demo --seconds 10
+-# 绘制目标帧率可选 30..240；通过 tools/run_device.sh 启动时默认取设备支持的最大刷新率
++# 绘制目标帧率可选 30..240；省略时自动取设备支持的最大刷新率
+ ./cfm_overlay --demo --fps 120 --seconds 10
+ 
+ # 真实游戏只读校验；需要 root 的 /proc/PID/mem 读取权限。
+@@ -64,9 +64,9 @@
+ 
+ `CURRENT_PID` 必须是当前 `pidof com.tencent.tmgp.cf` 的结果。程序会以前台方式运行，`SIGINT`／`SIGTERM` 正常退出会停止陀螺输出并释放悬浮层。强制 `SIGKILL` 无法执行任何进程清理代码。
+ 
+-功能开关：`--no-skeleton`、`--no-boxes`、`--no-top-lines`。自瞄参数：`--radius 220`、`--max-distance 300`、`--speed 40`、`--sensitivity 100`、`--multiplier 1`；距离单位为游戏 Unity 世界单位。`--aim` 只接受 `off`、`head`、`chest`。
++绘制功能默认全部开启。命令行可用 `--no-skeleton`、`--no-boxes`、`--no-top-lines`、`--no-health`、`--no-armor`、`--no-names`、`--no-distances`、`--no-count` 关闭对应功能；`--menu` 启动时展开菜单。自瞄参数：`--radius 220`、`--max-distance 300`、`--speed 40`、`--sensitivity 100`、`--multiplier 1`；距离单位为游戏 Unity 世界单位。`--aim` 只接受 `off`、`head`、`chest`。
+ 
+-绘制帧率参数为 `--fps N`（也接受 `--frame-rate N`），范围 `30..240`。通过 `tools/run_device.sh` 启动时，如果没有显式传入 `--fps`，脚本会读取 `dumpsys display` 的 `supportedRefreshRates`，自动选择设备当前支持的最大值；读取失败时回退到 `60`。这是绘制线程的目标帧率，实际显示还会受 EGL、SurfaceFlinger 和 GPU 负载限制。本设备当前活动模式为 `165 Hz`，因此省略参数时会传入 `--fps 165`。程序使用手动帧间隔，不再固定写死 16 ms；`240` 作为更高刷新设备的上限保留。
++绘制帧率参数为 `--fps N`（也接受 `--frame-rate N`），范围 `30..240`。直接执行 ELF 或通过 `tools/run_device.sh` 启动时，省略参数均会读取 `dumpsys display` 的 `supportedRefreshRates`，自动选择范围内设备支持的最大值；读取失败回退到 `60`。这是绘制线程的目标帧率，实际显示还会受活动面板模式、EGL、SurfaceFlinger 和 GPU 负载限制。本设备最大支持 `165 Hz`，本次直接执行 ELF 且省略帧率参数，日志为 `target_fps=165 source=display`。程序使用手动帧间隔；`240` 作为更高刷新设备的上限保留。
+ 
+ 屏幕顶部中间只绘制一个白色数字，显示当前局内存活敌人总数，包括视野外的敌人；计数独立于投影、方框和绘制开关。当前敌人列表为空或快照超过 `100 ms` 时显示 `0`。实测转身后 `boxes=0 enemies=6`。绘制层通过空触摸区域和无输入通道实现穿透，游戏按键和滑动事件继续落到游戏窗口。当前交付界面按用户后续要求移除了大块状态面板。触摸穿透依赖已验证的 Android 16 私有 `libgui.so` ABI；符号或布局不匹配时拒绝创建可见层。
+ 
+@@ -76,9 +76,13 @@
+ 
+ 肩锁骨连接到 `b_Neck`，每套完整身体骨架有 `16` 条白色线。隐藏 `Head → Neck` 短线，保留颈部到胸部和肩部连接。头环为纯白空心圆，内部不填色；按头颈投影距离计算半径，再单独放大 `25%`，最终范围 `3.75–22.5 px`。头环中心沿头颈方向上移 `半径 + 1.5 px`，避免脊椎线穿入；远处角色仍按投影缩小。跑动、下蹲和持枪动作会改变骨架姿态。缺失关节跳过对应连线，不能将 `HumanBodyBones` 枚举值当 mesh 下标或猜测胸部数组位置。
+ 
+-绿色方框包围有效投影关节及头环，含少量像素边距。黄色天线起点固定为 `(屏幕宽度 / 2, 0)`，终点停在头环朝向屏幕顶部的外侧边缘。骨架连接为人体显示拓扑。
++白色方框包围有效投影关节及头环，含少量像素边距。白色天线起点固定为 `(屏幕宽度 / 2, 0)`，终点停在头环朝向屏幕顶部的外侧边缘；方框、天线为 `1 px`，骨骼与头环为 `2.5 px`。骨架连接为人体显示拓扑。
+ 
+-具名节点映射会缓存，关节世界姿态每次从批量 TRS 快照重新计算；缓存还校验所选路径的 children 指针、数量和数组内容。采样线程与绘制线程各持有独立 reader/camera 状态，按目标帧率调度。投影使用稳定的 native render view/projection，删除了屏幕坐标平滑和旧屏幕点回退。关节世界坐标和绘制相机的短暂回退各最多 `50 ms`，完整角色快照最多显示 `100 ms`；死亡和离场会清理关节缓存。本机训练场采样与绘制均约 `165 Hz`。
++护甲条贴在方框左侧，颜色为原天线橙色 `RGBA(255,195,75,220)`；绿色血条贴在右侧。名字位于方框上方，距离位于下方，显示一位小数的 `m`。两种文字使用相同字号，随未裁剪的人物投影高度缩小，并设可读下限；人物部分出屏不会单独改变字号。血量、护甲或名字读取失败时不伪造对应数据。
++
++具名节点映射会缓存，关节世界姿态每次从批量 TRS 快照重新计算；缓存还校验所选路径的 children 指针、数量和数组内容。节点发现与姿态读取分开：首次 TRS 读取失败保留完整节点映射并在下一次采样重试，避免把缺失的小腿／脚踝永久缓存。采样线程与绘制线程各持有独立 reader/camera 状态，按目标帧率调度。投影使用稳定的 native render view/projection，删除了屏幕坐标平滑和旧屏幕点回退。关节世界坐标和绘制相机的短暂回退各最多 `50 ms`，完整角色快照最多显示 `100 ms`；死亡和离场会清理关节缓存。本机训练场采样与绘制均约 `165 Hz`。
++
++菜单通过只读 evdev 观察触摸和音量键，不使用独占抓取、触摸注入或 uinput。显示层始终保持触摸穿透；触摸菜单位置时，同一触摸也会传给游戏。小屏内容可滚动，绘制与点击区域同步裁剪，右下角可调整菜单大小。
+ 
+ 陀螺目标选择只处理存活敌人、屏幕内目标以及指定半径和距离。失目标、超时帧、读取失败、停用或正常退出时停止输出；自瞄保留原始角色采样时间戳。当前真机测试使用 `--aim off`。
+ 
+@@ -89,6 +93,7 @@
+ - [SDK 字段与骨骼来源](docs/SDK_MAPPING.md)
+ - [全局角色、队伍和相机入口](docs/LIVE_MAPPING.md)
+ - [Unity 原生 Transform 与相机布局](docs/TRANSFORM_MAPPING.md)
++- [菜单来源、血甲名字字段与文字缩放](docs/MENU_MAPPING.md)
+ - [RT-hook 协议](docs/driver_protocol.md)
+ - [驱动通道、包内 loader 与兼容性检查](docs/DRIVER_PREFLIGHT.md)
+ - [本次验证记录](docs/VALIDATION.md)
+--- /dev/null
++++ b/docs/MENU_MAPPING.md
+@@ -0,0 +1,32 @@
++# 绘制菜单与附加字段
++
++UI 参考来源为用户提供的 `/Users/lxk/Downloads/Top-Kernel-main/app/src/main/core-native`。移入 `ui_anim`、`ui_theme`、`ui_md3`、中文及图标字体资源、品牌图标和 PNG 解码支持；来源路径与原始 SHA-256 记录在 [SOURCE.json](../third_party/top_kernel_ui/SOURCE.json)。当前主字体使用 `OPPOSans_H`，其余图标字体资源随源码保留。
++
++本工程只显示“绘制”导航，八项功能排成两列四行。保留参考组件的展开收起、开关、导航、滚动及主题动画，增加小屏点击裁剪；程序启动动画源文件及调用已删除。菜单左下不显示音量键提示，音量加展开、音量减收起仍有效。右下可调整面板大小。
++
++输入实现为只读 evdev 观察，不独占、注入或重放触摸；悬浮层保持空触摸区域和无输入通道。因此菜单范围内的触摸也会传入游戏。旋转坐标转换、多指释放、输入丢帧恢复及菜单交互由主机测试覆盖。
++
++## 游戏字段
++
++字段来自已导出的 `CF_1.0.580.880_ARM64/SDK/dump.cs`，类型 `WNEngine.PlayerInfo`，`TypeDefIndex: 15519`，声明始于第 `953592` 行。`Pawn + 0x418` 取得当前 `PlayerInfo`；运行时仍需检查指针和读取结果。
++
++| 显示数据 | 字段 | 类型 | 对象内偏移 | dump.cs 行 |
++|---|---|---|---|---:|
++| 玩家名字 | `m_NickName` | `string` | `0x70` | 953602 |
++| 当前护甲 | `m_AC` | `int` | `0x148` | 953655 |
++| 最大护甲 | `m_MaxAC` | `int` | `0x14c` | 953656 |
++| 当前血量 | `m_Health` | `float` | `0x154` | 953658 |
++| 最大血量 | `m_MaxHealth` | `int` | `0x158` | 953659 |
++
++血甲字段按连续 `20` 字节结构读取，校验有限值和有效最大值。名字按 IL2CPP UTF-16 字符串读取并转 UTF-8，缓存以当前信息对象和字符串指针校验。读取失败不显示虚构的满血、满甲或名字。
++
++距离由每次采样的本地玩家与目标世界位置计算，格式为 `%.1f m`，没有缓存固定距离。名字在框上，距离在框下。两种文字共同使用未裁剪人物投影高度 `h`：
++
++```text
++unit = clamp(min(screen_width, screen_height) / 1080, 0.8, 2.0)
++size = clamp(14 * unit * h / (h + 100 * unit), max(8, 5 * unit), 14 * unit)
++```
++
++近处字号受平滑上限控制，远处随投影缩小至可读下限；视口裁剪不改变字号。主机测试同时检查本地玩家／敌人移动导致的距离更新、文字透视缩放和出屏裁剪。
++
++当前护甲在框左，`RGBA(255,195,75,220)`；血量在框右，`RGBA(0,230,80,255)`。名字与距离为白色字加黑色阴影。方框／天线白色 `1 px`，骨骼／空心头环白色 `2.5 px`。局内人数独立于投影和其他开关，统计新鲜局内列表中的存活敌人。
+--- a/docs/VALIDATION.md
++++ b/docs/VALIDATION.md
+@@ -1,6 +1,6 @@
+ # 真机验证记录 — 2026-10-13
+ 
+-记录当前交付的绘制行为和实际采样结果。最新空心头环版本已部署，真机运行方式为 `--inspect --aim off --fps 165`。此前用户反馈转动视角和移动时已“基本跟手”。
++记录当前交付的菜单、文字缩放与腿骨修复，以及此前绘制优化的证据。最新版本已部署，真机运行方式为 `--inspect --aim off --menu`，省略帧率参数自动选择 `165`。游戏和 overlay 保持运行供用户测试。此前用户反馈转动视角和移动时已“基本跟手”。
+ 
+ ## 环境与成品
+ 
+@@ -13,17 +13,17 @@
+ | Unity | `5.6.4p4 IL2CPP` |
+ | 面板 | 最大支持且本次活动刷新率 `165 Hz` |
+ | 构建 | NDK `27.3.13750724`，CMake `3.22.1`，Android API `26` |
+-| 本次进程 | 游戏 PID `5007`；最新 overlay PID `28455` |
++| 本次进程 | 游戏 PID `5007`；最新 overlay PID `27329` |
+ 
+ PID、模块基址和 SurfaceFlinger layer id 是本次观察值。重放时重新获取当前 PID，reader 启动时重新读取模块基址。其他游戏版本及 OEM 私有 Surface ABI 需要独立验证。
+ 
+ 交付的 `bin/cfm_overlay` SHA-256：
+ 
+ ```text
+-00c504b793cce1301cabd4cce5618b8be8a565a6ea65d0a138edb8094ecbb2c3
+-```
+-
+-本机与真机文件哈希一致。部署时先校验 staging 文件，再正常停止旧 overlay，原子替换后启动。记录见 [hollow-head-deployment.json](evidence/hollow-head-deployment.json)；三个 executable 的哈希也在其中。源码、成品和证据的逐文件校验见包根目录 `MANIFEST.json` 与 `SHA256SUMS`。
++e66e20240a6578d1dcbba9d5f34a9282b5c6c469bf5d6c94dbefad73d48b874c
++```
++
++本机与真机文件哈希一致。部署时先校验 staging 文件，再正常停止旧 overlay，原子替换后启动。记录见 [menu-deployment.json](evidence/menu-deployment.json)；三个 executable 的哈希也在其中。源码、成品和证据的逐文件校验见包根目录 `MANIFEST.json` 与 `SHA256SUMS`。
+ 
+ ## 当前绘制行为
+ 
+@@ -33,12 +33,25 @@
+ - 顶部居中数字按新鲜角色列表中的 `alive && enemy` 计数，包括视野外目标，与方框数量、投影成功和绘制开关无关。训练场已观测 `boxes=0 enemies=6`。
+ - 角色快照超过 `100 ms` 后停止绘制、计数归零。关节世界坐标回退和绘制相机回退各最多 `50 ms`，回退不续期；没有屏幕坐标平滑或旧投影点回退。
+ - 具名骨骼优先整组选取模型的 `b_Root` 动画分支，姿势随实时 TRS 更新。没有冻结训练机器人的站姿，也没有强制拉直跑动、蹲下的骨架。
+-
+-[当前空心头环与隔墙骨架截图](evidence/head-bending-current.png)展示最新版本；截图中目标被墙遮挡，无法直接对照其模型姿势。[训练机器人动画截图](evidence/robot-motion-after.png)来自头环空心化之前的动画修复版本。
++- 方框与天线为白色 `1 px` 细线，身体骨骼与头环为白色 `2.5 px`。左侧为原天线橙色护甲条，右侧为绿色血条。
++- 名字在框上、距离在框下；两者按未裁剪投影高度共同缩放，远处缩小至可读下限。距离显示一位小数。
++- 八个独立开关排成两列四行；保留菜单和组件动画、字体、音量加展开／音量减收起，已移除启动动画和左下音量键提示。菜单触摸观察不独占输入，触摸也会进入游戏。
++
++[当前腿骨与文字截图](evidence/legs-labels-current.png)展示本轮真机结果，仅保留人物区域。[此前空心头环与隔墙骨架截图](evidence/head-bending-current.png)及[训练机器人动画截图](evidence/robot-motion-after.png)属于历史版本。
++
++## 单侧腿骨缺失修复
++
++用户指出一名机器人的腿骨不显示。[修复前运行日志](evidence/run-menu-before-leg.log)包含 1091 个六人 `bones=94` 区间，新建只读 reader 却可读取六名机器人的完整腿部节点，见 [scene-before.log](evidence/scene-before.log) 和[修复前人物截图](evidence/legs-before.png)。排查发现名称树遍历把单次 `NativePosition()` 读取失败当作节点不存在，随后长期缓存不完整映射。
++
++当前在发现阶段登记节点身份和祖先路径，再用完整候选统一批量读取 TRS；姿态读取失败时保留完整映射，下一次采样重试。回归测试向第一次右小腿读取注入一次失败，确认下一次小腿与脚踝均恢复；旧实现运行同样测试失败，见 [leg-regression-before.log](evidence/leg-regression-before.log)。这项修复没有添加固定姿态或伪造腿部坐标。
++
++最新截图可见人物双腿连线恢复。保存的本轮日志中，六人完整 `bones=96` 出现 230 个区间，六人 `bones=94` 为 0 个区间；转视角、部分出屏、死亡或切场时线段数会变化，不能将单个区间的线段数量视为所有帧完整性的保证。
++
++用当前源码重新编译的只读 [scene_probe.cpp](evidence/scene_probe.cpp)再次读取六名机器人，左右大腿、小腿、脚踝均有效，绘制结果为 `bones=96 boxes=6 labels=12`。同一时刻约 `5.6 m` 目标字号 `15.329 px`、约 `13.2 m` 目标字号 `9.659 px`，名字与距离字号一致，见 [scene-current.log](evidence/scene-current.log)。该探针只读取目标进程，不创建显示层、不接管输入。
+ 
+ ## 主机构建与测试
+ 
+-当前 ARM64 成品与主机测试目标均已重新构建，主机 `gyro_tests`、`driver_tests`、`core_tests`、`live_reader_tests` 共 `4/4 passed`。记录见 [host-LastTest.log](evidence/host-LastTest.log)，测试结束时间为 `2026-10-13 18:28 CST`。
++当前 ARM64 成品与主机测试目标均已重新构建，主机 `gyro_tests`、`driver_tests`、`core_tests`、`live_reader_tests`、`input_tests`、`ui_tests` 共 `6/6 passed`。记录见 [menu-host-LastTest.log](evidence/menu-host-LastTest.log)，测试结束时间为 `2026-10-13 20:29 CST`。[host-LastTest.log](evidence/host-LastTest.log)保留的是此前四项测试记录。
+ 
+ 工作目录中的本次检查命令：
+ 
+@@ -57,13 +70,17 @@
+ ctest --test-dir build/host --output-on-failure
+ ```
+ 
+-主机检查覆盖层级旋转/缩放、缓存和对象替换、动画分支选择、相机矩阵一致性、绘制几何、目标选择和驱动协议。数学及 mock-memory 测试不能代替驱动加载和实际陀螺输出验证。
++主机检查覆盖层级旋转/缩放、缓存和对象替换、动画分支选择、首次腿部读取失败恢复、相机矩阵一致性、绘制几何、文字投影缩放与裁剪、玩家移动后的距离更新、触摸解析、两列开关及小屏滚动点击裁剪、目标选择和驱动协议。数学及 mock-memory 测试不能代替驱动加载和实际陀螺输出验证。
+ 
+ ## 采样与显示
+ 
+ 下表按日志的每秒区间统计。`fps` 是绘制循环成功呈现的次数；`sample_hz` 是独立 reader 的成功采样率；`sample_ms` 是该区间每次采样尝试的平均耗时；`sample_age_ms` 是记录时使用的角色快照年龄。它们不代表游戏本身的 FPS。
+ 
+-| 指标 | 训练场动画 / 计数修复版 | 最新空心头环版，含切场 |
++本轮日志 [run-menu-leg-fixed.log](evidence/run-menu-leg-fixed.log)为定长快照，含 457 个区间，其中 438 个有效。有效区间绘制 FPS 中位数 `165`、范围 `161.515–165.174`，采样 Hz 中位数 `165`、范围 `117–166`，平均采样耗时中位数 `4.346 ms`，快照年龄中位数 `7 ms`、范围 `3–15 ms`。过期超过 `100 ms` 后仍绘制或计数的区间为 `0`。完整统计见 [menu-interval-statistics.json](evidence/menu-interval-statistics.json)。日志同时记录了真机音量键展开／收起和局内人数开关的实际变化。
++
++以下表格保留此前版本的历史观察，不作为本轮相同场景的性能对比：
++
++| 指标 | 训练场动画 / 计数修复版 | 此前空心头环版，含切场 |
+ |---|---:|---:|
+ | 日志区间数 | 85 | 530 |
+ | `valid=1` / `valid=0` | 85 / 0 | 427 / 103 |
+@@ -78,11 +95,11 @@
+ | `boxes=0` 且 `enemies>0` | 4 个区间 | 19 个区间 |
+ | 快照超过 100 ms 仍绘制或计数 | 0 | 0 |
+ 
+-来源为 [run-final.log](evidence/run-final.log)、[run-hollow-head.log](evidence/run-hollow-head.log)，机器可读统计见 [interval-statistics.json](evidence/interval-statistics.json)。这两个日志是已保存的定长快照，真机日志仍会继续增长。训练场日志通常含 6 个角色，最新日志通常只有 1 个角色，耗时不能作为相同场景的前后对比。切场期间成功采样率可为 0，旧快照年龄持续增加，但超过显示时限后 `valid=0`、没有角色绘制且敌人数为 0。
++来源为 [run-final.log](evidence/run-final.log)、[run-hollow-head.log](evidence/run-hollow-head.log)，机器可读统计见 [interval-statistics.json](evidence/interval-statistics.json)。这两个日志是已保存的历史快照。前者通常含 6 个角色，后者通常只有 1 个角色，耗时不能作为相同场景的前后对比。切场期间成功采样率可为 0，旧快照年龄持续增加，但超过显示时限后 `valid=0`、没有角色绘制且敌人数为 0。
+ 
+ 历史同场景 reader 优化基准从 `24.5–29.7 Hz` 提升至 `261.8–264.8 Hz`，主要通过缓存名称映射和批量读取 TRS；这份基准位于动画分支修复之前，且基准工具没有显示层，不能当作当前显示帧率。原始数据见 [reader-before.log](evidence/reader-before.log)、[reader-after.log](evidence/reader-after.log)。历史 SurfaceFlinger 刷新周期记录为 `6060606 ns`，约 `165 Hz`，见 [overlay-latency-motion.txt](evidence/overlay-latency-motion.txt)。
+ 
+-`--fps` / `--frame-rate` 接受 `30..240`。`tools/run_device.sh` 省略参数时选择设备支持的最大刷新率，读取失败则回退 `60`；直接执行 ELF 的默认值仍为 `60`，需显式传入目标值。实际可见刷新受活动面板模式、GPU 和 SurfaceFlinger 限制。本次设备使用 `165`，没有将其声称为真机 `240 Hz` 测试。
++`--fps` / `--frame-rate` 接受 `30..240`。当前直接执行 ELF 和使用启动脚本，省略参数均选择设备支持的最大刷新率，读取失败回退 `60`；本轮日志确认 `target_fps=165 source=display`。实际可见刷新受活动面板模式、GPU 和 SurfaceFlinger 限制。本次设备使用 `165`，未做真机 `240 Hz` 测试。
+ 
+ ## 训练机器人动画分支
+ 
+@@ -116,19 +133,18 @@
+ 
+ ## 触摸穿透
+ 
+-最新运行中的权威输入窗口记录见 [input-hollow-head.txt](evidence/input-hollow-head.txt)：
+-
+-```text
+-CFM Native Overlay ownerPid=28455
++最新运行中的权威输入窗口记录见 [input-menu-final.txt](evidence/input-menu-final.txt)：
++
++```text
++CFM Native Overlay ownerPid=27329
+ inputConfig=NO_INPUT_CHANNEL | TRUSTED_OVERLAY
+ touchableRegion=<empty>
+ 
+ com.tencent.tmgp.cf/.AFMainActivity
+ ownerPid=5007
+-touchingPointers=[Pointer(id=1, FINGER)]
+-```
+-
+-悬浮层无输入通道和可触摸区域，游戏窗口同时持有实际手指触点。本次证据仅保留 overlay 和游戏相关条目。Android 16 `WindowInfoHandle` ABI 初始化失败时，程序拒绝发布可见悬浮层。
++```
++
++悬浮层无输入通道和可触摸区域，本轮输入观察日志为 `grab=0`。[此前手指触点记录](evidence/input-hollow-head.txt)还包含游戏窗口实际持有的触点；不能将其当作本轮采集时刻的触点。证据仅保留 overlay 和游戏相关条目。Android 16 `WindowInfoHandle` ABI 初始化失败时，程序拒绝发布可见悬浮层。
+ 
+ ## 设备重放
+ 
+@@ -146,7 +162,7 @@
+   --inspect --pid "$CFM_GAME_PID" --aim off --seconds 0
+ ```
+ 
+-检查连续转视角和前后移动，确认骨骼贴合、透触；转身让目标全部离开视野，确认顶部数字仍计入存活敌人。目标死亡或离场后计数应更新，场景切换造成的数据过期应停止角色绘制并显示 `0`。
++检查连续转视角和前后移动，确认骨骼贴合、透触、双腿连线及名字／距离随投影大小缩放；按音量加展开菜单，确认两列八开关，再按音量减收起。转身让目标全部离开视野，确认顶部数字仍计入存活敌人；局内人数开关可隐藏数字。目标死亡或离场后计数应更新，场景切换造成的数据过期应停止角色绘制并显示 `0`。
+ 
+ 只读 probe 源码附在 `evidence/`。先构建 Android 库，再从工程根目录编译：
+ 
+@@ -177,10 +193,26 @@
+ done
+ ```
+ 
++本轮六人关节及字号探针可用相同编译器编译；其 `3040×1904` 投影尺寸对应本次设备，换屏需修改诊断源码尺寸。它直接包含生产 resolver，不再链接 `libcfm_reader.a`：
++
++```sh
++"$CFM_PROBE_CXX" -std=c++17 -O2 -static-libstdc++ -I include -I src \
++  docs/evidence/scene_probe.cpp \
++  build/android-arm64/libcfm_core.a build/android-arm64/libcfm_gyro.a \
++  -o build/android-arm64/scene_probe
++"$CFM_ADB" -s "$CFM_SERIAL" push build/android-arm64/scene_probe \
++  /data/local/tmp/cfm_native_overlay/scene_probe
++"$CFM_ADB" -s "$CFM_SERIAL" shell chmod 755 \
++  /data/local/tmp/cfm_native_overlay/scene_probe
++CFM_GAME_PID=$("$CFM_ADB" -s "$CFM_SERIAL" shell pidof com.tencent.tmgp.cf | tr -d '\r')
++"$CFM_ADB" -s "$CFM_SERIAL" shell \
++  "su -c '/data/local/tmp/cfm_native_overlay/scene_probe $CFM_GAME_PID'"
++```
++
+ ## 驱动和自瞄状态
+ 
+ RT-hook `601/603/608` 协议适配和头部/胸部陀螺算法已在源码及主机检查中覆盖。早期未刷驱动时预检得到 `EBADF`；用户随后已刷驱动，本轮没有复测该通道。当前真机运行只读 `--inspect --aim off`，不声明当前驱动仍为 `EBADF`，也不声明陀螺仪自瞄已经真机验证。`--live` 启动脚本会先运行 `driver_probe`，失败时不启动 overlay。
+ 
+ ## 改动记录
+ 
+-[fix.diff](evidence/fix.diff)仅比较本轮保存的 `src/`、`include/`、`tests/` 基线和当前文件。基线没有 `CMakeLists.txt`、`tools/` 或 `docs/` 的旧副本，不能据此生成这些目录的历史差异。诊断 probe 源码单独附上。ZIP 包包含当前完整工程与 ARM64 成品，排除构建缓存 `build/`。
++[menu-fix.diff](evidence/menu-fix.diff)比较菜单移植前保存的工程基线与当前 `src/`、`include/`、`tests/`、`tools/`、`CMakeLists.txt` 和说明文档；附有新增菜单组件源码，不包含字体数组、品牌图片数组、成品或构建缓存。第三方来源及原文件哈希见 [SOURCE.json](../third_party/top_kernel_ui/SOURCE.json)。[fix.diff](evidence/fix.diff)保留更早绘制优化阶段的差异。诊断 probe 源码单独附上。ZIP 包包含当前完整工程与 ARM64 成品，排除构建缓存 `build/`。
+--- a/include/cfm/core.hpp
++++ b/include/cfm/core.hpp
+@@ -4,6 +4,7 @@
+ #include <cstdint>
+ #include <functional>
+ #include <optional>
++#include <string>
+ #include <vector>
+ 
+ namespace cfm {
+@@ -21,6 +22,7 @@
+ };
+ constexpr std::size_t kBoneCount = static_cast<std::size_t>(Bone::Count);
+ struct Joint { Vec3 world{}; bool valid = false; };
++struct Vital { float current = 0, maximum = 0; };
+ struct Actor {
+     std::uint64_t id = 0;
+     bool alive = false, enemy = false;
+@@ -28,6 +30,9 @@
+     // training dummies rather than network players.
+     std::int32_t camp = 0;
+     float distance = 0;
++    // Missing memory reads stay absent; never invent a full health/armor bar.
++    std::optional<Vital> health, armor;
++    std::string name;
+     std::array<Joint, kBoneCount> joints{};
+ };
+ struct Frame {
+@@ -48,14 +53,28 @@
+     // The hollow white ring is enlarged by 25%, independently of the body.
+     float radius = 0;
+ };
++enum class BarKind { Health, Armor };
++struct Bar { Rect bounds{}; float fraction = 0; BarKind kind = BarKind::Health; };
++enum class LabelPlacement { Above, Below };
++struct Label {
++    Vec2 anchor{};
++    std::string text;
++    LabelPlacement placement = LabelPlacement::Above;
++    float size_pixels = 14;
++};
+ struct Drawing {
+     std::vector<Segment> skeleton, top_lines;
+     std::vector<Rect> boxes;
+     // Explicit head markers keep the semantic head visible even when the
+     // head-to-neck segment is short at the current camera distance.
+     std::vector<HeadMarker> head_markers;
++    std::vector<Bar> bars;
++    std::vector<Label> labels;
+ };
+-struct DrawConfig { bool skeleton = true, boxes = true, top_lines = true; };
++struct DrawConfig {
++    bool skeleton = true, boxes = true, top_lines = true;
++    bool health = true, armor = true, names = true, distances = true, enemy_count = true;
++};
+ enum class AimPart { Head, Chest };
+ struct AimConfig {
+     bool enabled = false;
+--- /dev/null
++++ b/include/cfm/input.hpp
+@@ -0,0 +1,45 @@
++#pragma once
++#include "cfm/core.hpp"
++#include <array>
++#include <memory>
++#include <vector>
++
++namespace cfm {
++struct InputAction {
++    enum class Kind { Pointer, Menu } kind = Kind::Pointer;
++    float x = 0, y = 0; // Natural display coordinates, normalized to [0,1].
++    bool down = false, expanded = false;
++};
++Vec2 MapTouch(float x,float y,float width,float height,int rotation);
++
++// Linux type-B decoder, kept independent of evdev for deterministic replay.
++class TouchDecoder {
++public:
++    TouchDecoder(int min_x,int max_x,int min_y,int max_y,int slots);
++    std::vector<InputAction> feed(unsigned type,unsigned code,int value);
++    InputAction cancel();
++private:
++    struct Slot { int id=-1,x=0,y=0; bool have_x=false,have_y=false; };
++    std::array<Slot,32> slots_{};
++    int slot_=0,slot_count_=0,primary_=-1,primary_id_=-1;
++    int min_x_=0,max_x_=1,min_y_=0,max_y_=1;
++    float last_x_=0,last_y_=0;
++    bool down_=false,suppress_=false,dropped_=false;
++};
++
++// Read-only evdev observer. It never grabs a device or writes input events.
++class InputMonitor {
++public:
++    struct Status { int keys=0,touchscreens=0; bool running=false; };
++    InputMonitor();
++    ~InputMonitor();
++    InputMonitor(const InputMonitor&)=delete;
++    InputMonitor& operator=(const InputMonitor&)=delete;
++    Status start();
++    void stop();
++    std::vector<InputAction> drain();
++private:
++    struct State;
++    std::unique_ptr<State> state_;
++};
++} // namespace cfm
+--- a/include/cfm/live_offsets.hpp
++++ b/include/cfm/live_offsets.hpp
+@@ -31,7 +31,11 @@
+ inline constexpr std::size_t ControllerPawn = 0x58;
+ inline constexpr std::size_t PawnPlayerInfo = 0x418;
+ inline constexpr std::size_t PlayerInfoCamp = 0x138;
++inline constexpr std::size_t PlayerInfoNickName = 0x70;
++inline constexpr std::size_t PlayerInfoArmor = 0x148;
++inline constexpr std::size_t PlayerInfoMaxArmor = 0x14c;
+ inline constexpr std::size_t PlayerInfoHealth = 0x154;
++inline constexpr std::size_t PlayerInfoMaxHealth = 0x158;
+ inline constexpr std::size_t PawnAlive = 0x3f8;
+ inline constexpr std::size_t PawnMesh = 0x468;
+ inline constexpr std::size_t PawnSpineSocket = 0x550;
+@@ -45,6 +49,11 @@
+ inline constexpr std::size_t Length = 0x18;
+ inline constexpr std::size_t Data = 0x20;
+ inline constexpr std::size_t PointerStride = 8;
++}
++namespace String {
++inline constexpr std::size_t Length = 0x10;
++inline constexpr std::size_t Data = 0x14;
++inline constexpr std::size_t MaximumNameUnits = 64;
+ }
+ enum class Camp : std::int32_t { None=0, Guarder=1, Traitor=2, Observer=3, NPC=4, CampMax=5, Monster=6 };
+ namespace NativeTransform {
+--- a/include/cfm/platform.hpp
++++ b/include/cfm/platform.hpp
+@@ -20,5 +20,8 @@
+ // On a size change, the caller should destroy EGL, destroy/create the Surface,
+ // and initialize EGL again. Returns false only when the surface is invalid.
+ bool poll_surface(Surface& surface);
++// Highest advertised display refresh in the supported 30..240 range.
++// Called once at startup; returns 60 if the display service cannot report it.
++int maximum_frame_rate();
+ 
+ } // namespace cfm::platform
+--- /dev/null
++++ b/include/cfm/ui.hpp
+@@ -0,0 +1,23 @@
++#pragma once
++#include "cfm/core.hpp"
++#include "imgui.h"
++
++namespace cfm {
++struct TextureInfo { std::uint64_t DS=0; int w=0,h=0; };
++ImFont* InstallUiFonts();
++TextureInfo LoadBrandTexture();
++void DestroyBrandTexture(TextureInfo&);
++class OverlayMenu {
++public:
++    explicit OverlayMenu(ImFont* font):font_(font){}
++    void set_expanded(bool value){expanded_=value;}
++    bool expanded()const{return expanded_;}
++    bool draw(DrawConfig&,const TextureInfo*,float dt);
++private:
++    ImFont* font_=nullptr;
++    bool expanded_=false;
++    float user_scale_=0.8f,scroll_=0,resize_scale_=0.8f;
++    ImVec2 resize_pointer_{};
++    int tab_=0;
++};
++} // namespace cfm
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -1,6 +1,7 @@
+ #include "cfm/core.hpp"
+ #include <algorithm>
+ #include <cmath>
++#include <cstdio>
+ #include <limits>
+ #include <utility>
+ 
+@@ -126,10 +127,35 @@
+             max.x=std::max(max.x,marker->center.x+marker->radius);
+             max.y=std::max(max.y,marker->center.y+marker->radius);
+         }
+-        if (config.boxes && count>=3 && max.y-min.y>1 && max.x-min.x>1 &&
++        if (count>=3 && max.y-min.y>1 && max.x-min.x>1 &&
+             min.x<=frame.width && min.y<=frame.height && max.x>=0 && max.y>=0) {
+             constexpr float padding=8;
+-            result.boxes.push_back({{min.x-padding,min.y-padding},{max.x+padding,max.y+padding}});
++            const Rect bounds{{min.x-padding,min.y-padding},{max.x+padding,max.y+padding}};
++            if (config.boxes) result.boxes.push_back(bounds);
++            const float bar_width=std::clamp(std::min(frame.width,frame.height)/360.0f,3.0f,6.0f);
++            const auto add_bar=[&](const std::optional<Vital>& vital,BarKind kind,bool enabled) {
++                if (!enabled || !vital || !std::isfinite(vital->current) ||
++                    !std::isfinite(vital->maximum) || vital->current<0 || vital->maximum<=0) return;
++                const float x=kind==BarKind::Armor?bounds.min.x-2-bar_width:bounds.max.x+2;
++                result.bars.push_back({{{x,bounds.min.y},{x+bar_width,bounds.max.y}},
++                    std::clamp(vital->current/vital->maximum,0.0f,1.0f),kind});
++            };
++            add_bar(actor.health,BarKind::Health,config.health);
++            add_bar(actor.armor,BarKind::Armor,config.armor);
++            const float center_x=(bounds.min.x+bounds.max.x)*0.5f;
++            // Use the full projected body height, before viewport clipping.
++            // A smooth upper bound keeps nearby text small while still
++            // shrinking it as the actor recedes or the camera zooms out.
++            const float unit=std::clamp(std::min(frame.width,frame.height)/1080.0f,0.8f,2.0f);
++            const float projected_height=max.y-min.y;
++            const float label_size=std::clamp(14*unit*projected_height/(projected_height+100*unit),
++                                              std::max(8.0f,5*unit),14*unit);
++            if (config.names && !actor.name.empty())
++                result.labels.push_back({{center_x,bounds.min.y-4},actor.name,LabelPlacement::Above,label_size});
++            if (config.distances && std::isfinite(actor.distance) && actor.distance>=0) {
++                char text[32]; std::snprintf(text,sizeof(text),"%.1f m",actor.distance);
++                result.labels.push_back({{center_x,bounds.max.y+4},text,LabelPlacement::Below,label_size});
++            }
+         }
+         if (config.top_lines && marker) {
+             const Vec2 origin{frame.width*0.5f,0};
+@@ -141,7 +167,7 @@
+                 if (ClipSegment(line,frame.width,frame.height)) result.top_lines.push_back(line);
+             }
+         }
+-        if (marker) result.head_markers.push_back(*marker);
++        if (config.skeleton && marker) result.head_markers.push_back(*marker);
+     }
+     return result;
+ }
+@@ -197,6 +223,8 @@
+     const float motion=0.04f*std::sin(static_cast<float>(now%10000)/1000);
+     for (int n=0;n<2;++n) {
+         Actor a; a.id=static_cast<std::uint64_t>(n+1); a.alive=true; a.enemy=true; a.distance=20+n*15;
++        a.health=Vital{n?65.0f:100.0f,100}; a.armor=Vital{n?25.0f:80.0f,100};
++        a.name=n?"训练目标 B":"训练目标 A";
+         const float x=(n?0.35f:-0.18f)+motion;
+         const std::array<Vec3,kBoneCount> joints{{
+             {x,0.42f,0},{x,0.33f,0},{x,0.20f,0},{x,-0.12f,0},
+--- /dev/null
++++ b/src/input.cpp
+@@ -0,0 +1,58 @@
++#include "cfm/input.hpp"
++#include <algorithm>
++#include <cmath>
++
++namespace cfm {
++Vec2 MapTouch(float x,float y,float width,float height,int rotation) {
++    if(!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(width)||
++       !std::isfinite(height)||width<=0||height<=0)return {};
++    x=std::clamp(x,0.0f,1.0f);y=std::clamp(y,0.0f,1.0f);
++    switch(rotation&3){
++        case 1:return {y*width,(1-x)*height};
++        case 2:return {(1-x)*width,(1-y)*height};
++        case 3:return {(1-y)*width,x*height};
++        default:return {x*width,y*height};
++    }
++}
++TouchDecoder::TouchDecoder(int min_x,int max_x,int min_y,int max_y,int slots):
++    slot_count_(std::clamp(slots,1,32)),min_x_(min_x),max_x_(std::max(min_x+1,max_x)),
++    min_y_(min_y),max_y_(std::max(min_y+1,max_y)) {}
++InputAction TouchDecoder::cancel() {
++    for(auto& slot:slots_)slot.id=-1;
++    primary_=primary_id_=-1;down_=false;suppress_=false;
++    return {InputAction::Kind::Pointer,last_x_,last_y_,false,false};
++}
++std::vector<InputAction> TouchDecoder::feed(unsigned type,unsigned code,int value) {
++    constexpr unsigned syn=0,abs=3,report=0,dropped=3,mt_slot=0x2f,
++                       mt_x=0x35,mt_y=0x36,tracking=0x39;
++    if(type==syn&&code==dropped){dropped_=true;return {cancel()};}
++    if(dropped_){if(type==syn&&code==report)dropped_=false;return {};}
++    if(type==abs){
++        if(code==mt_slot){slot_=value>=0&&value<slot_count_?value:-1;return {};}
++        if(slot_<0)return {};
++        auto& slot=slots_[static_cast<std::size_t>(slot_)];
++        if(code==tracking)slot.id=value;
++        else if(code==mt_x){slot.x=value;slot.have_x=true;}
++        else if(code==mt_y){slot.y=value;slot.have_y=true;}
++        return {};
++    }
++    if(type!=syn||code!=report)return {};
++    int first=-1;
++    for(int i=0;i<slot_count_;++i)if(slots_[static_cast<std::size_t>(i)].id>=0){first=i;break;}
++    if(down_&&(primary_<0||slots_[static_cast<std::size_t>(primary_)].id!=primary_id_)){
++        down_=false;primary_=primary_id_=-1;suppress_=first>=0;
++        return {{InputAction::Kind::Pointer,last_x_,last_y_,false,false}};
++    }
++    if(first<0){suppress_=false;return {};}
++    if(suppress_)return {};
++    const int selected=down_?primary_:first;
++    const auto& slot=slots_[static_cast<std::size_t>(selected)];
++    if(!slot.have_x||!slot.have_y)return {};
++    const float x=std::clamp(static_cast<float>(slot.x-min_x_)/(max_x_-min_x_),0.0f,1.0f);
++    const float y=std::clamp(static_cast<float>(slot.y-min_y_)/(max_y_-min_y_),0.0f,1.0f);
++    const bool changed=!down_||x!=last_x_||y!=last_y_;
++    primary_=selected;primary_id_=slot.id;down_=true;last_x_=x;last_y_=y;
++    if(changed)return {{InputAction::Kind::Pointer,x,y,true,false}};
++    return {};
++}
++} // namespace cfm
+--- a/src/live_reader.cpp
++++ b/src/live_reader.cpp
+@@ -19,6 +19,32 @@
+     out={};return read&&Ptr(p)&&off<(1ULL<<48)-p&&read(p+off,&out,sizeof(out));
+ }
+ bool Finite(Vec3 p){return std::isfinite(p.x)&&std::isfinite(p.y)&&std::isfinite(p.z);}
++bool PlayerName(const MemoryRead& read,std::uint64_t pointer,std::string& out){
++    using namespace live_offsets;
++    out.clear();std::int32_t length=0,again=0;
++    if(!Read(read,pointer,String::Length,length)||length<0||
++       length>static_cast<std::int32_t>(String::MaximumNameUnits))return false;
++    std::array<std::uint16_t,String::MaximumNameUnits> units{};
++    if(length&&!read(pointer+String::Data,units.data(),static_cast<std::size_t>(length)*2))return false;
++    if(!Read(read,pointer,String::Length,again)||again!=length)return false;
++    for(int i=0;i<length;++i){
++        std::uint32_t cp=units[static_cast<std::size_t>(i)];
++        if(cp>=0xd800&&cp<=0xdbff){
++            if(i+1<length&&units[static_cast<std::size_t>(i+1)]>=0xdc00&&
++               units[static_cast<std::size_t>(i+1)]<=0xdfff){
++                cp=0x10000+((cp-0xd800)<<10)+(units[static_cast<std::size_t>(++i)]-0xdc00);
++            }else cp=0xfffd;
++        }else if(cp>=0xdc00&&cp<=0xdfff)cp=0xfffd;
++        // Names are a single line. Strip control/bidi formatting characters.
++        if(cp<0x20||(cp>=0x7f&&cp<=0x9f)||(cp>=0x2028&&cp<=0x202e)||
++           (cp>=0x2066&&cp<=0x2069))continue;
++        if(cp<0x80)out.push_back(static_cast<char>(cp));
++        else if(cp<0x800){out.push_back(static_cast<char>(0xc0|(cp>>6)));out.push_back(static_cast<char>(0x80|(cp&63)));}
++        else if(cp<0x10000){out.push_back(static_cast<char>(0xe0|(cp>>12)));out.push_back(static_cast<char>(0x80|((cp>>6)&63)));out.push_back(static_cast<char>(0x80|(cp&63)));}
++        else{out.push_back(static_cast<char>(0xf0|(cp>>18)));out.push_back(static_cast<char>(0x80|((cp>>12)&63)));out.push_back(static_cast<char>(0x80|((cp>>6)&63)));out.push_back(static_cast<char>(0x80|(cp&63)));}
++    }
++    return true;
++}
+ struct Trs{Vec3 position;std::array<float,4> q;Vec3 scale;};
+ static_assert(sizeof(Trs)==0x28,"Transform TRS ABI");
+ Vec3 Apply(const Trs& t,Vec3 p){
+@@ -210,6 +236,34 @@
+     // Only the sampling thread accesses this map. Camera providers have their
+     // own State and never share GameReader's mutable error/cache state.
+     std::unordered_map<std::uint64_t,BoneMap> bone_maps;
++    struct NameCache {std::uint64_t info=0,pointer=0;std::string value;};
++    std::unordered_map<std::uint64_t,NameCache> names;
++    void Details(std::uint64_t pawn,std::uint64_t info,Actor& actor){
++        using namespace live_offsets;
++        struct Stats {std::int32_t armor,max_armor,level;float health;std::int32_t max_health;};
++        static_assert(sizeof(Stats)==20,"WNEngine.PlayerInfo vital field block");
++        Stats stats{};
++        if(Read(read,info,Field::PlayerInfoArmor,stats)){
++            constexpr float limit=10000000;
++            if(std::isfinite(stats.health)&&stats.health>=0&&stats.health<=limit&&
++               stats.max_health>0&&stats.max_health<=limit)
++                actor.health=Vital{stats.health,static_cast<float>(stats.max_health)};
++            if(stats.armor>=0&&stats.armor<=limit&&stats.max_armor>0&&stats.max_armor<=limit)
++                actor.armor=Vital{static_cast<float>(stats.armor),static_cast<float>(stats.max_armor)};
++        }
++        std::uint64_t pointer=0;
++        if(!Read(read,info,Field::PlayerInfoNickName,pointer)||!Ptr(pointer)){
++            names.erase(pawn);return;
++        }
++        const auto cached=names.find(pawn);
++        if(cached!=names.end()&&cached->second.info==info&&cached->second.pointer==pointer){
++            actor.name=cached->second.value;return;
++        }
++        std::string value;std::uint64_t again=0;
++        if(PlayerName(read,pointer,value)&&Read(read,info,Field::PlayerInfoNickName,again)&&again==pointer){
++            actor.name=value;names[pawn]={info,pointer,std::move(value)};
++        }else names.erase(pawn);
++    }
+     bool Static(std::uint64_t rva,const char* expected,std::uint64_t& fields){
+         std::uint64_t type=0,name=0,ns=0;
+         if(!read(base+rva,&type,8)||!Ptr(type)||!Read(read,type,0x10,name)||!Read(read,type,0x18,ns))return false;
+@@ -305,11 +359,13 @@
+                     const std::size_t index=static_cast<std::size_t>(entry.second);
+                     auto& candidate=candidates[node.candidate];
+                     if(candidate.map.nodes[index]) break;
+-                    Vec3 position{};
+-                    if(NativePosition(read,node.native,position)){
+-                        candidate.map.nodes[index]=node.native;candidate.map.objects[index]=object;
+-                        candidate.ancestry.insert(node.ancestry.begin(),node.ancestry.end());++candidate.count;
+-                    }
++                    // Discover identities independently of the changing TRS
++                    // values. A transient per-node pose failure must never
++                    // cache a permanently missing knee/ankle. Validate the
++                    // complete candidate in one batched snapshot below;
++                    // failed snapshots retry with every discovered node.
++                    candidate.map.nodes[index]=node.native;candidate.map.objects[index]=object;
++                    candidate.ancestry.insert(node.ancestry.begin(),node.ancestry.end());++candidate.count;
+                     break;
+                 }
+             }
+@@ -399,12 +455,15 @@
+                 actor.distance=std::sqrt(dx*dx+dy*dy+dz*dz);
+             }
+             actor.enemy=othercamp>0&&othercamp<=6&&othercamp!=camp&&othercamp!=3;
++            if(actor.alive&&actor.enemy)Details(pawn,info,actor);
+             frame.actors.push_back(actor);
+         }
+         std::uint64_t check=0;std::int32_t check_count=0;
+         if(!Read(read,list,List::Items,check)||check!=items||!Read(read,list,List::Size,check_count)||check_count!=count){frame={};return false;}
+         for (auto it=bone_maps.begin();it!=bone_maps.end();)
+             if (std::find(pawns.begin(),pawns.end(),it->first)==pawns.end()) it=bone_maps.erase(it); else ++it;
++        for (auto it=names.begin();it!=names.end();)
++            if (std::find(pawns.begin(),pawns.end(),it->first)==pawns.end()) it=names.erase(it); else ++it;
+         return true;
+     }
+ };
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -1,8 +1,11 @@
+ #include "cfm/core.hpp"
+ #include "cfm/driver.hpp"
+ #include "cfm/live_reader.hpp"
++#include "cfm/input.hpp"
+ #include "cfm/platform.hpp"
+ #include "cfm/reader.hpp"
++#include "cfm/ui.hpp"
++#include "ui/ui_theme.h"
+ #include "imgui.h"
+ #include "imgui_impl_opengl3.h"
+ #include <EGL/egl.h>
+@@ -35,18 +38,21 @@
+ }
+ struct Options {
+     enum class Mode { Unset, Demo, Live, Inspect } mode=Mode::Unset;
+-    int pid=0; int frame_rate=60; double seconds=0;
++    int pid=0; int frame_rate=0; double seconds=0;
+     cfm::DrawConfig draw{};
+     cfm::AimConfig aim{};
++    bool menu=false;
+ };
+ void Usage() {
+     std::cout<<"CFM Native Overlay | CF 1.0.580.880 ARM64\n"
+         "  cfm_overlay --demo [--seconds 10]\n"
+         "  cfm_overlay --live --pid PID [--aim off|head|chest]\n"
+         "  cfm_overlay --inspect --pid PID [--seconds 10]\n"
+-        "  --fps N (30..240; launcher defaults to the device maximum)\n"
++        "  --fps N (30..240; default: device maximum)\n"
+         "  --radius PX --max-distance N --speed N --sensitivity N --multiplier N\n"
+-        "  --no-skeleton --no-boxes --no-top-lines\n"
++        "  --no-skeleton --no-boxes --no-top-lines --no-health --no-armor\n"
++        "  --no-names --no-distances --no-count --menu\n"
++        "  Volume up: open drawing menu; volume down: close menu.\n"
+         "Live uses RT-hook 601/603/608. Inspect uses read-only /proc/PID/mem; no gyro.\n"
+         "Demo has synthetic figures and never communicates with RT-hook.\n"
+         "Stop with SIGINT/SIGTERM. Aim defaults to off.\n";
+@@ -88,6 +94,12 @@
+             } else if (arg=="--no-skeleton") out.draw.skeleton=false;
+             else if (arg=="--no-boxes") out.draw.boxes=false;
+             else if (arg=="--no-top-lines") out.draw.top_lines=false;
++            else if (arg=="--no-health") out.draw.health=false;
++            else if (arg=="--no-armor") out.draw.armor=false;
++            else if (arg=="--no-names") out.draw.names=false;
++            else if (arg=="--no-distances") out.draw.distances=false;
++            else if (arg=="--no-count") out.draw.enemy_count=false;
++            else if (arg=="--menu") out.menu=true;
+             else throw std::invalid_argument("unknown option: "+arg);
+         }
+         if (out.mode==Options::Mode::Unset) throw std::invalid_argument("choose --live, --demo or --inspect");
+@@ -107,9 +119,11 @@
+     EGLSurface surface=EGL_NO_SURFACE;
+     EGLContext context=EGL_NO_CONTEXT;
+     bool backend=false;
++    cfm::TextureInfo brand{};
+     int width=0,height=0,rotation=0;
+     ~Graphics() { close(); }
+     void close() {
++        if (brand.DS) cfm::DestroyBrandTexture(brand);
+         if (backend) { ImGui_ImplOpenGL3_Shutdown(); backend=false; }
+         if (display!=EGL_NO_DISPLAY) {
+             eglMakeCurrent(display,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT);
+@@ -142,6 +156,7 @@
+         // --fps 120/165/240 ineffective on high-refresh devices.
+         eglSwapInterval(display,0);
+         backend=ImGui_ImplOpenGL3_Init("#version 300 es");
++        if (backend) brand=cfm::LoadBrandTexture();
+         return backend;
+     }
+     bool refresh() {
+@@ -278,6 +293,9 @@
+     if (argc==1 || (argc==2 && std::string(argv[1])=="--help")) { Usage(); return 0; }
+     Options options;
+     if (!Parse(argc,argv,options)) { Usage(); return 1; }
++    const bool auto_fps=options.frame_rate==0;
++    if (auto_fps) options.frame_rate=cfm::platform::maximum_frame_rate();
++    std::cout<<"target_fps="<<options.frame_rate<<" source="<<(auto_fps?"display":"argument")<<'\n'<<std::flush;
+     std::signal(SIGINT,OnSignal); std::signal(SIGTERM,OnSignal);
+     cfm::RtHookDriver driver;
+     ProcReader proc;
+@@ -308,13 +326,21 @@
+     }
+     IMGUI_CHECKVERSION(); ImGui::CreateContext();
+     auto& io=ImGui::GetIO(); io.IniFilename=nullptr; io.LogFilename=nullptr;
+-    ImGui::StyleColorsDark(); io.Fonts->AddFontDefault();
++    ImGui::StyleColorsLight(); UiTheme_Apply(UiThemeMode::Light);
++    ImFont* ui_font=cfm::InstallUiFonts();
++    cfm::OverlayMenu menu(ui_font);menu.set_expanded(options.menu);
+     Graphics graphics;
+     if (!graphics.open()) {
+         std::cerr<<"Native surface/EGL creation failed: 0x"<<std::hex<<eglGetError()<<'\n';
+         graphics.close(); ImGui::DestroyContext(); return 3;
+     }
+     std::cout<<label<<" surface="<<graphics.width<<'x'<<graphics.height<<" rotation="<<graphics.rotation<<'\n'<<std::flush;
++    cfm::InputMonitor input;
++    const auto input_status=input.start();
++    std::cout<<"input keys="<<input_status.keys<<" touchscreens="<<input_status.touchscreens
++             <<" running="<<input_status.running<<" grab=0\n"<<std::flush;
++    bool pointer_down=false,cancel_until_release=false;
++    int input_rotation=graphics.rotation;
+     LiveSampler sampler;
+     if (reader) sampler.start(*reader, static_cast<float>(graphics.width), static_cast<float>(graphics.height),options.frame_rate);
+     LiveSampler::Stats sample_stats{},last_sample_stats{};
+@@ -331,6 +357,22 @@
+         auto now=Now();
+         io.DisplaySize=ImVec2(static_cast<float>(graphics.width),static_cast<float>(graphics.height));
+         io.DeltaTime=static_cast<float>(std::max<std::uint64_t>(1,now-last))*0.001f; last=now;
++        if (graphics.rotation!=input_rotation) {
++            io.AddMouseButtonEvent(0,false);cancel_until_release=pointer_down;
++            input_rotation=graphics.rotation;
++        }
++        for (const auto& action:input.drain()) {
++            if (action.kind==cfm::InputAction::Kind::Menu) {
++                menu.set_expanded(action.expanded);
++                std::cout<<"menu="<<(action.expanded?"expanded":"collapsed")<<" source=volume\n"<<std::flush;
++                continue;
++            }
++            pointer_down=action.down;
++            if (cancel_until_release) { if (!action.down) cancel_until_release=false; continue; }
++            const auto position=cfm::MapTouch(action.x,action.y,io.DisplaySize.x,io.DisplaySize.y,graphics.rotation);
++            io.AddMouseSourceEvent(ImGuiMouseSource_TouchScreen);
++            io.AddMousePosEvent(position.x,position.y);io.AddMouseButtonEvent(0,action.down);
++        }
+         ImGui_ImplOpenGL3_NewFrame(); ImGui::NewFrame();
+         cfm::Frame frame;
+         std::string state;
+@@ -373,12 +415,27 @@
+         const auto drawing=cfm::BuildDrawing(frame,options.draw);
+         auto* canvas=ImGui::GetBackgroundDrawList();
+         canvas->PushClipRect(ImVec2(0,0),io.DisplaySize,true);
+-        for (const auto& s:drawing.top_lines) canvas->AddLine({s.from.x,s.from.y},{s.to.x,s.to.y},IM_COL32(255,195,75,220),2);
+-        for (const auto& b:drawing.boxes) canvas->AddRect({b.min.x,b.min.y},{b.max.x,b.max.y},IM_COL32(100,230,170,255),0.0f,ImDrawFlags_None,2.0f);
++        for (const auto& s:drawing.top_lines) canvas->AddLine({s.from.x,s.from.y},{s.to.x,s.to.y},IM_COL32_WHITE,1.0f);
++        for (const auto& b:drawing.boxes) canvas->AddRect({b.min.x,b.min.y},{b.max.x,b.max.y},IM_COL32_WHITE,0.0f,ImDrawFlags_None,1.0f);
+         for (const auto& s:drawing.skeleton) canvas->AddLine({s.from.x,s.from.y},{s.to.x,s.to.y},IM_COL32(255,255,255,255),2.5f);
+         for (const auto& marker:drawing.head_markers) {
+             canvas->AddCircle({marker.center.x,marker.center.y},
+                               marker.radius,IM_COL32(255,255,255,255),20,2.5f);
++        }
++        for (const auto& bar:drawing.bars) {
++            const auto& b=bar.bounds;
++            canvas->AddRectFilled({b.min.x-1,b.min.y-1},{b.max.x+1,b.max.y+1},IM_COL32(0,0,0,160));
++            const auto color=bar.kind==cfm::BarKind::Health?IM_COL32(0,230,80,255):IM_COL32(255,195,75,220);
++            const float top=b.max.y-(b.max.y-b.min.y)*bar.fraction;
++            if (bar.fraction>0) canvas->AddRectFilled({b.min.x,top},{b.max.x,b.max.y},color);
++        }
++        for (const auto& text:drawing.labels) {
++            const float label_size=text.size_pixels;
++            const auto size=ui_font->CalcTextSizeA(label_size,FLT_MAX,0,text.text.c_str());
++            const ImVec2 pos{text.anchor.x-size.x*0.5f,text.anchor.y-
++                (text.placement==cfm::LabelPlacement::Above?size.y:0)};
++            canvas->AddText(ui_font,label_size,{pos.x+1,pos.y+1},IM_COL32(0,0,0,230),text.text.c_str());
++            canvas->AddText(ui_font,label_size,pos,IM_COL32_WHITE,text.text.c_str());
+         }
+         // Count the current scene roster, independently of projection and
+         // drawing switches. Turning away must not hide living enemies from
+@@ -397,13 +454,21 @@
+         // Leave the game's own round timer unobscured while keeping the
+         // counter in the top-centre safe area.
+         const float text_y=72.0f;
++        if (options.draw.enemy_count) {
+         canvas->AddText(font,enemy_font_size,
+                         ImVec2{text_x+2.0f,text_y+2.0f},
+                         IM_COL32(0,0,0,220),enemy_text);
+         canvas->AddText(font,enemy_font_size,
+                         ImVec2{text_x,text_y},
+                         IM_COL32(255,255,255,255),enemy_text);
++        }
+         canvas->PopClipRect();
++        if (menu.draw(options.draw,&graphics.brand,io.DeltaTime)) {
++            const auto& d=options.draw;
++            std::cout<<"draw_config boxes="<<d.boxes<<" top_lines="<<d.top_lines<<" skeleton="<<d.skeleton
++                     <<" health="<<d.health<<" armor="<<d.armor<<" names="<<d.names
++                     <<" distances="<<d.distances<<" count="<<d.enemy_count<<'\n'<<std::flush;
++        }
+         if (!graphics.render()) { std::cerr<<"EGL present failed\n"; result=3; break; }
+         ++frame_count; if (!drawing.skeleton.empty()) ++drawn;
+         if (now-last_log>=1000) {
+@@ -412,6 +477,7 @@
+             std::cout<<"fps="<<fps<<" actors="<<frame.actors.size()
+                      <<" bones="<<drawing.skeleton.size()
+                      <<" boxes="<<drawing.boxes.size()
++                     <<" bars="<<drawing.bars.size()<<" labels="<<drawing.labels.size()
+                      <<" enemies="<<enemy_count
+                      <<" valid="<<frame.valid
+                      <<" sample_hz="<<(sample_stats.successes-last_sample_stats.successes)*1000.0/elapsed
+@@ -430,6 +496,7 @@
+         else next_frame=now_clock;
+     }
+     sampler.stop();
++    input.stop();
+     if (control && !control->stop()) { std::cerr<<"GYRO stop failed: "<<driver.error()<<'\n'; result=4; }
+     control.reset(); driver.detach(); graphics.close(); ImGui::DestroyContext();
+     std::cout<<"frames="<<frame_count<<" frames_with_skeleton="<<drawn<<" exit="<<result<<'\n';
+--- /dev/null
++++ b/src/platform/android_input.cpp
+@@ -0,0 +1,136 @@
++#include "cfm/input.hpp"
++#include <linux/input.h>
++#include <sys/epoll.h>
++#include <sys/eventfd.h>
++#include <sys/ioctl.h>
++#include <dirent.h>
++#include <fcntl.h>
++#include <unistd.h>
++#include <cerrno>
++#include <cstdio>
++#include <cstring>
++#include <mutex>
++#include <thread>
++#include <utility>
++
++namespace cfm {
++namespace {
++template<std::size_t N> bool Bit(const std::array<unsigned char,N>& bits,unsigned index) {
++    return index/8<N&&(bits[index/8]&(1u<<(index%8)));
++}
++}
++struct InputMonitor::State {
++    struct Device {
++        int fd=-1;bool keys=false;
++        std::unique_ptr<TouchDecoder> touch;
++    };
++    std::vector<Device> devices;
++    int poll=-1,wake=-1;
++    std::thread worker;
++    std::mutex mutex;
++    std::vector<InputAction> pending;
++    void push(InputAction action) {
++        std::lock_guard<std::mutex> lock(mutex);
++        // Coalesce motion, but retain every press, release and volume key.
++        if(!pending.empty()&&action.kind==InputAction::Kind::Pointer&&action.down&&
++           pending.back().kind==action.kind&&pending.back().down){pending.back()=action;return;}
++        if(pending.size()>=512){
++            pending.clear();
++            pending.push_back({InputAction::Kind::Pointer,0,0,false,false});
++            for(auto& device:devices)if(device.touch)device.touch->cancel();
++            std::fprintf(stderr,"input queue overflow: cancelled pointer\n");
++            if(action.kind==InputAction::Kind::Pointer)return;
++        }
++        pending.push_back(action);
++    }
++    void run() {
++        epoll_event ready[16]{};
++        for(;;){
++            const int count=epoll_wait(poll,ready,16,-1);
++            if(count<0){if(errno==EINTR)continue;break;}
++            for(int i=0;i<count;++i){
++                const auto index=ready[i].data.u32;
++                if(index==0)return;
++                auto& device=devices[index-1];
++                if(ready[i].events&(EPOLLHUP|EPOLLERR)){
++                    if(device.touch)push(device.touch->cancel());
++                    epoll_ctl(poll,EPOLL_CTL_DEL,device.fd,nullptr);continue;
++                }
++                input_event events[64]{};
++                for(;;){
++                    const ssize_t size=read(device.fd,events,sizeof(events));
++                    if(size<0){if(errno==EINTR)continue;break;}
++                    if(!size)break;
++                    const auto n=static_cast<std::size_t>(size)/sizeof(input_event);
++                    for(std::size_t k=0;k<n;++k){
++                        const auto& event=events[k];
++                        if(device.keys&&event.type==EV_KEY&&event.value==1&&
++                           (event.code==KEY_VOLUMEUP||event.code==KEY_VOLUMEDOWN))
++                            push({InputAction::Kind::Menu,0,0,false,event.code==KEY_VOLUMEUP});
++                        if(device.touch)for(auto action:device.touch->feed(event.type,event.code,event.value))push(action);
++                    }
++                }
++            }
++        }
++    }
++    void close() {
++        if(worker.joinable()){
++            const std::uint64_t one=1;
++            if(wake>=0){const auto ignored=write(wake,&one,sizeof(one));(void)ignored;}
++            worker.join();
++        }
++        for(auto& device:devices)if(device.fd>=0)::close(device.fd);
++        devices.clear();
++        if(poll>=0)::close(poll);if(wake>=0)::close(wake);
++        poll=wake=-1;
++        std::lock_guard<std::mutex> lock(mutex);pending.clear();
++    }
++};
++InputMonitor::InputMonitor():state_(std::make_unique<State>()){}
++InputMonitor::~InputMonitor(){stop();}
++void InputMonitor::stop(){state_->close();}
++InputMonitor::Status InputMonitor::start(){
++    stop();Status status;
++    auto& state=*state_;
++    state.poll=epoll_create1(EPOLL_CLOEXEC);state.wake=eventfd(0,EFD_CLOEXEC|EFD_NONBLOCK);
++    if(state.poll<0||state.wake<0){state.close();return status;}
++    epoll_event stop_event{};stop_event.events=EPOLLIN;stop_event.data.u32=0;
++    if(epoll_ctl(state.poll,EPOLL_CTL_ADD,state.wake,&stop_event)<0){state.close();return status;}
++    DIR* directory=opendir("/dev/input");
++    if(!directory){state.close();return status;}
++    while(const auto* entry=readdir(directory)){
++        if(std::strncmp(entry->d_name,"event",5))continue;
++        const std::string path=std::string("/dev/input/")+entry->d_name;
++        const int fd=open(path.c_str(),O_RDONLY|O_NONBLOCK|O_CLOEXEC);
++        if(fd<0)continue;
++        State::Device device;device.fd=fd;
++        std::array<unsigned char,(KEY_MAX+8)/8> keys{};
++        if(ioctl(fd,EVIOCGBIT(EV_KEY,keys.size()),keys.data())>=0)
++            device.keys=Bit(keys,KEY_VOLUMEUP)||Bit(keys,KEY_VOLUMEDOWN);
++        std::array<unsigned char,(ABS_MAX+8)/8> axes{};
++        std::array<unsigned char,(INPUT_PROP_MAX+8)/8> properties{};
++        input_absinfo x{},y{},slots{};
++        if(status.touchscreens==0&&ioctl(fd,EVIOCGBIT(EV_ABS,axes.size()),axes.data())>=0&&
++           ioctl(fd,EVIOCGPROP(properties.size()),properties.data())>=0&&Bit(properties,INPUT_PROP_DIRECT)&&
++           Bit(axes,ABS_MT_POSITION_X)&&Bit(axes,ABS_MT_POSITION_Y)&&Bit(axes,ABS_MT_TRACKING_ID)&&Bit(axes,ABS_MT_SLOT)&&
++           ioctl(fd,EVIOCGABS(ABS_MT_POSITION_X),&x)>=0&&ioctl(fd,EVIOCGABS(ABS_MT_POSITION_Y),&y)>=0&&
++           ioctl(fd,EVIOCGABS(ABS_MT_SLOT),&slots)>=0&&x.maximum>x.minimum&&y.maximum>y.minimum&&slots.minimum==0){
++            device.touch=std::make_unique<TouchDecoder>(x.minimum,x.maximum,y.minimum,y.maximum,slots.maximum+1);
++        }
++        if(!device.keys&&!device.touch){::close(fd);continue;}
++        epoll_event event{};event.events=EPOLLIN;event.data.u32=static_cast<std::uint32_t>(state.devices.size()+1);
++        if(epoll_ctl(state.poll,EPOLL_CTL_ADD,fd,&event)<0){::close(fd);continue;}
++        status.keys+=device.keys;status.touchscreens+=device.touch!=nullptr;
++        char name[128]{};ioctl(fd,EVIOCGNAME(sizeof(name)),name);
++        std::printf("input observer %s name=%s keys=%d touch=%d mode=read-only\n",path.c_str(),name,device.keys,device.touch!=nullptr);
++        state.devices.push_back(std::move(device));
++    }
++    closedir(directory);
++    if(state.devices.empty()){state.close();return status;}
++    state.worker=std::thread([&state]{state.run();});status.running=true;return status;
++}
++std::vector<InputAction> InputMonitor::drain(){
++    std::lock_guard<std::mutex> lock(state_->mutex);
++    std::vector<InputAction> actions;actions.swap(state_->pending);return actions;
++}
++} // namespace cfm
+--- a/src/platform/android_surface.cpp
++++ b/src/platform/android_surface.cpp
+@@ -2,6 +2,11 @@
+ #include "native_surface_bridge.hpp"
+ #include <android/log.h>
+ #include <chrono>
++#include <algorithm>
++#include <cmath>
++#include <cstdio>
++#include <regex>
++#include <string>
+ #include <unordered_map>
+ 
+ namespace cfm::platform {
+@@ -61,4 +66,35 @@
+     return true;
+ }
+ 
++int maximum_frame_rate() {
++    FILE* pipe=popen("/system/bin/dumpsys display", "r");
++    if (!pipe) return 60;
++    std::string report;
++    char buffer[4096];
++    while (const auto count=fread(buffer,1,sizeof(buffer),pipe)) {
++        if (report.size()<2*1024*1024) report.append(buffer,count);
++    }
++    const int status=pclose(pipe);
++    if (status!=0) return 60;
++    const std::regex arrays("supportedRefreshRates\\s*[:=]?\\s*\\[([^\\]]+)\\]",
++                            std::regex_constants::icase);
++    const std::regex number("[0-9]+(?:\\.[0-9]+)?");
++    double highest=0;
++    const auto consider=[&](const std::string& values) {
++        for (std::sregex_iterator it(values.begin(),values.end(),number),end;it!=end;++it) {
++            const double value=std::stod(it->str());
++            if (std::isfinite(value)&&value>=30&&value<=240) highest=std::max(highest,value);
++        }
++    };
++    for (std::sregex_iterator it(report.begin(),report.end(),arrays),end;it!=end;++it)
++        consider((*it)[1].str());
++    if (!highest) {
++        const std::regex fallback("(?:peak-refresh-rate|peakRefreshRate|renderFrameRate)\\s*[:=]\\s*([0-9]+(?:\\.[0-9]+)?)",
++                                  std::regex_constants::icase);
++        for (std::sregex_iterator it(report.begin(),report.end(),fallback),end;it!=end;++it)
++            consider((*it)[1].str());
++    }
++    return highest?std::clamp(static_cast<int>(std::lround(highest)),30,240):60;
++}
++
+ } // namespace cfm::platform
+--- /dev/null
++++ b/src/platform/android_ui_assets.cpp
+@@ -0,0 +1,28 @@
++#include "cfm/ui.hpp"
++#include <GLES3/gl3.h>
++#include "stb_image.h"
++#include "assets/top_brand_icon.h"
++
++namespace cfm {
++TextureInfo LoadBrandTexture(){
++    TextureInfo texture;int channels=0;
++    unsigned char* pixels=stbi_load_from_memory(top_brand_icon_data,sizeof(top_brand_icon_data),
++                                               &texture.w,&texture.h,&channels,4);
++    if(!pixels)return {};
++    GLint previous=0,alignment=0;glGetIntegerv(GL_TEXTURE_BINDING_2D,&previous);
++    glGetIntegerv(GL_UNPACK_ALIGNMENT,&alignment);
++    GLuint id=0;glGenTextures(1,&id);glBindTexture(GL_TEXTURE_2D,id);
++    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
++    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
++    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE);
++    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE);
++    glPixelStorei(GL_UNPACK_ALIGNMENT,1);
++    glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,texture.w,texture.h,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
++    stbi_image_free(pixels);
++    glPixelStorei(GL_UNPACK_ALIGNMENT,alignment);glBindTexture(GL_TEXTURE_2D,previous);
++    texture.DS=id;return texture;
++}
++void DestroyBrandTexture(TextureInfo& texture){
++    const GLuint id=static_cast<GLuint>(texture.DS);if(id)glDeleteTextures(1,&id);texture={};
++}
++} // namespace cfm
+--- /dev/null
++++ b/src/ui.cpp
+@@ -0,0 +1,120 @@
++#include "cfm/ui.hpp"
++#include "ui/ui_anim.h"
++#include "ui/ui_md3.h"
++#include "ui/ui_theme.h"
++#include <algorithm>
++#include <cfloat>
++
++namespace cfm {
++namespace {
++constexpr float kCardHeight=148,kCardGap=12;
++void Chrome(ImDrawList* dl,ImVec2 min,ImVec2 max,float rounding,float alpha){
++    const auto& theme=UiTheme_Current();
++    for(int i=4;i>=1;--i){const float spread=i*3.0f;
++        dl->AddRectFilled({min.x-spread,min.y-spread+4},{max.x+spread,max.y+spread+4},
++                          UiCol(ImVec4(0,0,0,0.018f*alpha)),rounding+spread);}
++    dl->AddRectFilled(min,max,UiCol(theme.panel_bg,alpha),rounding);
++    dl->AddRect(min,max,UiCol(theme.panel_border,alpha),rounding,0,1.8f);
++}
++bool Card(ImDrawList* dl,float x0,float x1,float y,ImFont* font,
++         const char* title,const char* subtitle,bool& value,const char* id){
++    const auto& m=Md3::M();
++    const auto& theme=UiTheme_Current();
++    Md3::Card(dl,{x0,y},{x1,y+kCardHeight},18);
++    const float available=x1-x0-32;
++    const auto text=[&](const char* value,float size,float offset,const ImVec4& color){
++        const float width=font->CalcTextSizeA(size,FLT_MAX,0,value).x;
++        const float fitted_size=size*std::min(1.0f,available/std::max(1.0f,width));
++        Md3::Text(dl,font,fitted_size,{x0+16,y+offset},color,value);
++    };
++    text(title,m.body_fs,14,theme.on_surface);
++    text(subtitle,m.hint_fs,50,theme.on_surface_var);
++    return Md3::Switch(dl,id,&value,{x1-16-m.switch_w,y+kCardHeight-12-m.switch_h},m.switch_h);
++}
++}
++bool OverlayMenu::draw(DrawConfig& config,const TextureInfo* logo,float dt){
++    auto& io=ImGui::GetIO();
++    UiAnim_SetExpanded(expanded_);UiAnim_Tick(dt);UiTheme_Tick(dt);
++    const bool interactive=UiAnim_CanInteract(io.MouseDown[0],ImGui::IsMouseReleased(0));
++    Md3::BeginFrame(dt,interactive);
++    if(UiAnim_Mode()==PanelAnimMode::Hidden)return false;
++    const float short_side=std::min(io.DisplaySize.x,io.DisplaySize.y),unit=short_side/1080.0f;
++    const float base_w=short_side*0.88f,base_h=short_side*0.70f;
++    const float width=std::min(io.DisplaySize.x-24,std::max(420*unit,base_w*user_scale_));
++    const float height=std::min(io.DisplaySize.y-24,std::max(480*unit,base_h*user_scale_));
++    const ImVec2 min{(io.DisplaySize.x-width)*0.5f,(io.DisplaySize.y-height)*0.5f};
++    const ImVec2 max{min.x+width,min.y+height};
++    const auto motion=UiAnim_EvalPanel(UiAnim_Mode(),UiAnim_T(),min,max);
++    ImGui::SetNextWindowPos(min);ImGui::SetNextWindowSize({width,height});
++    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,{0,0});
++    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize,0);
++    ImGui::Begin("##cfm_drawing_menu",nullptr,ImGuiWindowFlags_NoDecoration|
++        ImGuiWindowFlags_NoMove|ImGuiWindowFlags_NoResize|ImGuiWindowFlags_NoSavedSettings|
++        ImGuiWindowFlags_NoScrollbar|ImGuiWindowFlags_NoScrollWithMouse|
++        ImGuiWindowFlags_NoBackground|ImGuiWindowFlags_NoNav);
++    auto* dl=ImGui::GetWindowDrawList();
++    Chrome(dl,min,max,motion.rounding,motion.panel_alpha);dl->PushClipRect(min,max,true);
++    const auto& theme=UiTheme_Current();
++    const float pad=std::clamp(width*0.024f,12.0f,28.0f);
++    float sidebar=std::clamp(width*0.24f,120.0f,220.0f);
++    if(width<520)sidebar=std::clamp(width*0.28f,100.0f,180.0f);
++    dl->AddRectFilled(min,{min.x+sidebar,max.y},UiCol(theme.sidebar_bg,motion.panel_alpha),
++                      motion.rounding,ImDrawFlags_RoundCornersLeft);
++    dl->AddLine({min.x+sidebar,min.y+12},{min.x+sidebar,max.y-12},UiCol(theme.divider,motion.panel_alpha),1.6f);
++    const int side_vertex=dl->VtxBuffer.Size;
++    const float icon_size=std::clamp(sidebar*0.52f,48.0f,110.0f);
++    const ImVec2 icon_min{min.x+(sidebar-icon_size)*0.5f,min.y+pad+4};
++    const ImVec2 icon_max{icon_min.x+icon_size,icon_min.y+icon_size};
++    if(logo&&logo->DS){
++        dl->AddRectFilled(icon_min,icon_max,UiCol(theme.surface_variant),icon_size*0.21f);
++        dl->AddImageRounded(static_cast<ImTextureID>(logo->DS),icon_min,icon_max,{0,0},{1,1},IM_COL32_WHITE,icon_size*0.21f);
++        dl->AddRect(icon_min,icon_max,UiCol(theme.outline,0.5f),icon_size*0.21f,2.0f,ImDrawFlags_None);
++    }
++    const float brand_size=std::clamp(sidebar*0.145f,13.0f,22.0f);
++    const auto brand=font_->CalcTextSizeA(brand_size,FLT_MAX,0,"Top Kernel");
++    Md3::Text(dl,font_,brand_size,{min.x+(sidebar-brand.x)*0.5f,icon_max.y+10},theme.on_surface,"Top Kernel");
++    const char* tabs[]={"绘制"};
++    Md3::TextTabList(dl,"##drawing_navigation",&tab_,tabs,1,
++                    {min.x,icon_max.y+58},{min.x+sidebar,max.y-pad},font_);
++    UiAnim_ApplyLayer(dl,side_vertex,motion.sidebar_alpha,motion.sidebar_offset_y);
++    const int content_vertex=dl->VtxBuffer.Size;
++    const ImVec2 content_min{min.x+sidebar+pad,min.y+pad};
++    const ImVec2 content_max{max.x-pad-4,max.y-pad-52};
++    constexpr float content_height=100+4*(kCardHeight+kCardGap);
++    float y=Md3::ScrollArea(dl,"##drawing_scroll",content_min,content_max,content_height,scroll_);
++    const float x0=content_min.x,x1=content_max.x-40;
++    Md3::Text(dl,font_,Md3::M().title_fs,{x0,y},theme.on_surface,"绘制");
++    Md3::Text(dl,font_,Md3::M().label_fs,{x0,y+48},theme.on_surface_var,"人物信息");y+=100;
++    const float card_width=(x1-x0-kCardGap)*0.5f;
++    bool changed=false;
++    const auto card=[&](int index,const char* title,const char* subtitle,bool& value,const char* id){
++        const float left=x0+(index%2)*(card_width+kCardGap);
++        changed|=Card(dl,left,left+card_width,y+(index/2)*(kCardHeight+kCardGap),font_,title,subtitle,value,id);
++    };
++    card(0,"人物方框","白色细线",config.boxes,"##draw_boxes");
++    card(1,"天线","屏幕顶部连接人物",config.top_lines,"##draw_top_lines");
++    card(2,"骨骼","白色骨骼与空心头环",config.skeleton,"##draw_skeleton");
++    card(3,"血量","方框右侧 · 绿色",config.health,"##draw_health");
++    card(4,"护甲","方框左侧 · 橙色",config.armor,"##draw_armor");
++    card(5,"名字","人物方框上方",config.names,"##draw_names");
++    card(6,"距离","人物方框下方 · m",config.distances,"##draw_distances");
++    card(7,"局内人数","顶部显示全局存活敌人数",config.enemy_count,"##draw_enemy_count");
++    Md3::ScrollAreaEnd(dl);Md3::EndFrameOverlays(dl,font_);
++    UiAnim_ApplyLayer(dl,content_vertex,motion.content_alpha,motion.content_offset_y);
++    const ImVec2 handle_max{max.x-4,max.y-4};
++    const auto handle_color=UiCol(theme.on_surface_var,0.7f*motion.content_alpha);
++    for(int i=0;i<3;++i){const float offset=14+i*9.0f;
++        dl->AddLine({handle_max.x-10-offset,handle_max.y-10},
++                    {handle_max.x-10,handle_max.y-10-offset},handle_color,3);}
++    if(interactive){
++        ImGui::SetCursorScreenPos({handle_max.x-56,handle_max.y-56});ImGui::InvisibleButton("##panel_resize",{56,56});
++        if(ImGui::IsItemActivated()){resize_pointer_=io.MousePos;resize_scale_=user_scale_;}
++        if(ImGui::IsItemActive()){
++            const float dx=io.MousePos.x-resize_pointer_.x,dy=io.MousePos.y-resize_pointer_.y;
++            user_scale_=std::clamp(resize_scale_+dx/base_w+dy/base_h,0.8f,1.3f);
++        }
++    }
++    dl->PopClipRect();ImGui::SetCursorScreenPos(min);ImGui::Dummy({width,height});
++    ImGui::End();ImGui::PopStyleVar(2);UiAnim_TransformPanel(dl,min,motion);return changed;
++}
++} // namespace cfm
+--- /dev/null
++++ b/src/ui_fonts.cpp
+@@ -0,0 +1,14 @@
++#include "cfm/ui.hpp"
++#include "fonts/zh_Font.h"
++
++namespace cfm {
++ImFont* InstallUiFonts(){
++    auto& io=ImGui::GetIO();
++    ImFontConfig config;
++    config.FontDataOwnedByAtlas=false;config.SizePixels=48;config.OversampleH=1;
++    ImFont* font=io.Fonts->AddFontFromMemoryTTF(
++        (void*)OPPOSans_H,OPPOSans_H_size,0,&config,io.Fonts->GetGlyphRangesChineseFull());
++    ImFont* fallback=io.Fonts->AddFontDefault();
++    io.FontDefault=font?font:fallback;return io.FontDefault;
++}
++} // namespace cfm
+--- a/tests/core_tests.cpp
++++ b/tests/core_tests.cpp
+@@ -27,6 +27,22 @@
+     Check(drawing.skeleton.size()==32 && drawing.boxes.size()==2 && drawing.top_lines.size()==2 &&
+           drawing.head_markers.size()==2,"full drawing with shoulders/head markers");
+     Check(Near(drawing.top_lines[0].from.x,500) && Near(drawing.top_lines[0].from.y,0),"top line origin");
++    Check(drawing.bars.size()==4&&drawing.labels.size()==4,"health armor names distances");
++    Check(drawing.bars[0].bounds.min.x>drawing.boxes[0].max.x&&
++          drawing.bars[1].bounds.max.x<drawing.boxes[0].min.x,"health right and armor left");
++    Check(drawing.labels[0].anchor.y<drawing.boxes[0].min.y&&
++          drawing.labels[1].anchor.y>drawing.boxes[0].max.y,"name above distance below");
++    Check(Near(drawing.labels[0].size_pixels,drawing.labels[1].size_pixels),"name and distance share perspective size");
++    Check(Near(drawing.bars[2].fraction,0.65f)&&Near(drawing.bars[3].fraction,0.25f),"vital fractions");
++    DrawConfig independent;independent.boxes=false;independent.skeleton=false;
++    auto info_only=BuildDrawing(frame,independent);
++    Check(info_only.boxes.empty()&&info_only.skeleton.empty()&&info_only.head_markers.empty()&&
++          info_only.bars.size()==4&&info_only.labels.size()==4,"independent information and head switch");
++    independent.health=false;independent.names=false;independent.distances=false;
++    Check(BuildDrawing(frame,independent).bars.size()==2&&BuildDrawing(frame,independent).labels.empty(),"independent vital switches");
++    auto missing=frame;missing.actors[0].health.reset();missing.actors[0].armor=Vital{0,0};
++    missing.actors[0].distance=NAN;missing.actors[0].name.clear();
++    Check(BuildDrawing(missing,{}).bars.size()==2&&BuildDrawing(missing,{}).labels.size()==2,"missing data has no fabricated display");
+     // A small camera move must be applied in full, including when the actor
+     // sample has not advanced. Screen-space damping used to trail this move.
+     auto shifted=frame; shifted.view_projection.v[3]=0.01f;
+@@ -38,6 +54,13 @@
+     Check(hidden.skeleton.empty()&&hidden.boxes.empty()&&hidden.head_markers.empty(),"no retained screen points behind camera");
+     auto farther=frame; farther.view_projection.v[15]=2;
+     const auto smaller=BuildDrawing(farther,{});
++    Check(smaller.labels[0].size_pixels<drawing.labels[0].size_pixels&&
++          smaller.labels[1].size_pixels<drawing.labels[1].size_pixels,"name and distance shrink with projected size");
++    auto closer_distance=frame;closer_distance.actors[0].distance=12.3f;
++    Check(BuildDrawing(closer_distance,{}).labels[1].text=="12.3 m","distance shows current value with sub-metre precision");
++    auto off_edge=frame;off_edge.view_projection.v[7]=1;
++    const auto clipped_labels=BuildDrawing(off_edge,{});
++    Check(Near(clipped_labels.labels[0].size_pixels,drawing.labels[0].size_pixels),"viewport clipping does not shrink text");
+     farther.view_projection.v[15]=4;
+     Check(BuildDrawing(farther,{}).head_markers[0].radius<smaller.head_markers[0].radius,"head shrinks with projected scale");
+     frame.actors[0].joints[static_cast<std::size_t>(Bone::Chest)].valid=false;
+--- /dev/null
++++ b/tests/input_tests.cpp
+@@ -0,0 +1,38 @@
++#include "cfm/input.hpp"
++#include <cassert>
++#include <cmath>
++
++int main(){
++    using namespace cfm;
++    const auto near=[](float a,float b){return std::abs(a-b)<0.01f;};
++    const std::array<Vec2,4> expected{{{200,120},{200,480},{800,480},{800,120}}};
++    for(int rotation=0;rotation<4;++rotation){
++        const auto p=MapTouch(0.2f,0.2f,1000,600,rotation);
++        assert(near(p.x,expected[rotation].x)&&near(p.y,expected[rotation].y));
++    }
++    auto p=MapTouch(0.25f,0.75f,3040,1904,1);
++    assert(near(p.x,2280)&&near(p.y,1428));
++    TouchDecoder touch(0,19040,0,30400,10);
++    const auto start=[&](int slot,int id,int x,int y){
++        touch.feed(3,0x2f,slot);touch.feed(3,0x39,id);
++        touch.feed(3,0x35,x);touch.feed(3,0x36,y);
++    };
++    start(0,100,4760,22800);
++    auto actions=touch.feed(0,0,0);
++    assert(actions.size()==1&&actions[0].down&&near(actions[0].x,0.25f)&&near(actions[0].y,0.75f));
++    start(1,101,1000,2000);
++    assert(touch.feed(0,0,0).empty()); // Second finger cannot move the menu pointer.
++    touch.feed(3,0x2f,0);touch.feed(3,0x39,-1);
++    actions=touch.feed(0,0,0);assert(actions.size()==1&&!actions[0].down);
++    touch.feed(3,0x2f,1);touch.feed(3,0x35,5000);
++    assert(touch.feed(0,0,0).empty()); // No synthetic click by transferring fingers.
++    touch.feed(3,0x39,-1);assert(touch.feed(0,0,0).empty());
++    start(2,102,19040,0);actions=touch.feed(0,0,0);
++    assert(actions.size()==1&&actions[0].down&&near(actions[0].x,1)&&near(actions[0].y,0));
++    actions=touch.feed(0,3,0);assert(actions.size()==1&&!actions[0].down);
++    start(0,103,1,1);assert(touch.feed(0,0,0).empty()); // Discard through SYN_REPORT.
++    start(0,104,9520,15200);actions=touch.feed(0,0,0);assert(actions.size()==1&&actions[0].down);
++    touch.feed(3,0x2f,999);touch.feed(3,0x39,50);
++    assert(touch.feed(0,0,0).empty());
++    assert(!touch.cancel().down);
++}
+--- a/tests/live_reader_tests.cpp
++++ b/tests/live_reader_tests.cpp
+@@ -124,6 +124,39 @@
+     assert(provider.scene(frame));assert(frame.actors.size()==1);
+     assert(frame.actors[0].id==pawn&&frame.actors[0].enemy&&frame.actors[0].alive);
+     assert(std::isnan(frame.actors[0].distance));
++    assert(!frame.actors[0].health&&!frame.actors[0].armor&&frame.actors[0].name.empty());
++    // Distance follows current local and enemy Transform positions each read.
++    const std::uint64_t local_transform=0x180000,local_native=0x181000,
++        enemy_transform=0x182000,enemy_native=0x183000,position_data=0x184000,
++        position_trs=0x185000,position_parents=0x186000;
++    Put(localpawn+0x18,local_transform);Put(local_transform+0x10,local_native);
++    Put(pawn+0x18,enemy_transform);Put(enemy_transform+0x10,enemy_native);
++    Put(local_native+0x40,position_data);Put(local_native+0x48,std::uint32_t{0});
++    Put(enemy_native+0x40,position_data);Put(enemy_native+0x48,std::uint32_t{1});
++    Put(position_data+8,position_trs);Put(position_data+0x10,position_parents);
++    Put(position_parents,std::int32_t{-1});Put(position_parents+4,std::int32_t{-1});
++    Put(position_trs,std::array<float,10>{0,0,0,0,0,0,1,1,1,1});
++    Put(position_trs+40,std::array<float,10>{3,0,4,0,0,0,1,1,1,1});
++    assert(provider.scene(frame));Near(frame.actors[0].distance,5);
++    Put(position_trs,std::array<float,10>{0,0,4,0,0,0,1,1,1,1});
++    assert(provider.scene(frame));Near(frame.actors[0].distance,3);
++    Put(position_trs+40,std::array<float,10>{6,0,4,0,0,0,1,1,1,1});
++    assert(provider.scene(frame));Near(frame.actors[0].distance,6);
++    struct Vitals {std::int32_t armor,max_armor,level;float health;std::int32_t max_health;};
++    Put(info+0x148,Vitals{45,100,20,72.5f,100});
++    const std::uint64_t nickname=0x146000;
++    Put(info+0x70,nickname);Put(nickname+0x10,std::int32_t{6});
++    Put(nickname+0x14,std::array<std::uint16_t,6>{0x73a9,0x5bb6,0xd83d,0xde00,0xa,0xd800});
++    assert(provider.scene(frame));Near(frame.actors[0].health->current,72.5f);
++    Near(frame.actors[0].armor->current,45);Near(frame.actors[0].armor->maximum,100);
++    assert(frame.actors[0].name==u8"玩家😀�");
++    Put(info+0x148,Vitals{0,100,20,NAN,100});assert(provider.scene(frame));
++    assert(!frame.actors[0].health&&frame.actors[0].armor&&frame.actors[0].armor->current==0);
++    // A replacement/invalid IL2CPP string must invalidate the name cache.
++    Put(info+0x70,nickname+0x100);Put(nickname+0x110,std::int32_t{100000});
++    assert(provider.scene(frame)&&frame.actors[0].name.empty());
++    Put(info+0x148,Vitals{0,0,20,50,100});assert(provider.scene(frame));
++    assert(frame.actors[0].health&&!frame.actors[0].armor);
+     // Semantic fallback identifies a name, never a fixed child-array index.
+     const std::uint64_t mesh=0x150000,bone=0x151000,boneobject=0x152000,bonename=0x153003;
+     Put(pawn+0x468,mesh);Put(mesh+0x10,bone);Put(bone+0x38,boneobject);Put(boneobject+0x68,bonename);
+@@ -182,5 +215,27 @@
+     assert(robot_provider.semantic_bones(pawn,robot_actor));Near(robot_actor.joints[head_index].world.x,35);
+     Put(robot_children,bone);Put(robot_children+8,rig); // Reverse traversal order.
+     assert(robot_provider.semantic_bones(pawn,robot_actor));Near(robot_actor.joints[head_index].world.x,35);
++    // A one-off knee read failure must not cache an incomplete leg forever.
++    const std::uint64_t right_calf=0x170000,right_foot=0x171000;
++    named(right_calf,0x172000,0x174003,"b_RightLeg");
++    named(right_foot,0x173000,0x175003,"b_RightAnkle");
++    Put(rig+0x88,std::int32_t{3});Put(rig_children+8,right_calf);Put(rig_children+16,right_foot);
++    Put(right_calf+0x40,data);Put(right_calf+0x48,std::uint32_t{3});
++    Put(right_foot+0x40,data);Put(right_foot+0x48,std::uint32_t{4});
++    Put(parents+12,std::int32_t{-1});Put(parents+16,std::int32_t{-1});
++    Put(trs+120,std::array<float,10>{35,3,7,0,0,0,1,1,1,1});
++    Put(trs+160,std::array<float,10>{35,1,7,0,0,0,1,1,1,1});
++    bool missed_knee=false;
++    MemoryRead one_miss=[&](std::uint64_t address,void* output,std::size_t size){
++        if(address==right_calf+0x40&&!missed_knee){missed_knee=true;return false;}
++        return Read(address,output,size);
++    };
++    auto retry_provider=MakeLiveProvider(one_miss,module);Actor recovered;
++    assert(!retry_provider.semantic_bones(pawn,recovered)&&missed_knee);
++    assert(retry_provider.semantic_bones(pawn,recovered));
++    assert(recovered.joints[static_cast<std::size_t>(Bone::RightCalf)].valid&&
++           recovered.joints[static_cast<std::size_t>(Bone::RightFoot)].valid);
++    Near(recovered.joints[static_cast<std::size_t>(Bone::RightCalf)].world.y,3);
++    Near(recovered.joints[static_cast<std::size_t>(Bone::RightFoot)].world.y,1);
+     return 0;
+ }
+--- /dev/null
++++ b/tests/ui_tests.cpp
+@@ -0,0 +1,93 @@
++#include "cfm/ui.hpp"
++#include "ui/ui_anim.h"
++#include "ui/ui_theme.h"
++#include <array>
++#include <cassert>
++#include <cmath>
++#include <cstdio>
++
++namespace {
++void Reset(){UiAnim_SetExpanded(false);UiAnim_Tick(2);assert(UiAnim_Mode()==PanelAnimMode::Hidden);}
++void Timing(){
++    std::array<float,3> reference{};
++    for(int fps:{30,60,120,144,165,240}){
++        Reset();UiAnim_SetExpanded(true);float elapsed=0;
++        for(int sample=0;sample<3;++sample){
++            const float end=0.1f*(sample+1);
++            while(elapsed<end-0.000001f){const float dt=std::fmin(1.0f/fps,end-elapsed);UiAnim_Tick(dt);elapsed+=dt;}
++            if(fps==30)reference[sample]=UiAnim_T();else assert(std::abs(reference[sample]-UiAnim_T())<0.00002f);
++        }
++        UiAnim_Tick(1);assert(UiAnim_Mode()==PanelAnimMode::Visible);
++        assert(!UiAnim_CanInteract(true,false));assert(!UiAnim_CanInteract(false,true));
++        assert(UiAnim_CanInteract(false,false));
++        UiAnim_SetExpanded(false);UiAnim_Tick(1);assert(UiAnim_Mode()==PanelAnimMode::Hidden);
++    }
++    for(int i=0;i<1500;++i){
++        UiAnim_SetExpanded(i%2==0);UiAnim_Tick(0.001f*(1+(i*37)%80));
++        const auto f=UiAnim_EvalPanel(UiAnim_Mode(),UiAnim_T(),{100,100},{850,720});
++        assert(std::isfinite(f.min.x)&&f.max.x>f.min.x&&f.panel_alpha>=0&&f.panel_alpha<=1);
++    }
++    Reset();
++}
++}
++int main(){
++    Timing();ImGui::CreateContext();auto& io=ImGui::GetIO();
++    io.IniFilename=nullptr;io.DisplaySize={3040,1904};io.DeltaTime=1.0f/165;
++    ImFont* font=cfm::InstallUiFonts();UiTheme_Apply(UiThemeMode::Light);
++    unsigned char* pixels=nullptr;int w=0,h=0;
++    io.Fonts->GetTexDataAsRGBA32(&pixels,&w,&h);io.Fonts->SetTexID(1);
++    assert(pixels&&w>0&&h>0&&font->GetFontBaked(48)->FindGlyphNoFallback(0x7ed8));
++    cfm::OverlayMenu menu(font);cfm::DrawConfig config;
++    const auto frame=[&](){
++        ImGui::NewFrame();const bool changed=menu.draw(config,nullptr,io.DeltaTime);ImGui::Render();
++        const auto* data=ImGui::GetDrawData();
++        for(int n=0;n<data->CmdListsCount;++n){
++            const auto* dl=data->CmdLists[n];
++            for(const auto& v:dl->VtxBuffer)assert(std::isfinite(v.pos.x)&&std::isfinite(v.pos.y));
++            for(const auto& cmd:dl->CmdBuffer)assert(cmd.ClipRect.z>=cmd.ClipRect.x&&cmd.ClipRect.w>=cmd.ClipRect.y);
++        }
++        return changed;
++    };
++    const auto tap=[&](float x,float y){
++        io.AddMouseSourceEvent(ImGuiMouseSource_TouchScreen);io.AddMousePosEvent(x,y);frame();
++        io.AddMouseButtonEvent(0,true);const bool changed=frame();
++        io.AddMouseButtonEvent(0,false);frame();frame();return changed;
++    };
++    for(int i=0;i<5;++i)frame();
++    assert(!tap(1534,654)&&config.boxes);
++    menu.set_expanded(true);
++    // Opening while an old gameplay finger is held must not activate a row.
++    io.AddMousePosEvent(1534,654);io.AddMouseButtonEvent(0,true);
++    for(int i=0;i<165;++i)frame();assert(config.boxes);
++    io.AddMouseButtonEvent(0,false);frame();frame();
++    std::array<bool*,8> toggles{{&config.boxes,&config.top_lines,&config.skeleton,
++        &config.health,&config.armor,&config.names,&config.distances,&config.enemy_count}};
++    for(std::size_t card=0;card<toggles.size();++card){
++        assert(tap(card%2?2050:1534,654+160*(card/2)));assert(!*toggles[card]);
++    }
++    menu.set_expanded(false);
++    for(int i=0;i<165;++i)frame();
++    assert(!tap(1534,654)&&!config.boxes);
++    // A clipped row inside the panel border must not accept invisible taps.
++    io.DisplaySize={1280,720};
++    cfm::OverlayMenu small_menu(font);cfm::DrawConfig small_config;
++    small_menu.set_expanded(true);
++    const auto small_frame=[&](){
++        ImGui::NewFrame();const bool changed=small_menu.draw(small_config,nullptr,io.DeltaTime);
++        ImGui::Render();return changed;
++    };
++    for(int i=0;i<165;++i)small_frame();
++    io.AddMousePosEvent(615,537);small_frame();
++    io.AddMouseButtonEvent(0,true);assert(!small_frame()&&small_config.skeleton);
++    io.AddMouseButtonEvent(0,false);small_frame();
++    io.AddMousePosEvent(700,400);io.AddMouseWheelEvent(0,-10);small_frame();small_frame();
++    // Both columns remain reachable when a smaller screen must scroll.
++    io.AddMousePosEvent(615,432);small_frame();
++    io.AddMouseButtonEvent(0,true);assert(small_frame()&&!small_config.distances);
++    io.AddMouseButtonEvent(0,false);small_frame();small_frame();
++    io.AddMousePosEvent(769,432);small_frame();
++    io.AddMouseButtonEvent(0,true);assert(small_frame()&&!small_config.enemy_count);
++    io.AddMouseButtonEvent(0,false);small_frame();
++    io.DisplaySize={3040,1904};
++    ImGui::DestroyContext();std::puts("ui_tests: all checks passed");
++}
+--- /dev/null
++++ b/third_party/top_kernel_ui/SOURCE.json
+@@ -0,0 +1,73 @@
++[
++  {
++    "source": "include/Android_draw/ui/ui_anim.h",
++    "destination": "third_party/top_kernel_ui/include/ui/ui_anim.h",
++    "source_sha256": "9a57439b87738d4e3fb3fe714db6bd4c6c4bc3f153f871865f20270a90e5787f"
++  },
++  {
++    "source": "src/Android_draw/ui/ui_anim.cpp",
++    "destination": "third_party/top_kernel_ui/src/ui_anim.cpp",
++    "source_sha256": "305ef3eab8defd3a78ebae29d74888189c194707121387018edf215f04e04f2e"
++  },
++  {
++    "source": "include/Android_draw/ui/ui_theme.h",
++    "destination": "third_party/top_kernel_ui/include/ui/ui_theme.h",
++    "source_sha256": "334e21fc22dd9ab91f0e9e49f6dfc17d8f6627072dd7836ba44dce8e4d7872ca"
++  },
++  {
++    "source": "src/Android_draw/ui/ui_theme.cpp",
++    "destination": "third_party/top_kernel_ui/src/ui_theme.cpp",
++    "source_sha256": "3b71f9571285d1c6adcda4831bed6ebbaec83eb45b9cb5ce1060bb0404ac8145"
++  },
++  {
++    "source": "include/Android_draw/ui/ui_md3.h",
++    "destination": "third_party/top_kernel_ui/include/ui/ui_md3.h",
++    "source_sha256": "aa1e3b26734c6db7b0ae1992a372c9c295226ab0f8f29ec6949e218484f9d2c6"
++  },
++  {
++    "source": "src/Android_draw/ui/ui_md3.cpp",
++    "destination": "third_party/top_kernel_ui/src/ui_md3.cpp",
++    "source_sha256": "52ec98c9e21b47208ca876e62a203384e32f8498a73766649bb823c8e45eb83a",
++    "adaptation": "ScrollArea clips ImGui hit testing together with draw commands; startup animation is not included"
++  },
++  {
++    "source": "include/ImGui/My_font/zh_Font.h",
++    "destination": "third_party/top_kernel_ui/fonts/zh_Font.h",
++    "source_sha256": "2e7da12089a19774a721b5af68cbdb5125252d09fcfc0d4e824928d76e8ba2cb"
++  },
++  {
++    "source": "include/ImGui/My_font/fontawesome-brands.h",
++    "destination": "third_party/top_kernel_ui/fonts/fontawesome-brands.h",
++    "source_sha256": "adad6fb20869ae730fabd6ce414d9f3bc82bb3a06025e3fd7141b3f4d9ba2037"
++  },
++  {
++    "source": "include/ImGui/My_font/fontawesome-regular.h",
++    "destination": "third_party/top_kernel_ui/fonts/fontawesome-regular.h",
++    "source_sha256": "5a54ff6b86c5446e1b7c2c04264e241ec15e3ade69a032a0c843db35e408c38e"
++  },
++  {
++    "source": "include/ImGui/My_font/fontawesome-solid.h",
++    "destination": "third_party/top_kernel_ui/fonts/fontawesome-solid.h",
++    "source_sha256": "70b4e733e43371b95ce3575c1c51b5553c250130604dd869bd4a7704c6188ad5"
++  },
++  {
++    "source": "include/ImGui/My_font/gui_icon.h",
++    "destination": "third_party/top_kernel_ui/fonts/gui_icon.h",
++    "source_sha256": "d0ee36729ab8dee432ddd77f45095d33ca71b7b05c47f7522bd3a11aa37193ce"
++  },
++  {
++    "source": "include/Android_draw/top_brand_icon.h",
++    "destination": "third_party/top_kernel_ui/assets/top_brand_icon.h",
++    "source_sha256": "21b1079779e605caf733cdf95e7b3e3a398b54f04f7fb5f114157ea36248ea74"
++  },
++  {
++    "source": "include/My_Utils/stb_image.h",
++    "destination": "third_party/top_kernel_ui/include/stb_image.h",
++    "source_sha256": "4d70cc3d0f53a5a9bf5fb646bdf0496a56da54adf7d7f4cf4ff2cb32dc96a348"
++  },
++  {
++    "source": "src/My_Utils/stb_image.cpp",
++    "destination": "third_party/top_kernel_ui/src/stb_image.cpp",
++    "source_sha256": "3d306f42e83045b92d0e59a9ca0bf043f4e117809dce310ab832339e643bc6fc"
++  }
++]
+--- /dev/null
++++ b/third_party/top_kernel_ui/include/ui/ui_anim.h
+@@ -0,0 +1,48 @@
++#pragma once
++
++#include "imgui.h"
++
++enum class PanelAnimMode : int {
++    Hidden = 0,
++    Entering,
++    Visible,
++    Exiting
++};
++
++struct PanelAnimFrame {
++    ImVec2 min{};
++    ImVec2 max{};
++    float scale = 1.0f;
++    float rounding = 0.0f;
++    float panel_alpha = 0.0f;
++    float sidebar_alpha = 0.0f;
++    float content_alpha = 0.0f;
++    float sidebar_offset_y = 0.0f;
++    float content_offset_y = 0.0f;
++};
++
++PanelAnimMode UiAnim_Mode();
++// Openness is shared by both directions: zero is hidden, one is visible.
++float UiAnim_T();
++void UiAnim_Tick(float dt);
++void UiAnim_SetExpanded(bool expanded);
++void UiAnim_RequestExpand();
++void UiAnim_RequestCollapse();
++bool UiAnim_IsAnimating();
++bool UiAnim_CanInteract(bool pointer_down, bool pointer_released);
++
++PanelAnimFrame UiAnim_EvalPanel(
++    PanelAnimMode mode,
++    float progress,
++    const ImVec2& panel_min,
++    const ImVec2& panel_max);
++
++void UiAnim_ApplyLayer(ImDrawList* dl, int first_vertex, float alpha, float offset_y);
++// Call after End(): transform the panel's own draw list, including its scissors.
++void UiAnim_TransformPanel(
++    ImDrawList* dl, const ImVec2& layout_min, const PanelAnimFrame& frame);
++
++float UiAnim_Clamp(float v, float lo, float hi);
++float UiAnim_Lerp(float a, float b, float t);
++ImVec2 UiAnim_Lerp2(const ImVec2& a, const ImVec2& b, float t);
++float UiAnim_Smooth01(float t);
+--- /dev/null
++++ b/third_party/top_kernel_ui/include/ui/ui_md3.h
+@@ -0,0 +1,61 @@
++#pragma once
++#include "imgui.h"
++#include "ui/ui_theme.h"
++
++// MD3 风格大控件；滚动条仅内容溢出时显示
++
++namespace Md3 {
++
++struct Metrics {
++    // 控件偏大，菜单本身不放大
++    float switch_h = 58.0f;
++    float switch_w = 104.0f;
++    float field_h = 72.0f;
++    float btn_h = 72.0f;
++    float slider_h = 72.0f;
++    float row_h = 100.0f;
++    float tab_item_h = 92.0f;
++    float title_fs = 40.0f;
++    float body_fs = 28.0f;
++    float label_fs = 24.0f;
++    float hint_fs = 20.0f;
++};
++const Metrics& M();
++
++void BeginFrame(float dt, bool interactive = true);
++// 主页面切换时调用：当前页面内已开启的开关从关闭态重新播放到开启态。
++void ReplaySwitchAnimations();
++void CaptureDropdownInput();
++void EndFrameOverlays(ImDrawList* dl, ImFont* font);
++
++bool Button(ImDrawList* dl, const char* id, const char* label,
++            const ImVec2& min, const ImVec2& max, ImFont* font, bool filled = true);
++
++bool Switch(ImDrawList* dl, const char* id, bool* value,
++            const ImVec2& pos, float height = 0.0f);
++
++// MD3 Expressive Slider：粗圆角轨道 + 竖条拇指（参考官方截图）
++bool Slider(ImDrawList* dl, const char* id, float* value,
++            float v_min, float v_max,
++            const ImVec2& track_min, const ImVec2& track_max,
++            ImFont* font = nullptr, bool show_value = true);
++
++bool TextTabList(ImDrawList* dl, const char* id, int* selected,
++                 const char* const* labels, int count,
++                 const ImVec2& min, const ImVec2& max, ImFont* font);
++
++bool Dropdown(ImDrawList* dl, const char* id, int* selected,
++              const char* const* items, int count,
++              const ImVec2& min, const ImVec2& max, ImFont* font);
++
++float ScrollArea(ImDrawList* dl, const char* id, const ImVec2& min, const ImVec2& max,
++                 float content_height, float& scroll_io);
++void ScrollAreaEnd(ImDrawList* dl);
++
++void ListRow(ImDrawList* dl, const ImVec2& min, const ImVec2& max, ImFont* font,
++             const char* title, const char* subtitle = nullptr);
++void Divider(ImDrawList* dl, float x0, float x1, float y, float alpha = 1.0f);
++void Card(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float rounding);
++void Text(ImDrawList* dl, ImFont* font, float size, const ImVec2& pos, const ImVec4& col, const char* text);
++
++} // namespace Md3
+--- /dev/null
++++ b/third_party/top_kernel_ui/include/ui/ui_theme.h
+@@ -0,0 +1,32 @@
++#pragma once
++#include "imgui.h"
++
++enum class UiThemeMode : int { Dark = 0, Light = 1 };
++
++struct UiTheme {
++    UiThemeMode mode = UiThemeMode::Light;
++
++    ImVec4 surface, surface_variant, on_surface, on_surface_var, outline;
++    ImVec4 primary, on_primary, primary_container, on_primary_container;
++    ImVec4 secondary_container, on_secondary_container;
++
++    ImVec4 panel_bg, panel_border;
++    ImVec4 sidebar_bg;
++    ImVec4 tab_selected_bg, tab_unselected_bg, tab_text, tab_text_selected;
++    ImVec4 divider;
++
++    ImVec4 field_bg, field_bg_focus, field_border, field_border_focus, field_text, field_hint;
++    ImVec4 switch_track_off, switch_track_on, switch_thumb, switch_thumb_off;
++    ImVec4 slider_track, slider_active, slider_thumb;
++    ImVec4 btn_press_overlay, ripple;
++};
++
++UiTheme& UiTheme_Current();
++UiThemeMode UiTheme_GetMode();
++void UiTheme_SetMode(UiThemeMode mode);
++void UiTheme_Toggle();
++void UiTheme_Apply(UiThemeMode mode);
++// 主题交互动画：每帧推进混合
++void UiTheme_Tick(float dt);
++bool UiTheme_IsAnimating();
++ImU32 UiCol(const ImVec4& c, float alpha_mul = 1.0f);
+--- /dev/null
++++ b/third_party/top_kernel_ui/src/ui_anim.cpp
+@@ -0,0 +1,172 @@
++#include "ui/ui_anim.h"
++
++#include <cmath>
++
++namespace {
++
++PanelAnimMode g_mode = PanelAnimMode::Hidden;
++float g_t = 0.0f;
++float g_velocity = 0.0f;
++bool g_wait_for_release = true;
++
++constexpr float kEnterFrequency = 24.0f;
++constexpr float kExitFrequency = 30.0f;
++
++float Reveal(float openness, float start, float end) {
++    const float t = UiAnim_Clamp((openness - start) / (end - start), 0.0f, 1.0f);
++    return UiAnim_Clamp(t * t * t * (t * (t * 6.0f - 15.0f) + 10.0f), 0.0f, 1.0f);
++}
++
++} // namespace
++
++PanelAnimMode UiAnim_Mode() {
++    return g_mode;
++}
++
++float UiAnim_T() {
++    return g_t;
++}
++
++bool UiAnim_IsAnimating() {
++    return g_mode == PanelAnimMode::Entering ||
++           g_mode == PanelAnimMode::Exiting;
++}
++
++bool UiAnim_CanInteract(bool pointer_down, bool pointer_released) {
++    if (g_mode != PanelAnimMode::Visible) {
++        g_wait_for_release = true;
++        return false;
++    }
++    if (!pointer_down && !pointer_released) g_wait_for_release = false;
++    return !g_wait_for_release;
++}
++
++void UiAnim_SetExpanded(bool expanded) {
++    if (expanded) {
++        if (g_mode != PanelAnimMode::Visible) {
++            g_mode = PanelAnimMode::Entering;
++            g_wait_for_release = true;
++        }
++    } else if (g_mode != PanelAnimMode::Hidden) {
++        g_mode = PanelAnimMode::Exiting;
++        g_wait_for_release = true;
++    }
++}
++
++void UiAnim_RequestExpand() {
++    UiAnim_SetExpanded(true);
++}
++
++void UiAnim_RequestCollapse() {
++    UiAnim_SetExpanded(false);
++}
++
++void UiAnim_Tick(float dt) {
++    if (!UiAnim_IsAnimating() || !std::isfinite(dt) || dt <= 0.0f) return;
++
++    const bool entering = g_mode == PanelAnimMode::Entering;
++    const float target = entering ? 1.0f : 0.0f;
++    const float omega = entering ? kEnterFrequency : kExitFrequency;
++    dt = std::fmin(dt, 2.0f);
++    // Exact critically damped integration retains velocity on reversal and
++    // advances by elapsed time, including low-FPS frames.
++    const float error = g_t - target;
++    const float momentum = g_velocity + omega * error;
++    const float decay = std::exp(-omega * dt);
++    g_t = target + (error + momentum * dt) * decay;
++    g_velocity = (g_velocity - omega * momentum * dt) * decay;
++    g_t = UiAnim_Clamp(g_t, 0.0f, 1.0f);
++    if (std::fabs(g_t - target) > 0.0004f || std::fabs(g_velocity) > 0.01f) return;
++
++    g_t = target;
++    g_velocity = 0.0f;
++    g_mode = entering ? PanelAnimMode::Visible : PanelAnimMode::Hidden;
++}
++
++float UiAnim_Clamp(float v, float lo, float hi) {
++    return v < lo ? lo : (v > hi ? hi : v);
++}
++
++float UiAnim_Lerp(float a, float b, float t) {
++    return a + (b - a) * t;
++}
++
++ImVec2 UiAnim_Lerp2(const ImVec2& a, const ImVec2& b, float t) {
++    return ImVec2(
++        UiAnim_Lerp(a.x, b.x, t),
++        UiAnim_Lerp(a.y, b.y, t));
++}
++
++float UiAnim_Smooth01(float t) {
++    t = UiAnim_Clamp(t, 0.0f, 1.0f);
++    return t * t * (3.0f - 2.0f * t);
++}
++
++PanelAnimFrame UiAnim_EvalPanel(
++    PanelAnimMode mode,
++    float progress,
++    const ImVec2& panel_min,
++    const ImVec2& panel_max) {
++    PanelAnimFrame frame{};
++    const float panel_w = panel_max.x - panel_min.x;
++    const float panel_h = panel_max.y - panel_min.y;
++    const ImVec2 center(
++        (panel_min.x + panel_max.x) * 0.5f,
++        (panel_min.y + panel_max.y) * 0.5f);
++    const float short_side = panel_w < panel_h ? panel_w : panel_h;
++    const float panel_rounding =
++        UiAnim_Clamp(short_side * 0.06f, 18.0f, 36.0f);
++
++    const float t = mode == PanelAnimMode::Visible ? 1.0f
++        : (mode == PanelAnimMode::Hidden ? 0.0f : UiAnim_Clamp(progress, 0.0f, 1.0f));
++    const float unit = UiAnim_Clamp(short_side / 650.0f, 0.65f, 1.8f);
++    frame.scale = UiAnim_Lerp(0.925f, 1.0f, t);
++    const float offset_y = (1.0f - t) * 28.0f * unit;
++    frame.rounding = panel_rounding + (1.0f - t) * 8.0f * unit;
++    frame.panel_alpha = Reveal(t, 0.0f, 0.68f);
++    frame.sidebar_alpha = Reveal(t, 0.10f, 0.90f);
++    frame.content_alpha = Reveal(t, 0.24f, 0.97f);
++    frame.sidebar_offset_y = (1.0f - frame.sidebar_alpha) * 8.0f * unit;
++    frame.content_offset_y = (1.0f - frame.content_alpha) * 16.0f * unit;
++
++    const float current_w = panel_w * frame.scale;
++    const float current_h = panel_h * frame.scale;
++    const ImVec2 current_center(center.x, center.y + offset_y);
++    frame.min = ImVec2(
++        current_center.x - current_w * 0.5f,
++        current_center.y - current_h * 0.5f);
++    frame.max = ImVec2(
++        current_center.x + current_w * 0.5f,
++        current_center.y + current_h * 0.5f);
++    return frame;
++}
++
++void UiAnim_ApplyLayer(ImDrawList* dl, int first_vertex, float alpha, float offset_y) {
++    if (!dl || (alpha >= 1.0f && offset_y == 0.0f)) return;
++    alpha = UiAnim_Clamp(alpha, 0.0f, 1.0f);
++    for (int i = first_vertex; i < dl->VtxBuffer.Size; ++i) {
++        ImDrawVert& vertex = dl->VtxBuffer[i];
++        vertex.pos.y += offset_y;
++        const ImU32 old_alpha = (vertex.col & IM_COL32_A_MASK) >> IM_COL32_A_SHIFT;
++        const ImU32 new_alpha = static_cast<ImU32>(old_alpha * alpha + 0.5f);
++        vertex.col = (vertex.col & ~IM_COL32_A_MASK) | (new_alpha << IM_COL32_A_SHIFT);
++    }
++}
++
++void UiAnim_TransformPanel(
++    ImDrawList* dl, const ImVec2& layout_min, const PanelAnimFrame& frame) {
++    if (!dl || frame.scale == 1.0f) return;
++    const ImVec2 offset(
++        frame.min.x - layout_min.x * frame.scale,
++        frame.min.y - layout_min.y * frame.scale);
++    for (ImDrawVert& vertex : dl->VtxBuffer) {
++        vertex.pos.x = vertex.pos.x * frame.scale + offset.x;
++        vertex.pos.y = vertex.pos.y * frame.scale + offset.y;
++    }
++    for (ImDrawCmd& command : dl->CmdBuffer) {
++        command.ClipRect.x = command.ClipRect.x * frame.scale + offset.x;
++        command.ClipRect.y = command.ClipRect.y * frame.scale + offset.y;
++        command.ClipRect.z = command.ClipRect.z * frame.scale + offset.x;
++        command.ClipRect.w = command.ClipRect.w * frame.scale + offset.y;
++    }
++}
+--- /dev/null
++++ b/third_party/top_kernel_ui/src/ui_md3.cpp
+@@ -0,0 +1,791 @@
++#include "ui/ui_md3.h"
++#include <cstdio>
++#include <cstdint>
++#include <cstring>
++#include <cmath>
++#include <string>
++#include <unordered_map>
++#include <vector>
++
++namespace Md3 {
++
++static float g_dt = 1.f / 60.f;
++static bool g_interactive = true;
++static Metrics g_m;
++const Metrics& M() { return g_m; }
++
++static float Clampf(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
++static float FMax(float a, float b) { return a > b ? a : b; }
++static float FMin(float a, float b) { return a < b ? a : b; }
++static float Lerpf(float a, float b, float t) { return a + (b - a) * t; }
++static float Smooth01(float t) { t = Clampf(t, 0.f, 1.f); return t * t * (3.f - 2.f * t); }
++static float Approach(float cur, float target, float speed) {
++    return Lerpf(cur, target, 1.f - std::exp(-speed * g_dt));
++}
++static bool Hovered(const ImVec2& a, const ImVec2& b) {
++    if (!g_interactive) return false;
++    const ImVec2 p = ImGui::GetIO().MousePos;
++    return p.x >= a.x && p.x <= b.x && p.y >= a.y && p.y <= b.y;
++}
++static bool g_dropdown_input_consumed = false;
++static bool HitRaw(const ImVec2& a, const ImVec2& b, const char* id) {
++    if (!g_interactive) return false;
++    ImGui::SetCursorScreenPos(a);
++    ImGui::InvisibleButton(id, ImVec2(FMax(1.f, b.x - a.x), FMax(1.f, b.y - a.y)));
++    return ImGui::IsItemClicked(ImGuiMouseButton_Left);
++}
++static bool Hit(const ImVec2& a, const ImVec2& b, const char* id) {
++    return !g_dropdown_input_consumed && HitRaw(a, b, id);
++}
++
++struct SwA {
++    float t = 0.f;
++    float bounce = 0.f;
++    float press = 0.f;
++    std::uint64_t replay_epoch = 0;
++};
++struct BtnA {
++    float press = 0.f;
++    float hover = 0.f;
++    float ripple = 0.f;   // 0..1 点击波纹
++    float flash = 0.f;    // 点击高光
++    float rx = 0.f, ry = 0.f; // 波纹中心（相对按钮）
++};
++struct TabA {
++    float sel = 0.f;   // 选中强度
++    float hover = 0.f;
++    float press = 0.f;
++    float bounce = 0.f;
++};
++struct DropA {
++    float open = 0.f; bool opened = false; bool open_up = false;
++    float press = 0.f; float hover = 0.f;
++    int selected_value = 0; int pending_selection = -1;
++    const char* const* items = nullptr; int count = 0;
++    ImVec2 hmin{}, hmax{}, lmin{}, lmax{};
++};
++struct SldA { float vis = 0.f; float th = 1.f; bool active = false; }; // 滑块保持原样，不加额外动效
++
++static std::unordered_map<std::string, SwA> g_sw;
++static std::unordered_map<std::string, BtnA> g_btn;
++static std::unordered_map<std::string, DropA> g_drop;
++static std::unordered_map<std::string, SldA> g_sld;
++static std::unordered_map<std::string, TabA> g_tab;
++static std::vector<std::string> g_drop_ids;
++static std::string g_active_drop_id;
++static std::unordered_map<std::string, bool> g_sb_drag;
++static std::unordered_map<std::string, float> g_sb_off;
++static std::uint64_t g_switch_replay_epoch = 1;
++
++void BeginFrame(float dt, bool interactive) {
++    g_dt = dt > 0.f ? (dt < 0.05f ? dt : 0.05f) : (1.f / 60.f);
++    g_interactive = interactive;
++    g_drop_ids.clear();
++    g_dropdown_input_consumed = !interactive;
++    if (!interactive) {
++        // A dismissed panel must not retain a modal or a pending selection.
++        g_active_drop_id.clear();
++        for (auto& entry : g_drop) {
++            entry.second.opened = false;
++            entry.second.open = 0.f;
++            entry.second.pending_selection = -1;
++        }
++        g_sb_drag.clear();
++    }
++}
++
++void ReplaySwitchAnimations() {
++    ++g_switch_replay_epoch;
++}
++
++void CaptureDropdownInput() {
++    if (!g_interactive) return;
++    if (g_active_drop_id.empty()) return;
++    auto it = g_drop.find(g_active_drop_id);
++    if (it == g_drop.end() || !it->second.opened ||
++        !it->second.items || it->second.count <= 0) {
++        g_active_drop_id.clear();
++        return;
++    }
++
++    DropA& an = it->second;
++    // An open dropdown is modal. Consume the frame before the normal controls
++    // are submitted so a menu tap cannot fall through to a covered widget.
++    g_dropdown_input_consumed = true;
++    const ImVec2 window_pos = ImGui::GetWindowPos();
++    const ImVec2 window_size = ImGui::GetWindowSize();
++    ImGui::SetCursorScreenPos(window_pos);
++    ImGui::InvisibleButton(
++        "##dropdown_modal_blocker",
++        ImVec2(FMax(1.f, window_size.x), FMax(1.f, window_size.y)));
++
++    const float item_h = 40.f;
++    const float menu_pad = 6.f;
++    const float full_h = menu_pad * 2.f + item_h * an.count;
++    const float slide = (1.f - an.open) * 8.f;
++    ImVec2 lmin = an.lmin;
++    if (an.open_up) lmin.y -= slide;
++    else            lmin.y += slide;
++    const ImVec2 lmax(an.lmax.x, lmin.y + full_h);
++    const ImVec2 mouse = ImGui::GetIO().MousePos;
++
++    if (!ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
++        return;
++    }
++
++    const bool in_header =
++        mouse.x >= an.hmin.x && mouse.x <= an.hmax.x &&
++        mouse.y >= an.hmin.y && mouse.y <= an.hmax.y;
++    if (in_header) {
++        an.opened = false;
++        g_active_drop_id.clear();
++        return;
++    }
++
++    if (mouse.x >= lmin.x + 10.f && mouse.x <= lmax.x - 10.f &&
++        mouse.y >= lmin.y + menu_pad &&
++        mouse.y < lmin.y + menu_pad + item_h * an.count) {
++        const int index = static_cast<int>(
++            (mouse.y - lmin.y - menu_pad) / item_h);
++        if (index >= 0 && index < an.count) {
++            // Use the raw click edge here instead of another ImGui item. The
++            // popup is drawn over later widgets, and an InvisibleButton can
++            // lose hover/active ownership to the covered item on touch input.
++            an.pending_selection = index;
++            an.selected_value = index;
++            an.opened = false;
++            g_active_drop_id.clear();
++            return;
++        }
++    }
++
++    an.opened = false;
++    g_active_drop_id.clear();
++}
++
++void Text(ImDrawList* dl, ImFont* font, float size, const ImVec2& pos, const ImVec4& col, const char* text) {
++    if (!font || !text) return;
++    dl->AddText(font, size, pos, UiCol(col), text);
++}
++void Divider(ImDrawList* dl, float x0, float x1, float y, float alpha) {
++    dl->AddLine(ImVec2(x0, y), ImVec2(x1, y), UiCol(UiTheme_Current().divider, alpha), 2.f);
++}
++void Card(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float rounding) {
++    dl->AddRectFilled(min, max, UiCol(UiTheme_Current().surface_variant), rounding);
++}
++void ListRow(ImDrawList* dl, const ImVec2& min, const ImVec2& max, ImFont* font, const char* title, const char* subtitle) {
++    const UiTheme& t = UiTheme_Current();
++    if (!font || !title) return;
++    const float h = max.y - min.y;
++    const float pad = 24.f;
++    dl->AddText(font, g_m.body_fs, ImVec2(min.x + pad, min.y + h * (subtitle ? 0.18f : 0.30f)), UiCol(t.on_surface), title);
++    if (subtitle)
++        dl->AddText(font, g_m.hint_fs, ImVec2(min.x + pad, min.y + h * 0.55f), UiCol(t.on_surface_var), subtitle);
++}
++
++bool Button(ImDrawList* dl, const char* id, const char* label, const ImVec2& min, const ImVec2& max, ImFont* font, bool filled) {
++    const UiTheme& t = UiTheme_Current();
++    BtnA& an = g_btn[id];
++    const bool hov = Hovered(min, max);
++    ImGui::SetCursorScreenPos(min);
++    ImGui::InvisibleButton(id, ImVec2(FMax(1.f, max.x - min.x), FMax(1.f, max.y - min.y)));
++    const bool held = !g_dropdown_input_consumed && ImGui::IsItemActive();
++    const bool clicked =
++        !g_dropdown_input_consumed &&
++        ImGui::IsItemClicked(ImGuiMouseButton_Left);
++
++    an.hover = Approach(an.hover, (hov || held) ? 1.f : 0.f, 16.f);
++    an.press = Approach(an.press, held ? 1.f : 0.f, 28.f);
++    if (clicked) {
++        an.ripple = 0.001f;
++        an.flash = 1.f;
++        ImVec2 mp = ImGui::GetIO().MousePos;
++        an.rx = Clampf((mp.x - min.x) / FMax(1.f, max.x - min.x), 0.f, 1.f);
++        an.ry = Clampf((mp.y - min.y) / FMax(1.f, max.y - min.y), 0.f, 1.f);
++    }
++    if (an.ripple > 0.f && an.ripple < 1.f)
++        an.ripple = Clampf(an.ripple + g_dt * 3.6f, 0.f, 1.f);
++    else if (an.ripple >= 1.f)
++        an.ripple = 0.f;
++    an.flash = Approach(an.flash, 0.f, 10.f);
++
++    // 悬停微胀 + 按下收缩
++    const float scale = 1.f + an.hover * 0.025f - an.press * 0.055f;
++    const ImVec2 c((min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f);
++    const float hw = (max.x - min.x) * 0.5f * scale;
++    const float hh = (max.y - min.y) * 0.5f * scale;
++    ImVec2 a(c.x - hw, c.y - hh), b(c.x + hw, c.y + hh);
++    const float round = (b.y - a.y) * 0.5f;
++    const float fs = g_m.body_fs;
++
++    // 悬停外发光
++    if (an.hover > 0.02f) {
++        float pad = 3.f + an.hover * 6.f;
++        dl->AddRectFilled(ImVec2(a.x - pad, a.y - pad), ImVec2(b.x + pad, b.y + pad),
++                          UiCol(t.primary, 0.10f * an.hover), round + pad);
++    }
++
++    if (filled) {
++        dl->AddRectFilled(a, b, UiCol(t.primary), round);
++        // 悬停/按下叠加
++        float ov = 0.06f * an.hover + 0.12f * an.press + 0.18f * an.flash;
++        if (ov > 0.001f) dl->AddRectFilled(a, b, UiCol(ImVec4(1, 1, 1, ov)), round);
++        // 点击波纹
++        if (an.ripple > 0.f) {
++            float rr = an.ripple * (max.x - min.x) * 0.85f;
++            ImVec2 rc(Lerpf(min.x, max.x, an.rx), Lerpf(min.y, max.y, an.ry));
++            float ra = (1.f - an.ripple) * 0.28f;
++            dl->PushClipRect(a, b, true);
++            dl->AddCircleFilled(rc, rr, UiCol(ImVec4(1, 1, 1, ra)), 48);
++            dl->PopClipRect();
++        }
++        if (font && label) {
++            ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0.f, label);
++            dl->AddText(font, fs, ImVec2(c.x - ts.x * 0.5f, c.y - ts.y * 0.5f), UiCol(t.on_primary), label);
++        }
++    } else {
++        dl->AddRect(a, b, UiCol(t.outline), round, 0, 2.5f + an.hover * 0.8f);
++        float ov = 0.05f * an.hover + 0.10f * an.press + 0.14f * an.flash;
++        if (ov > 0.001f) dl->AddRectFilled(a, b, UiCol(t.primary, ov), round);
++        if (an.ripple > 0.f) {
++            float rr = an.ripple * (max.x - min.x) * 0.8f;
++            ImVec2 rc(Lerpf(min.x, max.x, an.rx), Lerpf(min.y, max.y, an.ry));
++            dl->PushClipRect(a, b, true);
++            dl->AddCircleFilled(rc, rr, UiCol(t.primary, (1.f - an.ripple) * 0.22f), 48);
++            dl->PopClipRect();
++        }
++        if (font && label) {
++            ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0.f, label);
++            dl->AddText(font, fs, ImVec2(c.x - ts.x * 0.5f, c.y - ts.y * 0.5f), UiCol(t.on_surface), label);
++        }
++    }
++    return clicked;
++}
++
++bool Switch(ImDrawList* dl, const char* id, bool* value, const ImVec2& pos, float height) {
++    if (!value) return false;
++    const UiTheme& t = UiTheme_Current();
++    if (height <= 1.f) height = g_m.switch_h;
++    const float w = g_m.switch_w;
++    ImVec2 tmin = pos, tmax(pos.x + w, pos.y + height);
++    const float round = height * 0.5f;
++
++    SwA& an = g_sw[id];
++    if (an.replay_epoch != g_switch_replay_epoch) {
++        an.replay_epoch = g_switch_replay_epoch;
++        an.t = 0.f;
++        an.bounce = 0.f;
++        an.press = 0.f;
++    }
++    const float prev = an.t;
++    an.t = Approach(an.t, *value ? 1.f : 0.f, 16.f);
++    // 切换越过中点时弹一下
++    if ((prev < 0.5f && an.t >= 0.5f) || (prev > 0.5f && an.t <= 0.5f))
++        an.bounce = 1.f;
++    an.bounce = Approach(an.bounce, 0.f, 12.f);
++
++    const bool hov = Hovered(ImVec2(tmin.x - 8, tmin.y - 10), ImVec2(tmax.x + 8, tmax.y + 10));
++    an.press = Approach(an.press, hov && ImGui::GetIO().MouseDown[0] ? 1.f : 0.f, 22.f);
++    const float tt = Smooth01(an.t);
++
++    // 轨道色插值 + 悬停微亮
++    ImVec4 track;
++    track.x = Lerpf(t.switch_track_off.x, t.switch_track_on.x, tt);
++    track.y = Lerpf(t.switch_track_off.y, t.switch_track_on.y, tt);
++    track.z = Lerpf(t.switch_track_off.z, t.switch_track_on.z, tt);
++    track.w = 1.f;
++    // 轻微缩放反馈
++    float sc = 1.f - an.press * 0.04f + an.bounce * 0.04f;
++    ImVec2 c((tmin.x + tmax.x) * 0.5f, (tmin.y + tmax.y) * 0.5f);
++    float hw = (tmax.x - tmin.x) * 0.5f * sc;
++    float hh = (tmax.y - tmin.y) * 0.5f * sc;
++    ImVec2 a(c.x - hw, c.y - hh), b(c.x + hw, c.y + hh);
++    float rr = (b.y - a.y) * 0.5f;
++
++    if (hov || an.bounce > 0.05f) {
++        float glow = 0.08f * (hov ? 1.f : 0.f) + 0.14f * an.bounce;
++        dl->AddRectFilled(ImVec2(a.x - 4, a.y - 4), ImVec2(b.x + 4, b.y + 4), UiCol(track, glow), rr + 4);
++    }
++    dl->AddRectFilled(a, b, UiCol(track), rr);
++    if (tt < 0.99f)
++        dl->AddRect(a, b, UiCol(t.outline, (1.f - tt) * 0.65f), rr, 0, 2.5f);
++
++    const float pad = height * 0.12f;
++    const float r_off = (height - pad * 2.f) * 0.36f;
++    const float r_on  = (height - pad * 2.f) * 0.50f;
++    float r = Lerpf(r_off, r_on, tt);
++    r *= (1.f + an.bounce * 0.18f - an.press * 0.06f);
++    const float x0 = a.x + pad + r_on;
++    const float x1 = b.x - pad - r_on;
++    const ImVec2 tc(Lerpf(x0, x1, tt), c.y);
++
++    dl->AddCircleFilled(ImVec2(tc.x, tc.y + 2.f), r + 1.f, UiCol(ImVec4(0, 0, 0, 0.20f)), 32);
++    ImVec4 thumb;
++    thumb.x = Lerpf(t.switch_thumb_off.x, t.switch_thumb.x, tt);
++    thumb.y = Lerpf(t.switch_thumb_off.y, t.switch_thumb.y, tt);
++    thumb.z = Lerpf(t.switch_thumb_off.z, t.switch_thumb.z, tt);
++    thumb.w = 1.f;
++    dl->AddCircleFilled(tc, r, UiCol(thumb), 32);
++
++    if (Hit(ImVec2(tmin.x - 12, tmin.y - 14), ImVec2(tmax.x + 12, tmax.y + 14), id)) {
++        *value = !*value;
++        an.bounce = 1.f;
++        return true;
++    }
++    return false;
++}
++
++// MD3 Expressive / 新版 Slider：
++// - 整条粗轨道，圆角胶囊（两端半圆）
++// - 左侧 active 色更深/主色，右侧 inactive 浅色
++// - 拇指是竖向圆角矩形（竖条），不是圆点
++bool Slider(ImDrawList* dl, const char* id, float* value, float v_min, float v_max,
++            const ImVec2& track_min, const ImVec2& track_max, ImFont* font, bool show_value) {
++    if (!value) return false;
++    const UiTheme& t = UiTheme_Current();
++    SldA& an = g_sld[id];
++
++    const float area_h = track_max.y - track_min.y;
++    const float track_h = Clampf(area_h * 0.55f, 36.f, 52.f);
++    const float cy = (track_min.y + track_max.y) * 0.5f;
++    // 拇指宽 + 半宽边距，避免起点圆点贴边
++    const float handle_w0 = Clampf(track_h * 0.24f, 12.f, 18.f);
++    const float pad_x = handle_w0 * 0.5f + 4.f;
++    const float x0 = track_min.x + pad_x;
++    const float x1 = track_max.x - pad_x;
++    const float span = FMax(1.f, x1 - x0);
++    const float ty0 = cy - track_h * 0.5f;
++    const float ty1 = cy + track_h * 0.5f;
++    const float track_round = track_h * 0.5f;
++
++    // 拇指：高于轨道，穿出上下
++    const float handle_w = handle_w0;
++    const float handle_h = track_h * 1.48f;
++    const float handle_round = handle_w * 0.5f;
++
++    float t01 = Clampf((*value - v_min) / (v_max - v_min + 1e-6f), 0.f, 1.f);
++    if (!an.active) an.vis = Approach(an.vis, t01, 22.f);
++    else an.vis = t01;
++
++    ImGui::SetCursorScreenPos(track_min);
++    ImGui::InvisibleButton(id, ImVec2(FMax(1.f, track_max.x - track_min.x), FMax(1.f, track_max.y - track_min.y)));
++    const bool hov = Hovered(track_min, track_max) || ImGui::IsItemHovered();
++    bool changed = false;
++    if (!g_dropdown_input_consumed && ImGui::IsItemActive()) {
++        an.active = true;
++        an.th = Approach(an.th, 1.08f, 18.f);
++        float nt = Clampf((ImGui::GetIO().MousePos.x - x0) / span, 0.f, 1.f);
++        float nv = v_min + nt * (v_max - v_min);
++        if (std::fabs(nv - *value) > 1e-4f) { *value = nv; changed = true; }
++        an.vis = nt;
++    } else {
++        an.active = false;
++        an.th = Approach(an.th, hov ? 1.04f : 1.f, 16.f);
++    }
++
++    const float act_x = x0 + an.vis * span;
++    const float hw = handle_w * an.th;
++    const float hh = handle_h * an.th;
++    const float hl = act_x - hw * 0.5f; // 拇指左
++    const float hr = act_x + hw * 0.5f; // 拇指右
++
++    // 两段轨道：与拇指左右边严丝合缝（外端圆角、贴拇指端直角）
++    // 左 active
++    if (hl > x0 + 0.5f) {
++        float lx1 = FMax(x0, hl);
++        dl->AddRectFilled(ImVec2(x0, ty0), ImVec2(lx1, ty1), UiCol(t.slider_active),
++                          track_round, ImDrawFlags_RoundCornersLeft);
++    }
++    // 右 inactive
++    if (hr < x1 - 0.5f) {
++        float rx0 = FMin(x1, hr);
++        dl->AddRectFilled(ImVec2(rx0, ty0), ImVec2(x1, ty1), UiCol(t.slider_track),
++                          track_round, ImDrawFlags_RoundCornersRight);
++    }
++
++    // 阶段点：仅中间刻度，不含两端起点/终点
++    const int mid_stops = 3;
++    for (int i = 1; i <= mid_stops; ++i) {
++        float st = (float)i / (float)(mid_stops + 1); // 0.25 0.5 0.75
++        float sx = x0 + st * span;
++        if (std::fabs(sx - act_x) <= hw * 0.85f) continue;
++        bool passed = st < an.vis;
++        float dr = track_h * 0.11f;
++        dl->AddCircleFilled(ImVec2(sx, cy), dr,
++            UiCol(passed ? t.on_primary : t.on_surface_var, passed ? 0.50f : 0.32f), 16);
++    }
++
++    // 竖条拇指（盖住接缝）
++    ImVec2 hmin(hl, cy - hh * 0.5f);
++    ImVec2 hmax(hr, cy + hh * 0.5f);
++    dl->AddRectFilled(ImVec2(hmin.x + 1.f, hmin.y + 2.f), ImVec2(hmax.x + 1.f, hmax.y + 2.f),
++                      UiCol(ImVec4(0, 0, 0, 0.16f)), handle_round);
++    dl->AddRectFilled(hmin, hmax, UiCol(t.slider_thumb), handle_round);
++
++    if (show_value && font && (an.active || hov)) {
++        char buf[24];
++        std::snprintf(buf, sizeof(buf), "%.0f", *value);
++        const float fs = g_m.hint_fs;
++        ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0.f, buf);
++        ImVec2 p(act_x - ts.x * 0.5f, cy - hh * 0.5f - 8.f - ts.y);
++        ImVec2 b0(p.x - 12.f, p.y - 6.f), b1(p.x + ts.x + 12.f, p.y + ts.y + 6.f);
++        dl->AddRectFilled(b0, b1, UiCol(t.primary), 12.f);
++        dl->AddText(font, fs, p, UiCol(t.on_primary), buf);
++    }
++    return changed;
++}
++
++// Tab：选中动画 + 悬停/按下缩放 + 指示条滑动感
++bool TextTabList(ImDrawList* dl, const char* id, int* selected,
++                 const char* const* labels, int count,
++                 const ImVec2& min, const ImVec2& max, ImFont* font) {
++    if (!selected || !labels || count <= 0) return false;
++    const UiTheme& t = UiTheme_Current();
++    // 按可用高度自适配行高，避免缩放面板后与频道标签重叠
++    const float top_pad = 8.f;
++    const float bot_pad = 6.f;
++    const float avail = FMax(1.f, max.y - min.y - top_pad - bot_pad);
++    float gap = 12.f;
++    float item_h = g_m.tab_item_h;
++    if (count > 0) {
++        // 先用目标高度；不够则压缩 gap 与 item_h
++        float need = item_h * count + gap * (count - 1);
++        if (need > avail) {
++            gap = FMax(6.f, gap * (avail / need));
++            item_h = (avail - gap * (count - 1)) / (float)count;
++            item_h = Clampf(item_h, 44.f, g_m.tab_item_h);
++            // 再平衡 gap
++            float used = item_h * count;
++            gap = (count > 1) ? FMax(4.f, (avail - used) / (float)(count - 1)) : 0.f;
++        }
++    }
++    float y = min.y + top_pad;
++    bool changed = false;
++    for (int i = 0; i < count; ++i) {
++        char bid[64];
++        std::snprintf(bid, sizeof(bid), "%s_t%d", id, i);
++        TabA& an = g_tab[bid];
++        ImVec2 raw_a(min.x + 12.f, y), raw_b(max.x - 12.f, y + item_h);
++        const bool sel = (*selected == i);
++        const bool hov = Hovered(raw_a, raw_b);
++
++        an.sel = Approach(an.sel, sel ? 1.f : 0.f, 14.f);
++        an.hover = Approach(an.hover, (hov && !sel) ? 1.f : 0.f, 16.f);
++        // 按下反馈
++        bool held = hov && ImGui::GetIO().MouseDown[0];
++        an.press = Approach(an.press, held ? 1.f : 0.f, 26.f);
++
++        float st = Smooth01(an.sel);
++        float scale = 1.f + an.hover * 0.03f - an.press * 0.04f + st * 0.02f;
++        ImVec2 c((raw_a.x + raw_b.x) * 0.5f, (raw_a.y + raw_b.y) * 0.5f);
++        float hw = (raw_b.x - raw_a.x) * 0.5f * scale;
++        float hh = (raw_b.y - raw_a.y) * 0.5f * scale;
++        ImVec2 a(c.x - hw, c.y - hh), b(c.x + hw, c.y + hh);
++        const float round = (b.y - a.y) * 0.30f;
++
++        ImVec4 bg;
++        bg.x = Lerpf(t.tab_unselected_bg.x, t.tab_selected_bg.x, st);
++        bg.y = Lerpf(t.tab_unselected_bg.y, t.tab_selected_bg.y, st);
++        bg.z = Lerpf(t.tab_unselected_bg.z, t.tab_selected_bg.z, st);
++        bg.w = 1.f;
++        // 悬停提亮
++        if (an.hover > 0.01f && st < 0.95f) {
++            bg.x = Clampf(bg.x * (1.f - 0.08f * an.hover), 0, 1);
++            bg.y = Clampf(bg.y * (1.f - 0.08f * an.hover), 0, 1);
++            bg.z = Clampf(bg.z * (1.f - 0.08f * an.hover), 0, 1);
++        }
++
++        // 选中外光
++        if (st > 0.05f) {
++            float pad = 2.f + st * 4.f;
++            dl->AddRectFilled(ImVec2(a.x - pad, a.y - pad), ImVec2(b.x + pad, b.y + pad),
++                              UiCol(t.primary, 0.08f * st), round + pad);
++        }
++        dl->AddRectFilled(a, b, UiCol(bg), round);
++
++        if (font && labels[i]) {
++            ImVec4 tc;
++            tc.x = Lerpf(t.tab_text.x, t.tab_text_selected.x, st);
++            tc.y = Lerpf(t.tab_text.y, t.tab_text_selected.y, st);
++            tc.z = Lerpf(t.tab_text.z, t.tab_text_selected.z, st);
++            tc.w = 1.f;
++            const float tfs = FMin(g_m.body_fs, FMax(16.f, item_h * 0.36f));
++            ImVec2 ts = font->CalcTextSizeA(tfs, FLT_MAX, 0.f, labels[i]);
++            dl->AddText(font, tfs,
++                        ImVec2(c.x - ts.x * 0.5f, c.y - ts.y * 0.5f),
++                        UiCol(tc), labels[i]);
++        }
++        if (Hit(raw_a, raw_b, bid)) {
++            if (*selected != i) {
++                *selected = i;
++                an.bounce = 1.f;
++                changed = true;
++            }
++        }
++        an.bounce = Approach(an.bounce, 0.f, 14.f);
++        y += item_h + gap;
++    }
++    return changed;
++}
++
++bool Dropdown(ImDrawList* dl, const char* id, int* selected,
++              const char* const* items, int count,
++              const ImVec2& min, const ImVec2& max, ImFont* font) {
++    if (!selected || !items || count <= 0) return false;
++    const UiTheme& t = UiTheme_Current();
++    DropA& an = g_drop[id];
++    bool changed = false;
++    if (an.pending_selection >= 0) {
++        const int next = static_cast<int>(Clampf(
++            static_cast<float>(an.pending_selection), 0.f, static_cast<float>(count - 1)));
++        an.pending_selection = -1;
++        if (*selected != next) {
++            *selected = next;
++            changed = true;
++        }
++    }
++    an.items = items; an.count = count;
++    an.hmin = min; an.hmax = max;
++    an.open = Approach(an.open, an.opened ? 1.f : 0.f, 16.f);
++
++    const float h = max.y - min.y;
++    const float round = Clampf(h * 0.22f, 14.f, 22.f);
++    const bool hov = Hovered(min, max);
++    an.hover = Approach(an.hover, (hov || an.opened) ? 1.f : 0.f, 16.f);
++    an.press = Approach(an.press, (hov && ImGui::GetIO().MouseDown[0]) ? 1.f : 0.f, 24.f);
++    float dscale = 1.f + an.hover * 0.015f - an.press * 0.03f;
++    ImVec2 dc((min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f);
++    float dhw = (max.x - min.x) * 0.5f * dscale;
++    float dhh = (max.y - min.y) * 0.5f * dscale;
++    ImVec2 dmin(dc.x - dhw, dc.y - dhh), dmax(dc.x + dhw, dc.y + dhh);
++
++    if (an.hover > 0.02f)
++        dl->AddRectFilled(ImVec2(dmin.x - 3, dmin.y - 3), ImVec2(dmax.x + 3, dmax.y + 3),
++                          UiCol(t.primary, 0.06f * an.hover), round + 3);
++    dl->AddRectFilled(dmin, dmax, UiCol(t.field_bg), round);
++    dl->AddRect(dmin, dmax, UiCol((hov || an.opened) ? t.field_border_focus : t.field_border),
++                round, 0, (an.opened ? 2.5f : 2.f) + an.hover * 0.6f);
++
++    if (*selected < 0) *selected = 0;
++    if (*selected >= count) *selected = count - 1;
++    an.selected_value = *selected;
++    if (font) {
++        const char* cur = items[*selected] ? items[*selected] : "";
++        const float fs = g_m.body_fs;
++        ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0.f, cur);
++        dl->AddText(font, fs, ImVec2(min.x + 22.f, min.y + (h - ts.y) * 0.5f), UiCol(t.field_text), cur);
++        float ax = max.x - 34.f, ay = min.y + h * 0.5f;
++        float o = an.open;
++        dl->AddTriangleFilled(
++            ImVec2(ax - 10, ay - 5 + o * 2),
++            ImVec2(ax + 10, ay - 5 + o * 2),
++            ImVec2(ax, ay + 7 - o * 12),
++            UiCol(t.on_surface_var)
++        );
++    }
++    if (Hit(min, max, id)) {
++        const bool open_next = !an.opened;
++        if (open_next) {
++            if (!g_active_drop_id.empty() && g_active_drop_id != id) {
++                auto active = g_drop.find(g_active_drop_id);
++                if (active != g_drop.end()) {
++                    active->second.opened = false;
++                }
++            }
++            an.opened = true;
++            g_active_drop_id = id;
++        } else {
++            an.opened = false;
++            if (g_active_drop_id == id) {
++                g_active_drop_id.clear();
++            }
++        }
++    }
++
++    // 菜单高度：紧凑行高，避免弹出层过长
++    const float item_h = 40.f;
++    const float menu_pad = 6.f;
++    const float gap = 6.f;
++    const float full_h = menu_pad * 2.f + item_h * count;
++
++    // 剩余空间自动检测：下方不够则翻到上方（仅用公开 API）
++    const ImGuiIO& io = ImGui::GetIO();
++    // 默认屏幕空间
++    float bound_top = 0.f;
++    float bound_bot = io.DisplaySize.y;
++    // 若有主视口，用视口范围
++    if (ImGuiViewport* vp = ImGui::GetMainViewport()) {
++        bound_top = vp->Pos.y;
++        bound_bot = vp->Pos.y + vp->Size.y;
++    }
++    // 再与当前窗口工作区取交集（公开 API）
++    ImVec2 wpos = ImGui::GetWindowPos();
++    ImVec2 wsize = ImGui::GetWindowSize();
++    if (wsize.x > 1.f && wsize.y > 1.f) {
++        bound_top = FMax(bound_top, wpos.y);
++        bound_bot = FMin(bound_bot, wpos.y + wsize.y);
++    }
++    float space_bottom = bound_bot - max.y - gap;
++    float space_top = min.y - bound_top - gap;
++    // 下方不够完整菜单，且上方空间更大（或够放）→ 向上
++    bool prefer_up = false;
++    if (space_bottom < full_h) {
++        if (space_top >= full_h || space_top > space_bottom)
++            prefer_up = true;
++    }
++    // 打开瞬间锁定方向，避免滚动中抖动；关闭后下次重新判定
++    if (an.opened && an.open < 0.15f)
++        an.open_up = prefer_up;
++    else if (!an.opened && an.open < 0.05f)
++        an.open_up = prefer_up; // 预计算，展开首帧即正确
++
++    if (an.open_up) {
++        an.lmin = ImVec2(min.x, min.y - gap - full_h);
++        an.lmax = ImVec2(max.x, min.y - gap);
++    } else {
++        an.lmin = ImVec2(min.x, max.y + gap);
++        an.lmax = ImVec2(max.x, max.y + gap + full_h);
++    }
++    if (an.open > 0.02f || an.opened) g_drop_ids.push_back(id);
++    return changed;
++}
++
++void EndFrameOverlays(ImDrawList* dl, ImFont* font) {
++    if (!dl) return;
++    const UiTheme& t = UiTheme_Current();
++    for (const auto& id : g_drop_ids) {
++        auto it = g_drop.find(id);
++        if (it == g_drop.end()) continue;
++        DropA& an = it->second;
++        if (an.open <= 0.02f || !an.items || an.count <= 0) continue;
++
++        const float item_h = 40.f;
++        const float menu_pad = 6.f;
++        const float full_h = menu_pad * 2.f + item_h * an.count;
++        // 完整圆角矩形 + alpha；位移方向随 open_up
++        const float slide = (1.f - an.open) * 8.f;
++        ImVec2 lmin = an.lmin;
++        ImVec2 lmax = an.lmax;
++        // 保证高度
++        lmax.y = lmin.y + full_h;
++        if (an.open_up) lmin.y -= slide; // 向上展开时略从上方滑入
++        else            lmin.y += slide; // 向下展开时略从上方滑入
++        lmax.y = lmin.y + full_h;
++
++        const float round = 14.f;
++        const float a = an.open;
++
++        dl->AddRectFilled(ImVec2(lmin.x + 1.5f, lmin.y + 2.f), ImVec2(lmax.x + 1.5f, lmax.y + 2.f),
++                          UiCol(ImVec4(0, 0, 0, 0.18f * a)), round);
++        dl->AddRectFilled(lmin, lmax, UiCol(t.surface, a), round);
++        dl->AddRect(lmin, lmax, UiCol(t.outline, 0.45f * a), round, 0, 1.4f);
++
++        for (int i = 0; i < an.count; ++i) {
++            ImVec2 a0(lmin.x + 10.f, lmin.y + menu_pad + item_h * i);
++            ImVec2 b0(lmax.x - 10.f, a0.y + item_h);
++            bool sel = an.selected_value == i;
++            bool hov = Hovered(a0, b0) && an.open > 0.85f;
++            if (sel || hov)
++                dl->AddRectFilled(a0, b0, UiCol(sel ? t.primary_container : t.secondary_container, a), 10.f);
++            if (font && an.items[i]) {
++                const float fs = g_m.body_fs * 0.92f;
++                ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0.f, an.items[i]);
++                dl->AddText(font, fs, ImVec2(a0.x + 12.f, a0.y + (item_h - ts.y) * 0.5f),
++                            UiCol(sel ? t.on_primary_container : t.on_surface, a), an.items[i]);
++            }
++        }
++    }
++}
++
++// 滚动条：仅溢出；胖椭圆拇指；内容区强制避让
++// 补丁：底部安全余量 + 内容区拖拽滚动，避免「到底还有内容却滚不动/点不到」
++float ScrollArea(ImDrawList* dl, const char* id, const ImVec2& min, const ImVec2& max,
++                 float content_height, float& scroll_io) {
++    const UiTheme& t = UiTheme_Current();
++    const float view_h = max.y - min.y;
++    // 保留正常底边距即可；内容高度由调用方按实际绘制结果更新。
++    const float bottom_slack = 12.f;
++    const float eff_content = content_height + bottom_slack;
++    const float max_scroll = FMax(0.f, eff_content - view_h);
++    const bool overflow = max_scroll > 1.f;
++    scroll_io = Clampf(scroll_io, 0.f, max_scroll);
++
++    ImGuiIO& io = ImGui::GetIO();
++    const bool hover_area = Hovered(min, max);
++
++    // 滚轮（触控板/鼠标）
++    if (!g_dropdown_input_consumed && overflow && hover_area) {
++        float wheel = io.MouseWheel;
++        if (wheel != 0.f) scroll_io = Clampf(scroll_io - wheel * 96.f, 0.f, max_scroll);
++    }
++
++        // 内容区拖拽已去掉：全屏 InvisibleButton 会抢控件点击
++
++    // 始终为滚动条预留槽位
++    const float sb_w = 26.f;
++    const float gap = 12.f;
++    const float track_x0 = max.x - sb_w - 6.f;
++    const float track_x1 = max.x - 6.f;
++    float content_right = overflow ? (track_x0 - gap) : (max.x - 4.f);
++
++    if (overflow) {
++        const float track_top = min.y + 10.f;
++        // 轨道底部多留一点，避免拇指到不了视觉底部
++        const float track_bot = max.y - 12.f;
++        const float track_h = FMax(1.f, track_bot - track_top);
++
++        dl->AddRectFilled(ImVec2(track_x0, track_top), ImVec2(track_x1, track_bot),
++                          UiCol(t.outline, 0.18f), sb_w * 0.5f);
++
++        const float thumb_h = FMax(48.f, track_h * (view_h / FMax(1.f, eff_content)));
++        const float travel = FMax(1.f, track_h - thumb_h);
++        float ratio = (max_scroll > 0.f) ? (scroll_io / max_scroll) : 0.f;
++        float thumb_y = track_top + ratio * travel;
++
++        ImGui::SetCursorScreenPos(ImVec2(track_x0 - 10.f, min.y));
++        ImGui::InvisibleButton(id, ImVec2(sb_w + 24.f, view_h));
++        auto& dragging = g_sb_drag[id];
++        auto& drag_off = g_sb_off[id];
++        if (!g_dropdown_input_consumed && ImGui::IsItemActive()) {
++            if (!dragging) {
++                dragging = true;
++                drag_off = io.MousePos.y - thumb_y;
++            }
++            float ny = io.MousePos.y - drag_off;
++            float nt = Clampf((ny - track_top) / travel, 0.f, 1.f);
++            scroll_io = nt * max_scroll;
++            thumb_y = track_top + nt * travel;
++        } else {
++            dragging = false;
++        }
++
++        // 点击轨道空白处跳转
++        if (!g_dropdown_input_consumed &&
++            ImGui::IsItemHovered() && ImGui::IsMouseClicked(0) && !dragging) {
++            float my = io.MousePos.y;
++            if (my < thumb_y || my > thumb_y + thumb_h) {
++                float nt = Clampf((my - track_top - thumb_h * 0.5f) / travel, 0.f, 1.f);
++                scroll_io = nt * max_scroll;
++                thumb_y = track_top + nt * travel;
++            }
++        }
++
++        dl->AddRectFilled(ImVec2(track_x0, thumb_y), ImVec2(track_x1, thumb_y + thumb_h),
++                          UiCol(t.primary, 0.92f), sb_w * 0.5f);
++    } else {
++        scroll_io = 0.f;
++        g_sb_drag[id] = false;
++    }
++
++    // 轻微再 clamp，防止数值漂移
++    scroll_io = Clampf(scroll_io, 0.f, max_scroll);
++
++    // Clip ImGui's hit testing along with the draw list, so an offscreen
++    // switch cannot react below the scroll viewport on a smaller panel.
++    ImGui::PushClipRect(min, ImVec2(content_right, max.y), true);
++    return min.y - scroll_io;
++}
++
++void ScrollAreaEnd(ImDrawList*) { ImGui::PopClipRect(); }
++
++} // namespace Md3
+--- /dev/null
++++ b/third_party/top_kernel_ui/src/ui_theme.cpp
+@@ -0,0 +1,192 @@
++#include "ui/ui_theme.h"
++
++static UiTheme g_theme;
++static ImVec4 V(float r, float g, float b, float a = 1.0f) { return ImVec4(r, g, b, a); }
++
++UiTheme& UiTheme_Current() { return g_theme; }
++UiThemeMode UiTheme_GetMode() { return g_theme.mode; }
++
++void UiTheme_Apply(UiThemeMode mode) {
++    UiTheme& t = g_theme;
++    t.mode = mode;
++
++    if (mode == UiThemeMode::Dark) {
++        // 产品向暗色：黑底 + 浅灰强调（非 MD 默认蓝紫）
++        t.surface = V(0.07f, 0.07f, 0.08f);
++        t.surface_variant = V(0.14f, 0.14f, 0.16f);
++        t.on_surface = V(0.96f, 0.96f, 0.97f);
++        t.on_surface_var = V(0.68f, 0.69f, 0.72f);
++        t.outline = V(0.32f, 0.33f, 0.36f);
++
++        t.primary = V(0.93f, 0.93f, 0.95f);
++        t.on_primary = V(0.08f, 0.08f, 0.09f);
++        t.primary_container = V(0.22f, 0.23f, 0.26f);
++        t.on_primary_container = V(0.95f, 0.95f, 0.97f);
++        t.secondary_container = V(0.18f, 0.18f, 0.20f);
++        t.on_secondary_container = V(0.90f, 0.90f, 0.92f);
++
++        t.panel_bg = V(0.0f, 0.0f, 0.0f, 0.98f);
++        t.panel_border = V(0.22f, 0.23f, 0.26f, 1.0f);
++        t.sidebar_bg = V(0.04f, 0.04f, 0.05f, 1.0f);
++        // Tab：选中更深色块
++        t.tab_selected_bg = V(0.20f, 0.20f, 0.22f, 1.0f);
++        t.tab_unselected_bg = V(0.10f, 0.10f, 0.11f, 1.0f);
++        t.tab_text = V(0.70f, 0.71f, 0.74f, 1.0f);
++        t.tab_text_selected = V(0.98f, 0.98f, 0.99f, 1.0f);
++        t.divider = V(1.0f, 1.0f, 1.0f, 0.10f);
++
++        t.field_bg = V(0.12f, 0.12f, 0.14f, 1.0f);
++        t.field_bg_focus = V(0.16f, 0.16f, 0.18f, 1.0f);
++        t.field_border = V(0.36f, 0.37f, 0.40f, 1.0f);
++        t.field_border_focus = V(0.90f, 0.90f, 0.92f, 1.0f);
++        t.field_text = V(0.96f, 0.96f, 0.97f, 1.0f);
++        t.field_hint = V(0.55f, 0.56f, 0.60f, 1.0f);
++
++        t.switch_track_off = V(0.28f, 0.29f, 0.32f, 1.0f);
++        t.switch_track_on = V(0.90f, 0.90f, 0.92f, 1.0f);
++        t.switch_thumb = V(0.10f, 0.10f, 0.11f, 1.0f);      // on: 深色拇指
++        t.switch_thumb_off = V(0.88f, 0.88f, 0.90f, 1.0f);  // off: 浅色拇指
++
++        t.slider_track = V(0.30f, 0.31f, 0.34f, 1.0f);
++        t.slider_active = V(0.92f, 0.92f, 0.94f, 1.0f);
++        t.slider_thumb = V(0.96f, 0.96f, 0.97f, 1.0f);
++
++        t.btn_press_overlay = V(0.0f, 0.0f, 0.0f, 0.12f);
++        t.ripple = V(1.0f, 1.0f, 1.0f, 0.14f);
++    } else {
++        // 产品向亮色：白底 + 深炭强调
++        t.surface = V(1.0f, 1.0f, 1.0f);
++        t.surface_variant = V(0.94f, 0.94f, 0.96f);
++        t.on_surface = V(0.10f, 0.10f, 0.12f);
++        t.on_surface_var = V(0.40f, 0.41f, 0.44f);
++        t.outline = V(0.78f, 0.79f, 0.82f);
++
++        t.primary = V(0.12f, 0.12f, 0.14f);
++        t.on_primary = V(1.0f, 1.0f, 1.0f);
++        t.primary_container = V(0.90f, 0.90f, 0.92f);
++        t.on_primary_container = V(0.12f, 0.12f, 0.14f);
++        t.secondary_container = V(0.93f, 0.93f, 0.95f);
++        t.on_secondary_container = V(0.16f, 0.16f, 0.18f);
++
++        t.panel_bg = V(1.0f, 1.0f, 1.0f, 0.99f);
++        t.panel_border = V(0.86f, 0.87f, 0.90f, 1.0f);
++        t.sidebar_bg = V(0.96f, 0.96f, 0.97f, 1.0f);
++        // Tab：选中深色块 + 白字
++        t.tab_selected_bg = V(0.14f, 0.14f, 0.16f, 1.0f);
++        t.tab_unselected_bg = V(0.92f, 0.92f, 0.94f, 1.0f);
++        t.tab_text = V(0.42f, 0.43f, 0.46f, 1.0f);
++        t.tab_text_selected = V(0.98f, 0.98f, 0.99f, 1.0f);
++        t.divider = V(0.0f, 0.0f, 0.0f, 0.08f);
++
++        t.field_bg = V(0.95f, 0.95f, 0.97f, 1.0f);
++        t.field_bg_focus = V(0.93f, 0.93f, 0.95f, 1.0f);
++        t.field_border = V(0.74f, 0.75f, 0.78f, 1.0f);
++        t.field_border_focus = V(0.14f, 0.14f, 0.16f, 1.0f);
++        t.field_text = V(0.10f, 0.10f, 0.12f, 1.0f);
++        t.field_hint = V(0.52f, 0.53f, 0.56f, 1.0f);
++
++        t.switch_track_off = V(0.80f, 0.81f, 0.84f, 1.0f);
++        t.switch_track_on = V(0.14f, 0.14f, 0.16f, 1.0f);
++        t.switch_thumb = V(1.0f, 1.0f, 1.0f, 1.0f);
++        t.switch_thumb_off = V(0.98f, 0.98f, 0.99f, 1.0f);
++
++        t.slider_track = V(0.82f, 0.83f, 0.86f, 1.0f);
++        t.slider_active = V(0.14f, 0.14f, 0.16f, 1.0f);
++        t.slider_thumb = V(0.14f, 0.14f, 0.16f, 1.0f);
++
++        t.btn_press_overlay = V(1.0f, 1.0f, 1.0f, 0.12f);
++        t.ripple = V(0.0f, 0.0f, 0.0f, 0.10f);
++    }
++}
++
++
++static UiTheme g_theme_a; // dark snapshot
++static UiTheme g_theme_b; // light snapshot
++static float g_theme_t = 1.f; // 0=dark target path during anim, 1=settled
++static float g_theme_anim = 1.f; // 0..1 progress of current transition
++static UiThemeMode g_theme_from = UiThemeMode::Light;
++static UiThemeMode g_theme_to = UiThemeMode::Light;
++static bool g_theme_animating = false;
++
++static ImVec4 Lerp4(const ImVec4& a, const ImVec4& b, float t) {
++    return ImVec4(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t,
++                  a.z + (b.z - a.z) * t, a.w + (b.w - a.w) * t);
++}
++
++static void CopyTheme(UiTheme& dst, const UiTheme& src) { dst = src; }
++
++static void BuildPalette(UiTheme& t, UiThemeMode mode) {
++    // reuse Apply body by temp swap
++    UiTheme backup = g_theme;
++    UiTheme_Apply(mode);
++    t = g_theme;
++    g_theme = backup;
++    t.mode = mode;
++}
++
++// smoothstep
++static float Ease(float x) {
++    if (x < 0.f) x = 0.f; if (x > 1.f) x = 1.f;
++    return x * x * (3.f - 2.f * x);
++}
++
++static void BlendTheme(UiTheme& out, const UiTheme& a, const UiTheme& b, float t) {
++    t = Ease(t);
++#define B(f) out.f = Lerp4(a.f, b.f, t)
++    B(surface); B(surface_variant); B(on_surface); B(on_surface_var); B(outline);
++    B(primary); B(on_primary); B(primary_container); B(on_primary_container);
++    B(secondary_container); B(on_secondary_container);
++    B(panel_bg); B(panel_border);
++    B(sidebar_bg);
++    B(tab_selected_bg); B(tab_unselected_bg); B(tab_text); B(tab_text_selected);
++    B(divider);
++    B(field_bg); B(field_bg_focus); B(field_border); B(field_border_focus); B(field_text); B(field_hint);
++    B(switch_track_off); B(switch_track_on); B(switch_thumb); B(switch_thumb_off);
++    B(slider_track); B(slider_active); B(slider_thumb);
++    B(btn_press_overlay); B(ripple);
++#undef B
++    out.mode = (t >= 0.5f) ? b.mode : a.mode;
++}
++
++void UiTheme_SetMode(UiThemeMode mode) {
++    // 立即应用（无动画）
++    UiTheme_Apply(mode);
++    g_theme_animating = false;
++    g_theme_anim = 1.f;
++    g_theme_to = mode;
++    g_theme_from = mode;
++}
++
++void UiTheme_Toggle() {
++    UiThemeMode cur = g_theme_animating ? g_theme_to : g_theme.mode;
++    UiThemeMode next = (cur == UiThemeMode::Dark) ? UiThemeMode::Light : UiThemeMode::Dark;
++    // 快照起止色板
++    BuildPalette(g_theme_a, cur);
++    BuildPalette(g_theme_b, next);
++    g_theme_from = cur;
++    g_theme_to = next;
++    g_theme_anim = 0.f;
++    g_theme_animating = true;
++    // 先保持当前画面，Tick 里混合
++}
++
++void UiTheme_Tick(float dt) {
++    if (!g_theme_animating) return;
++    g_theme_anim += dt * 3.2f; // ~0.3s
++    if (g_theme_anim >= 1.f) {
++        g_theme_anim = 1.f;
++        g_theme_animating = false;
++        UiTheme_Apply(g_theme_to);
++        return;
++    }
++    BlendTheme(g_theme, g_theme_a, g_theme_b, g_theme_anim);
++    g_theme.mode = g_theme_to; // 切换过程中逻辑模式跟目标
++}
++
++bool UiTheme_IsAnimating() { return g_theme_animating; }
++
++ImU32 UiCol(const ImVec4& c, float alpha_mul) {
++    return ImGui::ColorConvertFloat4ToU32(ImVec4(c.x, c.y, c.z, c.w * alpha_mul));
++}
++struct UiThemeInit { UiThemeInit() { UiTheme_Apply(UiThemeMode::Light); } };
++static UiThemeInit g_ui_theme_init;
+--- a/tools/run_device.sh
++++ b/tools/run_device.sh
+@@ -38,6 +38,12 @@
+ parser.add_argument('--no-skeleton', action='store_true')
+ parser.add_argument('--no-boxes', action='store_true')
+ parser.add_argument('--no-top-lines', action='store_true')
++parser.add_argument('--no-health', action='store_true')
++parser.add_argument('--no-armor', action='store_true')
++parser.add_argument('--no-names', action='store_true')
++parser.add_argument('--no-distances', action='store_true')
++parser.add_argument('--no-count', action='store_true')
++parser.add_argument('--menu', action='store_true', help='start with the drawing menu expanded')
+ parser.add_argument('--dry-run', action='store_true')
+ args = parser.parse_args(sys.argv[2:])
+ 
+@@ -103,7 +109,8 @@
+         value = getattr(args, name)
+         if value is not None:
+             argv += ['--' + name.replace('_', '-'), str(value)]
+-    for name in ['no_skeleton', 'no_boxes', 'no_top_lines']:
++    for name in ['no_skeleton', 'no_boxes', 'no_top_lines', 'no_health', 'no_armor',
++                 'no_names', 'no_distances', 'no_count', 'menu']:
+         if getattr(args, name):
+             argv.append('--' + name.replace('_', '-'))
+     return argv

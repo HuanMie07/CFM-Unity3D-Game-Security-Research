@@ -1,0 +1,225 @@
+{
+  "note": "Each row is an approximately one-second log interval; counts are observations, not distinct targets. FPS is overlay loop FPS, not game FPS or panel scan rate.",
+  "all": {
+    "intervals": 1892,
+    "fps": {
+      "min": 159.84,
+      "median": 165.0,
+      "max": 165.174
+    },
+    "sample_hz": {
+      "min": 0.0,
+      "median": 165.0,
+      "max": 166.169
+    },
+    "sample_ms": {
+      "min": 0.0515621,
+      "median": 2.1816899999999997,
+      "max": 4.48084
+    },
+    "sample_age_ms": {
+      "min": 1.0,
+      "median": 8.0,
+      "max": 348748.0
+    },
+    "aim_points": {
+      "none": 1885,
+      "chest": 2,
+      "right-elbow": 1,
+      "right-hand": 1,
+      "left-knee": 1,
+      "right-thigh": 1,
+      "left-ankle": 1
+    }
+  },
+  "valid": {
+    "intervals": 1543,
+    "fps": {
+      "min": 159.84,
+      "median": 165.0,
+      "max": 165.174
+    },
+    "sample_hz": {
+      "min": 75.0,
+      "median": 165.0,
+      "max": 166.169
+    },
+    "sample_ms": {
+      "min": 0.0989448,
+      "median": 3.26802,
+      "max": 4.48084
+    },
+    "sample_age_ms": {
+      "min": 1.0,
+      "median": 7.0,
+      "max": 11.0
+    },
+    "aim_points": {
+      "none": 1536,
+      "chest": 2,
+      "right-elbow": 1,
+      "right-hand": 1,
+      "left-knee": 1,
+      "right-thigh": 1,
+      "left-ankle": 1
+    }
+  },
+  "nearest": {
+    "intervals": 1743,
+    "fps": {
+      "min": 159.84,
+      "median": 165.0,
+      "max": 165.174
+    },
+    "sample_hz": {
+      "min": 0.0,
+      "median": 165.0,
+      "max": 166.169
+    },
+    "sample_ms": {
+      "min": 0.0515621,
+      "median": 3.0209,
+      "max": 4.48084
+    },
+    "sample_age_ms": {
+      "min": 1.0,
+      "median": 8.0,
+      "max": 348748.0
+    },
+    "aim_points": {
+      "none": 1738,
+      "right-elbow": 1,
+      "right-hand": 1,
+      "left-knee": 1,
+      "right-thigh": 1,
+      "left-ankle": 1
+    }
+  },
+  "nearest_valid": {
+    "intervals": 1399,
+    "fps": {
+      "min": 159.84,
+      "median": 165.0,
+      "max": 165.174
+    },
+    "sample_hz": {
+      "min": 75.0,
+      "median": 165.0,
+      "max": 166.169
+    },
+    "sample_ms": {
+      "min": 0.0989448,
+      "median": 3.29577,
+      "max": 4.48084
+    },
+    "sample_age_ms": {
+      "min": 1.0,
+      "median": 7.0,
+      "max": 11.0
+    },
+    "aim_points": {
+      "none": 1394,
+      "right-elbow": 1,
+      "right-hand": 1,
+      "left-knee": 1,
+      "right-thigh": 1,
+      "left-ankle": 1
+    }
+  },
+  "nearest_nonzero_target": {
+    "intervals": 5,
+    "fps": {
+      "min": 165.0,
+      "median": 165.0,
+      "max": 165.0
+    },
+    "sample_hz": {
+      "min": 164.0,
+      "median": 165.0,
+      "max": 165.0
+    },
+    "sample_ms": {
+      "min": 0.810354,
+      "median": 1.0276,
+      "max": 2.59535
+    },
+    "sample_age_ms": {
+      "min": 7.0,
+      "median": 7.0,
+      "max": 7.0
+    },
+    "aim_points": {
+      "right-elbow": 1,
+      "right-hand": 1,
+      "left-knee": 1,
+      "right-thigh": 1,
+      "left-ankle": 1
+    }
+  },
+  "invalid_intervals": 349,
+  "last_performance": {
+    "fps": "165",
+    "actors": "7",
+    "bones": "0",
+    "boxes": "0",
+    "bars": "0",
+    "labels": "0",
+    "enemies": "1",
+    "free_for_all": "0",
+    "gyro_ready": "1",
+    "aim_enabled": "1",
+    "aim_paused": "1",
+    "aim_target": "0",
+    "aim_part": "nearest",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "cover_check": "0",
+    "cover_ready": "0",
+    "cover_colliders": "0",
+    "cover_triangles": "0",
+    "cover_hz": "0",
+    "cover_ms": "5.40026",
+    "cover_age_ms": "0",
+    "aim_point": "none",
+    "cover_fallback": "0",
+    "local_fire": "0",
+    "local_scope": "0",
+    "local_weapon": "2",
+    "fire_pulse": "0",
+    "aim_triggered": "0",
+    "aim_error_px": "0",
+    "gyro_packets": "1374",
+    "gyro_stops": "71",
+    "gyro_x": "0",
+    "gyro_y": "0",
+    "valid": "1",
+    "sample_hz": "165",
+    "sample_ms": "1.15",
+    "sample_age_ms": "3",
+    "camera_ok": "165",
+    "camera_changes": "156"
+  },
+  "probe": {
+    "summary": {
+      "samples": "13",
+      "valid": "13",
+      "models": "12"
+    },
+    "nearest_observations": 47,
+    "nearest_exposed_points": {
+      "none": 46,
+      "left-elbow": 1
+    },
+    "nearest_unfiltered_rays": {
+      "blocked": 24,
+      "clear": 1
+    },
+    "model_geometries": [
+      [
+        1330,
+        5732
+      ]
+    ]
+  },
+  "snapshot_time": "2026-10-14T03:44:28+08:00"
+}

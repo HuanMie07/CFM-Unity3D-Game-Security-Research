@@ -1,0 +1,374 @@
+--- before/src/core.cpp
++++ after/src/core.cpp
+@@ -9,7 +9,7 @@
+ namespace {
+ constexpr std::size_t Idx(Bone b) { return static_cast<std::size_t>(b); }
+ // Display convention over semantic joints, not a claim about Transform parents.
+-constexpr std::array<std::pair<Bone, Bone>, 16> edges{{
++constexpr std::array<std::pair<Bone, Bone>, 18> edges{{
+     // The user wants the short head-to-neck stroke hidden. Neck remains the
+     // animated anchor for the clavicles, spine and head-ring placement.
+     {Bone::Neck, Bone::Chest}, {Bone::Chest, Bone::Pelvis},
+@@ -21,7 +21,8 @@
+     {Bone::RightUpperArm, Bone::RightForearm}, {Bone::RightForearm, Bone::RightHand},
+     {Bone::Pelvis, Bone::LeftThigh}, {Bone::LeftThigh, Bone::LeftCalf},
+     {Bone::LeftCalf, Bone::LeftFoot}, {Bone::Pelvis, Bone::RightThigh},
+-    {Bone::RightThigh, Bone::RightCalf}, {Bone::RightCalf, Bone::RightFoot}
++    {Bone::RightThigh, Bone::RightCalf}, {Bone::RightCalf, Bone::RightFoot},
++    {Bone::LeftFoot, Bone::LeftToes}, {Bone::RightFoot, Bone::RightToes}
+ }};
+ bool Finite(Vec2 p) { return std::isfinite(p.x) && std::isfinite(p.y); }
+ bool Viewport(float w, float h) {
+@@ -32,6 +33,30 @@
+ }
+ float ScreenDistance(Vec2 a, Vec2 b) {
+     return std::hypot(a.x-b.x,a.y-b.y);
++}
++std::optional<Vec2> ProjectJoint(const Frame& frame,const Actor& actor,Bone bone) {
++    const auto& joint=actor.joints[Idx(bone)];
++    if (!joint.valid) return {};
++    return Project(frame.view_projection,joint.world,frame.width,frame.height);
++}
++HeadMarker MakeHeadMarker(Vec2 head,const std::optional<Vec2>& neck,
++                          const std::optional<Vec2>& chest) {
++    float radius=4.0f;
++    if (neck) radius=ScreenDistance(head,*neck)*0.55f;
++    else if (chest) radius=ScreenDistance(head,*chest)*0.22f;
++    // Enlarge only the head ring; body joints retain their measured positions.
++    radius=std::clamp(radius,3.0f,18.0f)*1.25f;
++    Vec2 direction{0,-1};
++    const auto& anchor=neck?neck:chest;
++    if (anchor) {
++        const float distance=ScreenDistance(head,*anchor);
++        if (distance>0.001f)
++            direction={(head.x-anchor->x)/distance,(head.y-anchor->y)/distance};
++    }
++    // b_Head is at the skull base. Both drawing and head targeting use the
++    // ring centre beyond it, away from the neck and clear of the spine stroke.
++    const float offset=radius+1.5f;
++    return {{head.x+direction.x*offset,head.y+direction.y*offset},radius};
+ }
+ }
+ 
+@@ -85,29 +110,7 @@
+         }
+         const auto& head=points[Idx(Bone::Head)];
+         std::optional<HeadMarker> marker;
+-        if (head) {
+-            float radius=4.0f;
+-            const auto& neck=points[Idx(Bone::Neck)];
+-            const auto& chest=points[Idx(Bone::Chest)];
+-            if (neck) radius=ScreenDistance(*head,*neck)*0.55f;
+-            else if (chest) radius=ScreenDistance(*head,*chest)*0.22f;
+-            // Enlarge only the head ring. Preserve perspective scaling and
+-            // keep the body joints at their measured world positions.
+-            constexpr float head_scale=1.25f;
+-            radius=std::clamp(radius,3.0f,18.0f)*head_scale;
+-            Vec2 direction{0,-1};
+-            const auto& anchor=neck?neck:chest;
+-            if (anchor) {
+-                const float distance=ScreenDistance(*head,*anchor);
+-                if (distance>0.001f)
+-                    direction={(head->x-anchor->x)/distance,(head->y-anchor->y)/distance};
+-            }
+-            // b_Head is the animated joint at the skull base. Place the
+-            // display ring beyond it, away from the neck, so the upper spine
+-            // remains outside the ring. Keep clearance for the body stroke.
+-            const float offset=radius+1.5f;
+-            marker=HeadMarker{{head->x+direction.x*offset,head->y+direction.y*offset},radius};
+-        }
++        if (head) marker=MakeHeadMarker(*head,points[Idx(Bone::Neck)],points[Idx(Bone::Chest)]);
+         if (config.skeleton) for (const auto& edge: edges) {
+             const auto& a=points[Idx(edge.first)]; const auto& b=points[Idx(edge.second)];
+             if (!a || !b) continue;
+@@ -209,9 +212,10 @@
+     for (const auto& actor: frame.actors) {
+         if (!actor.alive || !actor.enemy || !actor.id || !std::isfinite(actor.distance) ||
+             actor.distance<0 || actor.distance>config.max_distance) continue;
+-        const auto& joint=actor.joints[Idx(config.part==AimPart::Head?Bone::Head:Bone::Chest)];
+-        if (!joint.valid) continue;
+-        const auto p=Project(frame.view_projection,joint.world,frame.width,frame.height);
++        auto p=ProjectJoint(frame,actor,config.part==AimPart::Head?Bone::Head:Bone::Chest);
++        if (p && config.part==AimPart::Head)
++            p=MakeHeadMarker(*p,ProjectJoint(frame,actor,Bone::Neck),
++                            ProjectJoint(frame,actor,Bone::Chest)).center;
+         if (!p || !InViewport(*p,frame.width,frame.height)) continue;
+         const float distance=std::hypot(p->x-frame.width*0.5f,p->y-frame.height*0.5f);
+         if (distance>config.radius_pixels) continue;
+@@ -275,7 +279,8 @@
+             {x-0.07f,0.30f,0},{x-0.08f,0.27f,0},{x-0.12f,0.10f,0},{x-0.10f,-0.02f,0},
+             {x+0.07f,0.30f,0},{x+0.08f,0.27f,0},{x+0.12f,0.10f,0},{x+0.10f,-0.02f,0},
+             {x-0.05f,-0.17f,0},{x-0.065f,-0.35f,0},{x-0.075f,-0.54f,0},
+-            {x+0.05f,-0.17f,0},{x+0.065f,-0.35f,0},{x+0.075f,-0.54f,0}
++            {x+0.05f,-0.17f,0},{x+0.065f,-0.35f,0},{x+0.075f,-0.54f,0},
++            {x-0.11f,-0.56f,0},{x+0.11f,-0.56f,0}
+         }};
+         for (std::size_t i=0;i<kBoneCount;++i) a.joints[i]={joints[i],true};
+         frame.actors.push_back(a);
+--- before/src/live_reader.cpp
++++ after/src/live_reader.cpp
+@@ -405,9 +405,11 @@
+             // the full model tree or its names on every sample.
+             for (const auto& parent:map.ancestry) if (valid) {
+                 std::uint64_t children=0;std::int32_t count=0;
+-                valid=Read(read,parent.native,0x78,children)&&children==parent.children&&
+-                    Read(read,parent.native,0x88,count)&&count==static_cast<std::int32_t>(parent.nodes.size());
+-                if (valid) {
++                valid=Read(read,parent.native,0x88,count)&&count==static_cast<std::int32_t>(parent.nodes.size());
++                if (valid && count) {
++                    valid=Read(read,parent.native,0x78,children)&&children==parent.children;
++                }
++                if (valid && count) {
+                     std::vector<std::uint64_t> current(parent.nodes.size());
+                     valid=read(children,current.data(),current.size()*8)&&current==parent.nodes;
+                 }
+@@ -431,13 +433,14 @@
+             }
+             bone_maps.erase(found);
+         }
+-        const std::array<std::pair<const char*,Bone>,18> names{{
++        const std::array<std::pair<const char*,Bone>,kBoneCount> names{{
+             {"b_Head",Bone::Head},{"b_Neck",Bone::Neck},{"b_Spine",Bone::Chest},{"b_Hips",Bone::Pelvis},
+             {"b_LeftClav",Bone::LeftShoulder}, {"b_RightClav",Bone::RightShoulder},
+             {"b_LeftArm",Bone::LeftUpperArm},{"b_LeftForeArm",Bone::LeftForearm},{"b_LeftHand",Bone::LeftHand},
+             {"b_RightArm",Bone::RightUpperArm},{"b_RightForeArm",Bone::RightForearm},{"b_RightHand",Bone::RightHand},
+             {"b_LeftLegUpper",Bone::LeftThigh},{"b_LeftLeg",Bone::LeftCalf},{"b_LeftAnkle",Bone::LeftFoot},
+-            {"b_RightLegUpper",Bone::RightThigh},{"b_RightLeg",Bone::RightCalf},{"b_RightAnkle",Bone::RightFoot}
++            {"b_RightLegUpper",Bone::RightThigh},{"b_RightLeg",Bone::RightCalf},{"b_RightAnkle",Bone::RightFoot},
++            {"b_LeftToe",Bone::LeftToes},{"b_RightToe",Bone::RightToes}
+         }};
+         struct Candidate {
+             BoneMap map;
+@@ -464,6 +467,7 @@
+                 node.candidate=candidates.size();
+                 candidates.emplace_back();candidates.back().animation_branch=true;
+             }
++            bool selected_joint=false;
+             if(terminated){
+                 for(const auto& entry:names){
+                     if(std::strcmp(name.data(),entry.first))continue;
+@@ -477,20 +481,27 @@
+                     // failed snapshots retry with every discovered node.
+                     candidate.map.nodes[index]=node.native;candidate.map.objects[index]=object;
+                     candidate.ancestry.insert(node.ancestry.begin(),node.ancestry.end());++candidate.count;
++                    selected_joint=true;
+                     break;
+                 }
+             }
+             std::uint64_t children=0;std::int32_t count=0;
+             if(!Read(read,node.native,0x88,count)||count<0||count>512) return false;
+-            if(count){
+-                if(!Read(read,node.native,0x78,children)||!Ptr(children)) return false;
++            if(count||selected_joint){
+                 std::vector<std::uint64_t> child(static_cast<std::size_t>(count));
+-                if(!read(children,child.data(),child.size()*8)) return false;
++                if(count){
++                    if(!Read(read,node.native,0x78,children)||!Ptr(children)) return false;
++                    if(!read(children,child.data(),child.size()*8)) return false;
++                }
++                // Watch the selected joint's own children too. An ankle
++                // discovered without a toe may gain one later; checking only
++                // ancestors would otherwise retain the incomplete map.
++                if(selected_joint)candidates[node.candidate].ancestry.insert(tree.size());
+                 node.ancestry.push_back(tree.size());tree.push_back({node.native,children,child});
+                 for(auto pointer:child)pending.push_back({pointer,node.depth+1,node.candidate,node.ancestry});
+                 std::uint64_t again_children=0;std::int32_t again_count=0;
+-                if(!Read(read,node.native,0x78,again_children)||again_children!=children||
+-                   !Read(read,node.native,0x88,again_count)||again_count!=count) return false;
++                if(!Read(read,node.native,0x88,again_count)||again_count!=count||
++                   (count&&(!Read(read,node.native,0x78,again_children)||again_children!=children))) return false;
+             }
+         }
+         std::uint64_t again_mesh=0,again_root=0;
+--- before/include/cfm/core.hpp
++++ after/include/cfm/core.hpp
+@@ -18,7 +18,9 @@
+     LeftShoulder, LeftUpperArm, LeftForearm, LeftHand,
+     RightShoulder, RightUpperArm, RightForearm, RightHand,
+     LeftThigh, LeftCalf, LeftFoot,
+-    RightThigh, RightCalf, RightFoot, Count
++    RightThigh, RightCalf, RightFoot,
++    // Foot is the ankle joint; toes extend the animated foot beyond it.
++    LeftToes, RightToes, Count
+ };
+ constexpr std::size_t kBoneCount = static_cast<std::size_t>(Bone::Count);
+ struct Joint { Vec3 world{}; bool valid = false; };
+@@ -61,6 +63,7 @@
+     // The centre is offset beyond the head joint, away from the neck, to
+     // keep the skeleton stroke outside the displayed head ring.
+     // The hollow white ring is enlarged by 25%, independently of the body.
++    // Head targeting uses this same centre, including with drawing hidden.
+     float radius = 0;
+ };
+ enum class BarKind { Health, Armor };
+--- before/tests/core_tests.cpp
++++ after/tests/core_tests.cpp
+@@ -11,10 +11,77 @@
+ namespace {
+ void Check(bool value,const char* name) { if (!value) throw std::runtime_error(name); }
+ bool Near(float a,float b) { return std::abs(a-b)<0.001f; }
++void HeadAimAlignment() {
++    using namespace cfm;
++    AimConfig aim;aim.enabled=true;aim.radius_pixels=1000;
++    for (float scale:{1.0f,4.0f}) for (int pose=0;pose<4;++pose) {
++        auto frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++        frame.view_projection.v[15]=scale;
++        auto& joints=frame.actors[0].joints;
++        if (pose==1) joints[static_cast<std::size_t>(Bone::Neck)].world.x-=0.08f;
++        if (pose>=2) joints[static_cast<std::size_t>(Bone::Neck)].valid=false;
++        if (pose==3) joints[static_cast<std::size_t>(Bone::Chest)].valid=false;
++        const auto drawing=BuildDrawing(frame,{});
++        const auto target=SelectTarget(frame,aim);
++        Check(target&&drawing.head_markers.size()==1,"head target exists for scaled and partial poses");
++        const auto center=drawing.head_markers[0].center;
++        Check(Near(target->screen.x,center.x)&&Near(target->screen.y,center.y),
++              "head aim aligns with displayed hollow ring in every pose");
++        DrawConfig hidden;hidden.skeleton=false;
++        Check(BuildDrawing(frame,hidden).head_markers.empty()&&SelectTarget(frame,aim),
++              "hiding skeleton does not disable head targeting");
++        aim.part=AimPart::Chest;
++        const auto chest=SelectTarget(frame,aim);
++        if (pose==3) Check(!chest,"head marker fallback does not fabricate chest target");
++        else {
++            const auto projected=Project(frame.view_projection,
++                joints[static_cast<std::size_t>(Bone::Chest)].world,1000,600);
++            Check(chest&&projected&&Near(chest->screen.x,projected->x)&&Near(chest->screen.y,projected->y),
++                  "chest targeting retains measured chest location");
++        }
++        aim.part=AimPart::Head;
++    }
++    auto frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++    const auto marker=BuildDrawing(frame,{}).head_markers[0];
++    frame.view_projection.v[3]=(500-marker.center.x)/500;
++    frame.view_projection.v[7]=(marker.center.y-300)/300;
++    int emitted=0;
++    AimController controller([&](float x,float y,bool on) {
++        if (on) {++emitted;Check(Near(x,0)&&Near(y,0),"centred head ring emits zero correction");}
++        return true;
++    });
++    Check(controller.update(frame,aim,101)&&emitted==1,"head ring centre is the gyro equilibrium");
++    frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++    auto& joints=frame.actors[0].joints;
++    joints[static_cast<std::size_t>(Bone::Head)].world={0,0.98f,0};
++    Check(!SelectTarget(frame,aim),"head ring outside screen is excluded even with visible skull base");
++    joints[static_cast<std::size_t>(Bone::Head)].world={0,0,0};
++    joints[static_cast<std::size_t>(Bone::Neck)].world={0,-0.1f,0};
++    aim.radius_pixels=10;
++    Check(!SelectTarget(frame,aim),"aim radius is tested against final head centre");
++}
++void FootDrawing() {
++    using namespace cfm;
++    auto frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++    const auto drawing=BuildDrawing(frame,{});
++    for (const auto& pair:{std::pair{Bone::LeftFoot,Bone::LeftToes},
++                          std::pair{Bone::RightFoot,Bone::RightToes}}) {
++        const auto from=Project(frame.view_projection,frame.actors[0].joints[static_cast<std::size_t>(pair.first)].world,1000,600);
++        const auto to=Project(frame.view_projection,frame.actors[0].joints[static_cast<std::size_t>(pair.second)].world,1000,600);
++        bool found=false;
++        for (const auto& line:drawing.skeleton) if (from&&to&&Near(line.from.x,from->x)&&
++            Near(line.from.y,from->y)&&Near(line.to.x,to->x)&&Near(line.to.y,to->y)) found=true;
++        Check(found,"both ankles connect to their corresponding animated toes");
++    }
++    frame.actors[0].joints[static_cast<std::size_t>(Bone::LeftToes)].valid=false;
++    Check(BuildDrawing(frame,{}).skeleton.size()==17,"missing toe omits only its foot stroke");
++    frame.actors[0].joints[static_cast<std::size_t>(Bone::RightFoot)].valid=false;
++    Check(BuildDrawing(frame,{}).skeleton.size()==15,"missing ankle does not fabricate foot connections");
++}
+ void AimModes() {
+     using namespace cfm;
+     auto frame=DemoFrame(1000,600,100);
+-    AimConfig aim;aim.enabled=true;
++    AimConfig aim;aim.enabled=true;aim.radius_pixels=300;
+     frame.actors[0].distance=80;frame.actors[1].distance=5;
+     Check(SelectTarget(frame,aim)->id==1,"crosshair priority");
+     aim.priority=AimPriority::Distance;
+@@ -119,6 +186,8 @@
+ int main() {
+     using namespace cfm;
+     AimModes();
++    HeadAimAlignment();
++    FootDrawing();
+     auto frame=DemoFrame(1000,600,100);
+     const auto center=Project(frame.view_projection,{0,0,0},1000,600);
+     Check(center && Near(center->x,500) && Near(center->y,300),"center projection");
+@@ -129,7 +198,7 @@
+     Segment line{{-100,100},{1100,100}};
+     Check(ClipSegment(line,1000,600) && Near(line.from.x,0) && Near(line.to.x,1000),"clip horizontal");
+     const auto drawing=BuildDrawing(frame,{});
+-    Check(drawing.skeleton.size()==32 && drawing.boxes.size()==2 && drawing.top_lines.size()==2 &&
++    Check(drawing.skeleton.size()==36 && drawing.boxes.size()==2 && drawing.top_lines.size()==2 &&
+           drawing.head_markers.size()==2,"full drawing with shoulders/head markers");
+     Check(Near(drawing.top_lines[0].from.x,500) && Near(drawing.top_lines[0].from.y,0),"top line origin");
+     Check(drawing.bars.size()==4&&drawing.labels.size()==4,"health armor names distances");
+@@ -169,7 +238,7 @@
+     farther.view_projection.v[15]=4;
+     Check(BuildDrawing(farther,{}).head_markers[0].radius<smaller.head_markers[0].radius,"head shrinks with projected scale");
+     frame.actors[0].joints[static_cast<std::size_t>(Bone::Chest)].valid=false;
+-    Check(BuildDrawing(frame,{}).skeleton.size()==30,"missing chest skips torso edges only");
++    Check(BuildDrawing(frame,{}).skeleton.size()==34,"missing chest skips torso edges only");
+     AimConfig aim; aim.enabled=true;
+     Check(SelectTarget(frame,aim)->id==1,"head selection");
+     aim.part=AimPart::Chest;
+@@ -209,6 +278,8 @@
+     Actor actor;
+     Check(ResolveActorBones(read,[](std::uint64_t,Vec3& p){p={1,2,3};return true;},{},pawn,actor),"resolve known head");
+     Check(!actor.joints[static_cast<std::size_t>(Bone::Chest)].valid,"unknown chest stays invalid");
++    Check(!actor.joints[static_cast<std::size_t>(Bone::LeftToes)].valid&&
++          !actor.joints[static_cast<std::size_t>(Bone::RightToes)].valid,"managed references do not invent toes");
+     GameReader reader(read,{});
+     Check(!reader.read(frame,1000,600,200) && !frame.valid,"unverified scene fails closed");
+     bool have_pose=true,alive=true;
+--- before/tests/live_reader_tests.cpp
++++ after/tests/live_reader_tests.cpp
+@@ -381,5 +381,51 @@
+            recovered.joints[static_cast<std::size_t>(Bone::RightFoot)].valid);
+     Near(recovered.joints[static_cast<std::size_t>(Bone::RightCalf)].world.y,3);
+     Near(recovered.joints[static_cast<std::size_t>(Bone::RightFoot)].world.y,1);
++    // Foot tips must come from the same animated branch as the legs, even
++    // when the static mannequin has an identical toe name.
++    const std::uint64_t right_toe=0x190000,left_foot=0x191000,left_toe=0x192000,static_toe=0x193000;
++    const std::uint64_t right_children=0x194000,left_children=0x195000;
++    named(right_toe,0x196000,0x19a003,"b_RightToe");
++    named(left_foot,0x197000,0x19b003,"b_LeftAnkle");
++    named(left_toe,0x198000,0x19c003,"b_LeftToe");
++    named(static_toe,0x199000,0x19d003,"b_RightToe");
++    Put(robot+0x88,std::int32_t{3});Put(robot_children+16,static_toe);
++    Put(rig+0x88,std::int32_t{4});Put(rig_children+24,left_foot);
++    Put(right_foot+0x78,right_children);Put(right_foot+0x88,std::int32_t{1});Put(right_children,right_toe);
++    Put(left_foot+0x78,left_children);Put(left_foot+0x88,std::int32_t{1});Put(left_children,left_toe);
++    for (auto entry:{std::pair{right_toe,5u},std::pair{left_foot,6u},
++                     std::pair{left_toe,7u},std::pair{static_toe,8u}}) {
++        Put(entry.first+0x40,data);Put(entry.first+0x48,entry.second);
++        Put(parents+entry.second*4,std::int32_t{-1});
++    }
++    Put(trs+200,std::array<float,10>{35,1,7.25f,0,0,0,1,1,1,1});
++    Put(trs+240,std::array<float,10>{34,1,7,0,0,0,1,1,1,1});
++    Put(trs+280,std::array<float,10>{34,1,7.25f,0,0,0,1,1,1,1});
++    Put(trs+320,std::array<float,10>{999,1,7,0,0,0,1,1,1,1});
++    const auto left_index=static_cast<std::size_t>(Bone::LeftToes);
++    const auto right_index=static_cast<std::size_t>(Bone::RightToes);
++    Actor feet;assert(robot_provider.semantic_bones(pawn,feet));
++    assert(feet.joints[left_index].valid&&feet.joints[right_index].valid);
++    Near(feet.joints[right_index].world.x,35);Near(feet.joints[left_index].world.z,7.25f);
++    Put(trs+200,std::array<float,10>{35,1.2f,7.3f,0,0,0,1,1,1,1});
++    Put(trs+280,std::array<float,10>{34,1.1f,7.4f,0,0,0,1,1,1,1});
++    assert(robot_provider.semantic_bones(pawn,feet));
++    Near(feet.joints[right_index].world.y,1.2f);Near(feet.joints[left_index].world.z,7.4f);
++    bool missed_toe=false;
++    MemoryRead toe_miss=[&](std::uint64_t address,void* output,std::size_t size) {
++        if (address==right_toe+0x40&&!missed_toe) {missed_toe=true;return false;}
++        return Read(address,output,size);
++    };
++    auto feet_retry=MakeLiveProvider(toe_miss,module);Actor retry_feet;
++    assert(!feet_retry.semantic_bones(pawn,retry_feet)&&missed_toe);
++    assert(feet_retry.semantic_bones(pawn,retry_feet)&&retry_feet.joints[right_index].valid);
++    // Removing an animated toe cannot pick up the static copy or preserve an
++    // invented current position. The other foot remains readable.
++    Put(right_foot+0x88,std::int32_t{0});feet={};
++    assert(robot_provider.semantic_bones(pawn,feet));
++    assert(!feet.joints[right_index].valid&&feet.joints[left_index].valid);
++    Put(right_foot+0x88,std::int32_t{1});feet={};
++    assert(robot_provider.semantic_bones(pawn,feet)&&feet.joints[right_index].valid);
++    Near(feet.joints[right_index].world.z,7.3f);
+     return 0;
+ }

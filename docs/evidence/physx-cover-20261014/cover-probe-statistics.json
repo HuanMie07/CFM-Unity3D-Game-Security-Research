@@ -1,0 +1,61 @@
+{
+  "source": "cover-probe-live.log",
+  "source_sha256": "c2a36bf3a2b3b1a97e9b151d54bafa98e628d32783ee6a5d2527336b2df66ff4",
+  "summary": "summary samples=28 valid=28 models=28",
+  "sample_statistics": {
+    "colliders": {
+      "n": 28,
+      "min": 918.0,
+      "median": 918.0,
+      "p95": 918.0,
+      "max": 918.0
+    },
+    "triangles": {
+      "n": 28,
+      "min": 1596.0,
+      "median": 1596.0,
+      "p95": 1596.0,
+      "max": 1596.0
+    },
+    "ms": {
+      "n": 28,
+      "min": 9.0,
+      "median": 12.0,
+      "p95": 15.0,
+      "max": 16.0
+    },
+    "reads": {
+      "n": 28,
+      "min": 6596.0,
+      "median": 6596.0,
+      "p95": 6653.0,
+      "max": 6653.0
+    },
+    "bytes": {
+      "n": 28,
+      "min": 998455.0,
+      "median": 998455.0,
+      "p95": 1006499.0,
+      "max": 1006499.0
+    }
+  },
+  "ray_states": {
+    "clear": 5,
+    "blocked": 341,
+    "unknown": 0
+  },
+  "fallback_observations": 4,
+  "none_observations": 339,
+  "representative_observations": [
+    "actor=0x7a1cdd1000 part=head world=-20.0647,1.2023,17.7817 screen=160.03,1088.95 ray=clear collider=0x0 fraction=1.00000",
+    "actor=0x7a1cdd1000 part=chest world=-20.0685,1.0658,17.7978 screen=172.94,1133.74 ray=clear collider=0x0 fraction=1.00000",
+    "actor=0x7a1cdd1000 selected=abdomen exposed=left-elbow fallback=1",
+    "actor=0x7a1cdd1000 part=head world=-20.0591,1.2158,17.7903 screen=176.74,1071.72 ray=clear collider=0x0 fraction=1.00000",
+    "actor=0x7a1cdd1000 part=chest world=-20.0585,1.0780,17.7930 screen=183.91,1117.62 ray=clear collider=0x0 fraction=1.00000",
+    "actor=0x7a1cdd1000 selected=abdomen exposed=left-upper-arm fallback=1",
+    "actor=0x7a1cdd1000 part=head world=-20.0875,1.1854,17.9200 screen=240.50,1073.54 ray=clear collider=0x0 fraction=1.00000",
+    "actor=0x7a1cdd1000 selected=chest exposed=left-shoulder fallback=1",
+    "actor=0x7a1cdd1000 selected=abdomen exposed=left-shoulder fallback=1"
+  ],
+  "limits": "Ray counts and selected points are repeated observations, not unique players; the model and actors are sampled at different times."
+}

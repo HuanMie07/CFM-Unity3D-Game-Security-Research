@@ -1,0 +1,55 @@
+{
+  "version": "1.0.580.880",
+  "package": "com.tencent.tmgp.cf",
+  "arch": "arm64",
+  "evidence": {
+    "pid": 5459,
+    "libil2cpp_base": "0x7782928000",
+    "libunity_base": "0x784c20f000",
+    "transform_native": "0x2c504c",
+    "view_getter": "0x376ca8",
+    "projection_getter": "0x379158",
+    "libunity_disk_sha256": "6690d3e47a111a5d3591dd550ee7a5ee6d68cda77d9b01d98c6e736918a07dae",
+    "scope": "Historical initial process/layout observation; PID and bases are not current configuration"
+  },
+  "managed_to_native": "0x10",
+  "transform": {
+    "data": "0x40",
+    "index": "0x48",
+    "data_trs": "0x8",
+    "data_parents": "0x10",
+    "stride": "0x28",
+    "position": "0x0",
+    "quaternion_xyzw": "0xc",
+    "scale": "0x1c"
+  },
+  "camera": {
+    "view": "0x48",
+    "projection": "0x88",
+    "view_dirty": "0x520",
+    "projection_dirty": "0x521",
+    "view_auto": "0x525",
+    "projection_auto": "0x526",
+    "storage": "Unity column-major; provider outputs core row-major P*V",
+    "dirty_view_fallback": "ReadCameraMatricesWithPose: separately tested unit-scale Transform helper via Camera GameObject components, stride16 type114/115 pointer+8; not used by production live provider",
+    "production_reader": "ReadCameraRenderMatrices: stable repeated native rendered view/projection reads; no Transform pose substitution on dirty flags",
+    "display_camera_fallback_ms": 50
+  },
+  "bones": {
+    "mapping": "Exact name-based Transform traversal; 18 semantic names verified in initial LIVE_MAPPING.bones.json; later robot evidence contains duplicate static/animated groups",
+    "nativeChildren": "0x78",
+    "nativeChildCount": "0x88",
+    "nativeGameObject": "0x38",
+    "gameObjectName": "0x68",
+    "candidate_selection": "Separate candidate for each exact b_Root; prefer valid animated group, then valid joint count within same category; retain first valid match within a group",
+    "cache_validation": "Mesh/root, selected ancestor child-array pointer/count/content, and selected node GameObject identities",
+    "pose_reader": "Current grouped TRS/parent-array snapshots per sample, never frozen named-node positions"
+  },
+  "current_validation": {
+    "date": "2026-10-13",
+    "historical_game_pid": 5007,
+    "named_bone_selection": "evidence/bone-selection-after.log",
+    "pose_consistency": "evidence/pose-consistency-current.log",
+    "record": "VALIDATION.md"
+  }
+}

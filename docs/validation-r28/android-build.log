@@ -1,0 +1,47 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/android-arm64
+[1/38] Building CXX object CMakeFiles/cfm_core.dir/src/smoke.cpp.o
+[2/38] Building CXX object CMakeFiles/cfm_core.dir/src/ballistic.cpp.o
+[3/38] Building CXX object CMakeFiles/cfm_core.dir/src/trigger.cpp.o
+[4/38] Building CXX object CMakeFiles/cfm_collision.dir/src/collision.cpp.o
+[5/38] Building CXX object CMakeFiles/cfm_core.dir/src/core.cpp.o
+[6/38] Linking CXX static library libcfm_collision.a
+[7/38] Linking CXX static library libcfm_core.a
+[8/38] Building CXX object CMakeFiles/cfm_reader.dir/src/reader.cpp.o
+[9/38] Building CXX object CMakeFiles/cfm_reader.dir/src/physx_reader.cpp.o
+[10/38] Building CXX object CMakeFiles/cfm_udp_coordinates.dir/src/udp_coordinates.cpp.o
+[11/38] Linking CXX static library libcfm_udp_coordinates.a
+[12/38] Building CXX object CMakeFiles/cfm_udp_live.dir/src/udp_live.cpp.o
+[13/38] Linking CXX static library libcfm_udp_live.a
+[14/38] Building CXX object CMakeFiles/cfm_tracking.dir/src/tracking.cpp.o
+[15/38] Building CXX object CMakeFiles/cfm_config.dir/src/config.cpp.o
+[16/38] Linking CXX static library libcfm_config.a
+[17/38] Building CXX object CMakeFiles/cfm_tracking.dir/src/tracking_prediction.cpp.o
+[18/38] Linking CXX static library libcfm_tracking.a
+[19/38] Building CXX object CMakeFiles/cfm_input.dir/src/input.cpp.o
+[20/38] Building CXX object CMakeFiles/cfm_input.dir/src/touch.cpp.o
+[21/38] Linking CXX static library libcfm_input.a
+[22/38] Building CXX object CMakeFiles/cfm_ui.dir/src/ui.cpp.o
+[23/38] Building CXX object CMakeFiles/reader_benchmark.dir/tools/reader_benchmark.cpp.o
+[24/38] Building CXX object CMakeFiles/cfm_ui.dir/src/ui_fonts.cpp.o
+[25/38] Linking CXX static library libcfm_ui.a
+[26/38] Building CXX object CMakeFiles/cfm_reader.dir/src/live_reader.cpp.o
+[27/38] Linking CXX static library libcfm_reader.a
+[28/38] Linking CXX executable reader_benchmark
+[29/38] Building CXX object CMakeFiles/cover_probe.dir/tools/cover_probe.cpp.o
+[30/38] Linking CXX executable cover_probe
+[31/38] Building CXX object CMakeFiles/coordinate_trace.dir/tools/coordinate_trace.cpp.o
+[32/38] Linking CXX executable coordinate_trace
+[33/38] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_ui_assets.cpp.o
+[34/38] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_input.cpp.o
+[35/38] Building CXX object CMakeFiles/cfm_diagnostics.dir/tools/runtime_diagnostics.cpp.o
+[36/38] Linking CXX executable cfm_diagnostics
+[37/38] Building CXX object CMakeFiles/cfm_overlay.dir/src/main.cpp.o
+[38/38] Linking CXX executable cfm_overlay
+
+Built native ARM64 executables:
+  /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/android-arm64/cfm_overlay
+  /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/android-arm64/reader_benchmark
+  /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/android-arm64/cover_probe
+  /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/android-arm64/auth_probe

@@ -1,0 +1,68 @@
+{
+  "run-final.log": {
+    "total_intervals": 85,
+    "valid_intervals": 85,
+    "invalid_intervals": 0,
+    "valid_statistics": {
+      "fps": {
+        "min": 164.179,
+        "median": 165.0,
+        "max": 165.0
+      },
+      "sample_hz": {
+        "min": 162.189,
+        "median": 165.0,
+        "max": 166.0
+      },
+      "sample_ms": {
+        "min": 1.85561,
+        "median": 2.32428,
+        "max": 3.16082
+      },
+      "sample_age_ms": {
+        "min": 2.0,
+        "median": 4.0,
+        "max": 9.0
+      }
+    },
+    "offscreen_count_intervals": 4,
+    "stale_with_output": 0
+  },
+  "run-hollow-head.log": {
+    "total_intervals": 530,
+    "valid_intervals": 427,
+    "invalid_intervals": 103,
+    "valid_statistics": {
+      "fps": {
+        "min": 163.673,
+        "median": 165.0,
+        "max": 165.174
+      },
+      "sample_hz": {
+        "min": 49.9002,
+        "median": 165.0,
+        "max": 165.174
+      },
+      "sample_ms": {
+        "min": 0.0635897,
+        "median": 0.758082,
+        "max": 1.41464
+      },
+      "sample_age_ms": {
+        "min": 2.0,
+        "median": 5.0,
+        "max": 48.0
+      }
+    },
+    "offscreen_count_intervals": 19,
+    "stale_with_output": 0
+  },
+  "_notes": {
+    "fps": "Successful overlay frame presents per elapsed log interval; not game FPS",
+    "sample_hz": "Successful reader samples per elapsed log interval",
+    "sample_ms": "Mean duration per reader attempt within that interval",
+    "sample_age_ms": "Actor snapshot age at logging",
+    "source": "Saved log snapshots, not the continually growing device log",
+    "versions": "run-final has animation, head shift, hidden neck stroke and roster counter; run-hollow-head additionally has hollow head scaled by 1.25"
+  }
+}

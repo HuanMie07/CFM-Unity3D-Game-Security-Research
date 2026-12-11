@@ -1,0 +1,63 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android
+[1/37] Building CXX object CMakeFiles/cfm_driver.dir/src/driver.cpp.o
+[2/37] Linking CXX static library libcfm_driver.a
+[3/37] Building CXX object CMakeFiles/cfm_reader.dir/src/reader.cpp.o
+[4/37] Building CXX object CMakeFiles/cfm_collision.dir/src/collision.cpp.o
+[5/37] Building CXX object CMakeFiles/cfm_core.dir/src/core.cpp.o
+[6/37] Linking CXX static library libcfm_collision.a
+[7/37] Linking CXX static library libcfm_core.a
+[8/37] Building CXX object CMakeFiles/cfm_input.dir/src/input.cpp.o
+[9/37] Linking CXX static library libcfm_input.a
+[10/37] Building CXX object CMakeFiles/cfm_reader.dir/src/physx_reader.cpp.o
+[11/37] Building CXX object CMakeFiles/cfm_imgui.dir/third_party/imgui/imgui_tables.cpp.o
+[12/37] Building CXX object CMakeFiles/cfm_reader.dir/src/live_reader.cpp.o
+[13/37] Linking CXX static library libcfm_reader.a
+[14/37] Building CXX object CMakeFiles/cfm_ui.dir/src/ui.cpp.o
+[15/37] Building CXX object CMakeFiles/cfm_ui.dir/src/ui_fonts.cpp.o
+[16/37] Building CXX object CMakeFiles/cfm_ui.dir/third_party/top_kernel_ui/src/ui_anim.cpp.o
+[17/37] Building CXX object CMakeFiles/cfm_imgui.dir/third_party/imgui/imgui_draw.cpp.o
+[18/37] Building CXX object CMakeFiles/cfm_ui.dir/third_party/top_kernel_ui/src/ui_theme.cpp.o
+/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/third_party/top_kernel_ui/src/ui_theme.cpp:105:14: warning: unused variable 'g_theme_t' [-Wunused-variable]
+  105 | static float g_theme_t = 1.f; // 0=dark target path during anim, 1=settled
+      |              ^~~~~~~~~
+/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/third_party/top_kernel_ui/src/ui_theme.cpp:116:13: warning: unused function 'CopyTheme' [-Wunused-function]
+  116 | static void CopyTheme(UiTheme& dst, const UiTheme& src) { dst = src; }
+      |             ^~~~~~~~~
+2 warnings generated.
+[19/37] Building CXX object CMakeFiles/driver_probe.dir/tools/driver_probe.cpp.o
+[20/37] Building CXX object CMakeFiles/cfm_imgui.dir/third_party/imgui/imgui_widgets.cpp.o
+[21/37] Building CXX object CMakeFiles/cfm_imgui.dir/third_party/imgui/imgui.cpp.o
+[22/37] Linking CXX static library libcfm_imgui.a
+[23/37] Linking CXX executable driver_probe
+[24/37] Building CXX object CMakeFiles/cfm_imgui_gl.dir/third_party/imgui/imgui_impl_opengl3.cpp.o
+[25/37] Linking CXX static library libcfm_imgui_gl.a
+[26/37] Building CXX object CMakeFiles/cfm_ui.dir/third_party/top_kernel_ui/src/ui_md3.cpp.o
+/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/third_party/top_kernel_ui/src/ui_md3.cpp:271:17: warning: unused variable 'round' [-Wunused-variable]
+  271 |     const float round = height * 0.5f;
+      |                 ^~~~~
+1 warning generated.
+[27/37] Linking CXX static library libcfm_ui.a
+[28/37] Building CXX object CMakeFiles/reader_benchmark.dir/tools/reader_benchmark.cpp.o
+[29/37] Linking CXX executable reader_benchmark
+[30/37] Building CXX object CMakeFiles/cover_probe.dir/tools/cover_probe.cpp.o
+[31/37] Linking CXX executable cover_probe
+[32/37] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_ui_assets.cpp.o
+[33/37] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_input.cpp.o
+[34/37] Building CXX object CMakeFiles/cfm_overlay.dir/src/main.cpp.o
+[35/37] Building CXX object CMakeFiles/cfm_overlay.dir/third_party/top_kernel_ui/src/stb_image.cpp.o
+/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/third_party/top_kernel_ui/src/stb_image.cpp:526:12: warning: unused function 'stbi__addints_valid' [-Wunused-function]
+  526 | static int stbi__addints_valid(int a, int b)
+      |            ^~~~~~~~~~~~~~~~~~~
+/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/third_party/top_kernel_ui/src/stb_image.cpp:534:12: warning: unused function 'stbi__mul2shorts_valid' [-Wunused-function]
+  534 | static int stbi__mul2shorts_valid(short a, short b)
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[36/37] Building CXX object CMakeFiles/cfm_overlay.dir/src/platform/android_surface.cpp.o
+[37/37] Linking CXX executable cfm_overlay
+
+Built native ARM64 executables:
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/cfm_overlay
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/driver_probe
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/reader_benchmark

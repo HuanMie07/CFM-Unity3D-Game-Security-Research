@@ -1,0 +1,3 @@
+Assertion failed: (!retry_provider.semantic_bones(pawn,recovered)&&missed_knee), function main, file live_reader_tests.cpp, line 234.
+
+exit=-6

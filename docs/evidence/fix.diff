@@ -1,0 +1,1018 @@
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -8,8 +8,10 @@
+ namespace {
+ constexpr std::size_t Idx(Bone b) { return static_cast<std::size_t>(b); }
+ // Display convention over semantic joints, not a claim about Transform parents.
+-constexpr std::array<std::pair<Bone, Bone>, 17> edges{{
+-    {Bone::Head, Bone::Neck}, {Bone::Neck, Bone::Chest}, {Bone::Chest, Bone::Pelvis},
++constexpr std::array<std::pair<Bone, Bone>, 16> edges{{
++    // The user wants the short head-to-neck stroke hidden. Neck remains the
++    // animated anchor for the clavicles, spine and head-ring placement.
++    {Bone::Neck, Bone::Chest}, {Bone::Chest, Bone::Pelvis},
+     // The live tree proves b_LeftClav/b_RightClav are children of b_Neck.
+     // Do not connect the upper arms directly to the waist/spine.
+     {Bone::Neck, Bone::LeftShoulder}, {Bone::LeftShoulder, Bone::LeftUpperArm},
+@@ -30,17 +32,6 @@
+ float ScreenDistance(Vec2 a, Vec2 b) {
+     return std::hypot(a.x-b.x,a.y-b.y);
+ }
+-Vec2 Smooth(Vec2 previous, Vec2 current) {
+-    const float distance=ScreenDistance(previous,current);
+-    // Small animation/reader noise is heavily damped.  Larger movement is
+-    // followed almost immediately so camera turns do not create a trailing
+-    // box or skeleton.
+-    const float alpha=distance<=8.0f ? 0.35f :
+-                      distance<=32.0f ? 0.65f :
+-                      distance<=96.0f ? 0.85f : 1.0f;
+-    return {previous.x+(current.x-previous.x)*alpha,
+-            previous.y+(current.y-previous.y)*alpha};
+-}
+ }
+ 
+ std::optional<Vec2> Project(const Matrix4& matrix, Vec3 p, float width, float height) {
+@@ -78,55 +69,44 @@
+ }
+ 
+ Drawing BuildDrawing(const Frame& frame, const DrawConfig& config) {
+-    return BuildDrawing(frame,config,nullptr);
+-}
+-
+-Drawing BuildDrawing(const Frame& frame, const DrawConfig& config,
+-                     DrawingFilter* filter) {
+     Drawing result;
+     if (!frame.valid || !Viewport(frame.width, frame.height)) return result;
+     for (const auto& actor: frame.actors) {
+         if (!actor.alive || !actor.enemy) continue;
+-        DrawingFilter::Track* track=nullptr;
+-        if (filter && actor.id) {
+-            auto& candidate=filter->tracks[actor.id];
+-            // Do not carry a point through a scene reload or a long pause.
+-            if (candidate.timestamp_ms &&
+-                (frame.timestamp_ms<candidate.timestamp_ms ||
+-                 frame.timestamp_ms-candidate.timestamp_ms>500))
+-                candidate={};
+-            track=&candidate;
+-        }
+         std::array<std::optional<Vec2>,kBoneCount> points;
+         for (std::size_t i=0;i<kBoneCount;++i) {
+-            if (actor.joints[i].valid) {
+-                const auto projected=Project(frame.view_projection,
+-                                             actor.joints[i].world,
+-                                             frame.width,frame.height);
+-                if (projected) {
+-                    Vec2 value=*projected;
+-                    if (track && track->valid[i])
+-                        value=Smooth(track->points[i],value);
+-                    points[i]=value;
+-                    if (track) {
+-                        track->points[i]=value;
+-                        track->valid[i]=true;
+-                    }
+-                    continue;
+-                }
++            // Project every joint with this frame's camera. Smoothing screen
++            // coordinates delays camera motion and bends a rigid skeleton;
++            // stale screen points also survive after an actor goes behind us.
++            if (actor.joints[i].valid)
++                points[i]=Project(frame.view_projection,actor.joints[i].world,
++                                  frame.width,frame.height);
++        }
++        const auto& head=points[Idx(Bone::Head)];
++        std::optional<HeadMarker> marker;
++        if (head) {
++            float radius=4.0f;
++            const auto& neck=points[Idx(Bone::Neck)];
++            const auto& chest=points[Idx(Bone::Chest)];
++            if (neck) radius=ScreenDistance(*head,*neck)*0.55f;
++            else if (chest) radius=ScreenDistance(*head,*chest)*0.22f;
++            // Enlarge only the head ring. Preserve perspective scaling and
++            // keep the body joints at their measured world positions.
++            constexpr float head_scale=1.25f;
++            radius=std::clamp(radius,3.0f,18.0f)*head_scale;
++            Vec2 direction{0,-1};
++            const auto& anchor=neck?neck:chest;
++            if (anchor) {
++                const float distance=ScreenDistance(*head,*anchor);
++                if (distance>0.001f)
++                    direction={(head->x-anchor->x)/distance,(head->y-anchor->y)/distance};
+             }
+-            // A single torn transform or a point crossing the clip plane
+-            // should not make the whole person blink.  Keep the last screen
+-            // point for one short sampling window; ClipSegment/box bounds
+-            // still constrain what is finally emitted.
+-            if (track && track->valid[i] && track->timestamp_ms &&
+-                frame.timestamp_ms>=track->timestamp_ms &&
+-                frame.timestamp_ms-track->timestamp_ms<=100)
+-                points[i]=track->points[i];
+-            else if (track)
+-                track->valid[i]=false;
+-        }
+-        if (track) track->timestamp_ms=frame.timestamp_ms;
++            // b_Head is the animated joint at the skull base. Place the
++            // display ring beyond it, away from the neck, so the upper spine
++            // remains outside the ring. Keep clearance for the body stroke.
++            const float offset=radius+1.5f;
++            marker=HeadMarker{{head->x+direction.x*offset,head->y+direction.y*offset},radius};
++        }
+         if (config.skeleton) for (const auto& edge: edges) {
+             const auto& a=points[Idx(edge.first)]; const auto& b=points[Idx(edge.second)];
+             if (!a || !b) continue;
+@@ -140,27 +120,28 @@
+             ++count; min.x=std::min(min.x,p->x); min.y=std::min(min.y,p->y);
+             max.x=std::max(max.x,p->x); max.y=std::max(max.y,p->y);
+         }
++        if (marker) {
++            min.x=std::min(min.x,marker->center.x-marker->radius);
++            min.y=std::min(min.y,marker->center.y-marker->radius);
++            max.x=std::max(max.x,marker->center.x+marker->radius);
++            max.y=std::max(max.y,marker->center.y+marker->radius);
++        }
+         if (config.boxes && count>=3 && max.y-min.y>1 && max.x-min.x>1 &&
+             min.x<=frame.width && min.y<=frame.height && max.x>=0 && max.y>=0) {
+             constexpr float padding=8;
+             result.boxes.push_back({{min.x-padding,min.y-padding},{max.x+padding,max.y+padding}});
+         }
+-        const auto& head=points[Idx(Bone::Head)];
+-        if (config.top_lines && head) {
+-            Segment line{{frame.width*0.5f,0},*head};
+-            if (ClipSegment(line,frame.width,frame.height)) result.top_lines.push_back(line);
+-        }
+-        if (head) {
+-            float radius=4.0f;
+-            const auto& neck=points[Idx(Bone::Neck)];
+-            const auto& chest=points[Idx(Bone::Chest)];
+-            if (neck)
+-                radius=ScreenDistance(*head,*neck)*0.55f;
+-            else if (chest)
+-                radius=ScreenDistance(*head,*chest)*0.22f;
+-            result.head_markers.push_back(
+-                {*head,std::clamp(radius,3.0f,18.0f)});
+-        }
++        if (config.top_lines && marker) {
++            const Vec2 origin{frame.width*0.5f,0};
++            const float distance=ScreenDistance(origin,marker->center);
++            if (distance>marker->radius) {
++                const float ratio=(marker->radius+1.0f)/distance;
++                Segment line{origin,{marker->center.x+(origin.x-marker->center.x)*ratio,
++                                     marker->center.y+(origin.y-marker->center.y)*ratio}};
++                if (ClipSegment(line,frame.width,frame.height)) result.top_lines.push_back(line);
++            }
++        }
++        if (marker) result.head_markers.push_back(*marker);
+     }
+     return result;
+ }
+--- a/src/live_reader.cpp
++++ b/src/live_reader.cpp
+@@ -8,6 +8,7 @@
+ #include <cstring>
+ #include <memory>
+ #include <limits>
++#include <map>
+ #include <utility>
+ #include <unordered_set>
+ 
+@@ -39,6 +40,111 @@
+             a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]};
+ }
+ bool NativePosition(const MemoryRead& read,std::uint64_t native,Vec3& out);
++
++// All semantic joints in one TransformData hierarchy share one local TRS
++// snapshot. This both reduces syscalls and prevents each limb from reading a
++// different root pose while Unity is updating it.
++bool NativePositions(const MemoryRead& read,
++                     const std::array<std::uint64_t,kBoneCount>& nodes,
++                     std::array<Joint,kBoneCount>& joints) {
++    struct Handle { std::uint64_t data=0; std::uint32_t index=0; };
++    struct Group {
++        std::uint64_t trs=0,parents=0;
++        std::uint32_t max_index=0;
++        std::vector<std::int32_t> links;
++        std::vector<Trs> values;
++    };
++    std::array<Handle,kBoneCount> handles{};
++    std::map<std::uint64_t,Group> groups;
++    for (std::size_t i=0;i<kBoneCount;++i) {
++        if (!nodes[i]) continue;
++        auto& h=handles[i];
++        if (!Read(read,nodes[i],0x40,h.data)||!Ptr(h.data)||
++            !Read(read,nodes[i],0x48,h.index)||h.index>=4096) return false;
++        auto& group=groups[h.data];
++        group.max_index=std::max(group.max_index,h.index);
++    }
++    for (auto& entry:groups) {
++        auto& group=entry.second;
++        if (!Read(read,entry.first,8,group.trs)||!Ptr(group.trs)||
++            !Read(read,entry.first,0x10,group.parents)||!Ptr(group.parents)) return false;
++        // Read only the required prefix. A parent outside it expands the
++        // prefix within a fixed bound; cycles are checked during evaluation.
++        for (unsigned pass=0;;++pass) {
++            if (pass>=256) return false;
++            group.links.resize(group.max_index+1);
++            if (!read(group.parents,group.links.data(),group.links.size()*4)) return false;
++            auto maximum=group.max_index;
++            for (std::size_t i=0;i<kBoneCount;++i) if (handles[i].data==entry.first) {
++                std::int32_t at=static_cast<std::int32_t>(handles[i].index);
++                unsigned depth=0;
++                while (at>=0 && static_cast<std::uint32_t>(at)<=group.max_index) {
++                    if (++depth>256) return false;
++                    at=group.links[at];
++                }
++                if (at>=4096) return false;
++                if (at>=0) maximum=std::max(maximum,static_cast<std::uint32_t>(at));
++            }
++            if (maximum==group.max_index) break;
++            group.max_index=maximum;
++        }
++        group.values.resize(group.links.size());
++        std::vector<Trs> check(group.values.size());
++        bool stable=false;
++        for (int attempt=0;attempt<2&&!stable;++attempt) {
++            if (!read(group.trs,group.values.data(),group.values.size()*sizeof(Trs))||
++                !read(group.trs,check.data(),check.size()*sizeof(Trs))) return false;
++            stable=std::memcmp(group.values.data(),check.data(),check.size()*sizeof(Trs))==0;
++        }
++        if (!stable) return false;
++        std::vector<std::int32_t> check_links(group.links.size());
++        std::uint64_t again_trs=0,again_parents=0;
++        if (!read(group.parents,check_links.data(),check_links.size()*4)||check_links!=group.links||
++            !Read(read,entry.first,8,again_trs)||again_trs!=group.trs||
++            !Read(read,entry.first,0x10,again_parents)||again_parents!=group.parents) return false;
++    }
++    std::array<Joint,kBoneCount> result{};
++    for (std::size_t i=0;i<kBoneCount;++i) {
++        if (!nodes[i]) continue;
++        const auto& h=handles[i]; const auto& group=groups.at(h.data);
++        const auto& local=group.values[h.index];
++        if (!Valid(local)) return false;
++        Vec3 value=local.position;
++        std::int32_t at=group.links[h.index];
++        unsigned depth=0;
++        while (at>=0) {
++            if (++depth>256 || static_cast<std::size_t>(at)>=group.values.size()) return false;
++            const auto& parent=group.values[at];
++            if (!Valid(parent)) return false;
++            value=Apply(parent,value); at=group.links[at];
++        }
++        std::uint64_t again_data=0;std::uint32_t again_index=0;
++        if (!Finite(value)||!Read(read,nodes[i],0x40,again_data)||again_data!=h.data||
++            !Read(read,nodes[i],0x48,again_index)||again_index!=h.index) return false;
++        result[i]={value,true};
++    }
++    joints=result;
++    return !groups.empty();
++}
++
++bool ReadName(const MemoryRead& read,std::uint64_t text,std::array<char,64>& name) {
++    if (text<0x10000||text>=(1ULL<<48)) return false;
++    name={};
++    // Bounded chunks never cross a 4 KiB page. Byte fallback handles a short
++    // readable tail (and sparse offline captures), instead of using one
++    // syscall per character on every live model node.
++    for (std::size_t offset=0;offset<name.size();) {
++        const auto size=std::min<std::size_t>(name.size()-offset,4096-((text+offset)&4095));
++        if (read(text+offset,name.data()+offset,size)) {
++            if (std::memchr(name.data()+offset,0,size)) return true;
++            offset+=size;
++        } else {
++            if (!read(text+offset,&name[offset],1)) return false;
++            if (!name[offset++]) return true;
++        }
++    }
++    return false;
++}
+ bool NativePose(const MemoryRead& read,std::uint64_t native,Vec3& position,std::array<float,4>& rotation){
+     std::uint64_t data=0,trs=0,parents=0;std::uint32_t index=0;
+     if(!Read(read,native,0x40,data)||!Read(read,native,0x48,index)||index>1000000||
+@@ -91,6 +197,19 @@
+ }
+ struct State{
+     MemoryRead read;std::uint64_t base;
++    struct TreeIdentity {
++        std::uint64_t native=0,children=0;
++        std::vector<std::uint64_t> nodes;
++    };
++    struct BoneMap {
++        std::uint64_t mesh=0,root=0,children=0;
++        std::int32_t child_count=0;
++        std::array<std::uint64_t,kBoneCount> nodes{},objects{};
++        std::vector<TreeIdentity> ancestry;
++    };
++    // Only the sampling thread accesses this map. Camera providers have their
++    // own State and never share GameReader's mutable error/cache state.
++    std::unordered_map<std::uint64_t,BoneMap> bone_maps;
+     bool Static(std::uint64_t rva,const char* expected,std::uint64_t& fields){
+         std::uint64_t type=0,name=0,ns=0;
+         if(!read(base+rva,&type,8)||!Ptr(type)||!Read(read,type,0x10,name)||!Read(read,type,0x18,ns))return false;
+@@ -109,6 +228,44 @@
+         if(!Ptr(mesh)) return false;
+         if(!Read(read,mesh,unity_offsets::ManagedNative,root)) return false;
+         if(!Ptr(root)) return false;
++        std::int32_t root_count=0;std::uint64_t root_children=0;
++        if (!Read(read,root,0x88,root_count)||root_count<0||root_count>512) return false;
++        if (root_count&&!Read(read,root,0x78,root_children)) return false;
++        auto found=bone_maps.find(pawn);
++        if (found!=bone_maps.end()) {
++            const auto& map=found->second;
++            bool valid=map.mesh==mesh&&map.root==root&&map.child_count==root_count&&map.children==root_children;
++            // A child can be replaced in the same allocation, with unchanged
++            // pointer/count. Validate only the paths to selected joints, not
++            // the full model tree or its names on every sample.
++            for (const auto& parent:map.ancestry) if (valid) {
++                std::uint64_t children=0;std::int32_t count=0;
++                valid=Read(read,parent.native,0x78,children)&&children==parent.children&&
++                    Read(read,parent.native,0x88,count)&&count==static_cast<std::int32_t>(parent.nodes.size());
++                if (valid) {
++                    std::vector<std::uint64_t> current(parent.nodes.size());
++                    valid=read(children,current.data(),current.size()*8)&&current==parent.nodes;
++                }
++            }
++            for (std::size_t i=0;i<kBoneCount&&valid;++i) if (map.nodes[i]) {
++                std::uint64_t object=0;
++                valid=Read(read,map.nodes[i],0x38,object)&&object==map.objects[i];
++            }
++            if (valid) {
++                std::array<Joint,kBoneCount> joints{};
++                if (NativePositions(read,map.nodes,joints)) {
++                    std::uint64_t again_mesh=0,again_root=0;
++                    if (!Read(read,pawn,live_offsets::Field::PawnMesh,again_mesh)||again_mesh!=mesh||
++                        !Read(read,mesh,unity_offsets::ManagedNative,again_root)||again_root!=root) return false;
++                    for (std::size_t i=0;i<kBoneCount;++i) if (joints[i].valid) actor.joints[i]=joints[i];
++                    return true;
++                }
++                // A torn TRS update is retried on the next sample. It must
++                // not trigger another expensive name-tree discovery.
++                return false;
++            }
++            bone_maps.erase(found);
++        }
+         const std::array<std::pair<const char*,Bone>,18> names{{
+             {"b_Head",Bone::Head},{"b_Neck",Bone::Neck},{"b_Spine",Bone::Chest},{"b_Hips",Bone::Pelvis},
+             {"b_LeftClav",Bone::LeftShoulder}, {"b_RightClav",Bone::RightShoulder},
+@@ -117,34 +274,42 @@
+             {"b_LeftLegUpper",Bone::LeftThigh},{"b_LeftLeg",Bone::LeftCalf},{"b_LeftAnkle",Bone::LeftFoot},
+             {"b_RightLegUpper",Bone::RightThigh},{"b_RightLeg",Bone::RightCalf},{"b_RightAnkle",Bone::RightFoot}
+         }};
+-        struct Node{std::uint64_t native;unsigned depth;};
+-        std::vector<Node> pending{{root,0}};std::unordered_set<std::uint64_t> seen;
+-        std::array<Joint,kBoneCount> joints{};
+-        bool any=false;
++        struct Candidate {
++            BoneMap map;
++            bool animation_branch=false;
++            std::unordered_set<std::size_t> ancestry;
++            std::size_t count=0;
++        };
++        std::vector<Candidate> candidates(1);
++        std::vector<TreeIdentity> tree;
++        struct Node{std::uint64_t native;unsigned depth;std::size_t candidate;std::vector<std::size_t> ancestry;};
++        std::vector<Node> pending{{root,0,0,{}}};std::unordered_set<std::uint64_t> seen;
+         while(!pending.empty()){
+-            const Node node=pending.back();pending.pop_back();
++            Node node=std::move(pending.back());pending.pop_back();
+             if(node.depth>64||seen.size()>=512||!Ptr(node.native)||!seen.insert(node.native).second) return false;
+             std::uint64_t object=0,text=0;
+             if(!Read(read,node.native,0x38,object)||!Ptr(object)||!Read(read,object,0x68,text)||text<0x10000||text>=(1ULL<<48)) return false;
+-            std::array<char,64> name{};bool terminated=false;
+-            // Names may be unaligned, and no read crosses the terminating NUL.
+-            for(std::size_t i=0;i<name.size();++i){
+-                if(!read(text+i,&name[i],1)) return false;
+-                if(!name[i]){terminated=true;break;}
++            std::array<char,64> name{};const bool terminated=ReadName(read,text,name);
++            if (terminated&&std::strcmp(name.data(),"b_Root")==0) {
++                // Training robots contain a static mannequin Bip01 and the
++                // animated rig below b_Root. Runtime TRS captures prove that
++                // only the latter follows the rendered limb animations.
++                // Select a whole branch, never mix its duplicate joint names
++                // with the static copy or depend on child-array order.
++                node.candidate=candidates.size();
++                candidates.emplace_back();candidates.back().animation_branch=true;
+             }
+             if(terminated){
+                 for(const auto& entry:names){
+                     if(std::strcmp(name.data(),entry.first))continue;
+                     const std::size_t index=static_cast<std::size_t>(entry.second);
+-                    // Training dummies expose two otherwise identical named
+-                    // hierarchies (render and shadow/LOD copies).  Rejecting
+-                    // every duplicate leaves the whole robot with no bones.
+-                    // Keep the first valid transform; the tree is traversed
+-                    // from the current mesh root, so this remains tied to the
+-                    // live model rather than a stale BipedReferences cache.
+-                    if(joints[index].valid) break;
++                    auto& candidate=candidates[node.candidate];
++                    if(candidate.map.nodes[index]) break;
+                     Vec3 position{};
+-                    if(NativePosition(read,node.native,position)){joints[index]={position,true};any=true;}
++                    if(NativePosition(read,node.native,position)){
++                        candidate.map.nodes[index]=node.native;candidate.map.objects[index]=object;
++                        candidate.ancestry.insert(node.ancestry.begin(),node.ancestry.end());++candidate.count;
++                    }
+                     break;
+                 }
+             }
+@@ -154,7 +319,8 @@
+                 if(!Read(read,node.native,0x78,children)||!Ptr(children)) return false;
+                 std::vector<std::uint64_t> child(static_cast<std::size_t>(count));
+                 if(!read(children,child.data(),child.size()*8)) return false;
+-                for(auto pointer:child)pending.push_back({pointer,node.depth+1});
++                node.ancestry.push_back(tree.size());tree.push_back({node.native,children,child});
++                for(auto pointer:child)pending.push_back({pointer,node.depth+1,node.candidate,node.ancestry});
+                 std::uint64_t again_children=0;std::int32_t again_count=0;
+                 if(!Read(read,node.native,0x78,again_children)||again_children!=children||
+                    !Read(read,node.native,0x88,again_count)||again_count!=count) return false;
+@@ -163,7 +329,23 @@
+         std::uint64_t again_mesh=0,again_root=0;
+         if(!Read(read,pawn,live_offsets::Field::PawnMesh,again_mesh)||again_mesh!=mesh||
+            !Read(read,mesh,unity_offsets::ManagedNative,again_root)||again_root!=root) return false;
+-        // The verified unique name tree is authoritative. BipedReferences may
++        std::size_t selected=0;
++        for (std::size_t i=1;i<candidates.size();++i) if (candidates[i].count&&
++            (candidates[i].animation_branch>candidates[selected].animation_branch||
++             (candidates[i].animation_branch==candidates[selected].animation_branch&&
++              candidates[i].count>candidates[selected].count))) selected=i;
++        auto& candidate=candidates[selected];
++        const bool any=candidate.count>0;
++        std::array<Joint,kBoneCount> joints{};
++        if (any) {
++            auto& map=candidate.map;map.mesh=mesh;map.root=root;map.children=root_children;map.child_count=root_count;
++            for (auto i:candidate.ancestry) map.ancestry.push_back(std::move(tree[i]));
++            bone_maps[pawn]=std::move(map);
++            // Do not publish the positions gathered during discovery: that
++            // walk can span multiple game updates. Take one batched pose.
++            if (!NativePositions(read,bone_maps[pawn].nodes,joints)) return false;
++        }
++        // The verified name tree is authoritative. BipedReferences may
+         // be stale or null during model replacement; never retain a stale
+         // cached limb in preference to its current named Transform.
+         for(std::size_t i=0;i<kBoneCount;++i)
+@@ -177,7 +359,7 @@
+         std::uint64_t camera=0;
+         if(!Read(read,camera_class,Static::WorldCamera,camera)) return false;
+         if(!camera&&!Read(read,camera_class,Static::VRMainCamera,camera)) return false;
+-        return ReadCameraMatricesWithPose(read,camera,view_projection,horizontal_fov);
++        return ReadCameraRenderMatrices(read,camera,view_projection,horizontal_fov);
+     }
+     bool Scene(Frame& frame){
+         using namespace live_offsets;
+@@ -196,7 +378,7 @@
+            !Read(read,local,Field::LocalPlayerCamp,camp)||camp<=0||camp>6)return false;
+         if(!Read(read,cs,Static::WorldCamera,camera))return false;
+         if(!camera&&!Read(read,cs,Static::VRMainCamera,camera))return false;
+-        if(!ReadCameraMatricesWithPose(read,camera,frame.view_projection,frame.horizontal_fov))return false;
++        if(!ReadCameraRenderMatrices(read,camera,frame.view_projection,frame.horizontal_fov))return false;
+         std::uint64_t local_transform=0;Vec3 local_position{};
+         const bool have_local_position=Read(read,localpawn,0x18,local_transform)&&
+             ReadTransformPosition(read,local_transform,local_position);
+@@ -221,6 +403,8 @@
+         }
+         std::uint64_t check=0;std::int32_t check_count=0;
+         if(!Read(read,list,List::Items,check)||check!=items||!Read(read,list,List::Size,check_count)||check_count!=count){frame={};return false;}
++        for (auto it=bone_maps.begin();it!=bone_maps.end();)
++            if (std::find(pawns.begin(),pawns.end(),it->first)==pawns.end()) it=bone_maps.erase(it); else ++it;
+         return true;
+     }
+ };
+@@ -288,6 +472,42 @@
+ bool ReadCameraMatricesWithPose(const MemoryRead& read,std::uint64_t managed,Matrix4& out,float& fov){
+     return ReadCameraMatricesInternal(read,managed,out,fov,true);
+ }
++bool ReadCameraRenderMatrices(const MemoryRead& read,std::uint64_t managed,Matrix4& out,float& fov) {
++    out={}; fov=0;
++    std::uint64_t native=0;
++    if (!Read(read,managed,unity_offsets::ManagedNative,native)||!Ptr(native)) return false;
++    std::array<float,32> matrices{},again{};
++    for (int attempt=0;attempt<3;++attempt) {
++        if (!Read(read,native,unity_offsets::Camera::View,matrices)||
++            !Read(read,native,unity_offsets::Camera::View,again)) return false;
++        if (std::memcmp(matrices.data(),again.data(),sizeof(matrices))) continue;
++        std::uint64_t again_native=0;
++        if (!Read(read,managed,unity_offsets::ManagedNative,again_native)||again_native!=native) return false;
++        if (!std::all_of(matrices.begin(),matrices.end(),[](float v){return std::isfinite(v);})||
++            std::abs(matrices[16])<0.0001f||std::abs(matrices[21])<0.0001f||
++            std::abs(matrices[3])>0.001f||std::abs(matrices[7])>0.001f||
++            std::abs(matrices[11])>0.001f||std::abs(matrices[15]-1)>0.001f) return false;
++        // A partial engine matrix write can contain finite values; require
++        // the known unit-scale camera basis to remain orthonormal as well.
++        for (int row=0;row<3;++row) for (int col=row;col<3;++col) {
++            float dot=0;
++            for (int k=0;k<3;++k) dot+=matrices[k*4+row]*matrices[k*4+col];
++            if (std::abs(dot-(row==col?1.0f:0.0f))>0.03f) return false;
++        }
++        Matrix4 result;
++        for (int row=0;row<4;++row) for (int col=0;col<4;++col) {
++            float value=0;
++            for (int k=0;k<4;++k) value+=matrices[16+k*4+row]*matrices[col*4+k];
++            if (!std::isfinite(value)) return false;
++            result.v[row*4+col]=value;
++        }
++        const float angle=2*std::atan(1/std::abs(matrices[16]))*57.2957795f;
++        if (!std::isfinite(angle)||angle<=0||angle>=180) return false;
++        out=result; fov=angle;
++        return true;
++    }
++    return false;
++}
+ SceneProvider MakeLiveProvider(MemoryRead read,std::uint64_t base){
+     auto state=std::make_shared<State>();state->read=std::move(read);state->base=base;
+     SceneProvider p;
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -185,11 +185,16 @@
+ // transient /proc/PID/mem read cannot turn the overlay into a 10 FPS layer.
+ class LiveSampler {
+ public:
+-    void start(cfm::GameReader& reader, float width, float height) {
++    struct Stats {
++        std::uint64_t attempts=0,successes=0;
++        double total_ms=0,last_ms=0;
++    };
++    void start(cfm::GameReader& reader, float width, float height,int frame_rate) {
+         reader_ = &reader;
+         width_.store(width, std::memory_order_relaxed);
+         height_.store(height, std::memory_order_relaxed);
+         stop_.store(false, std::memory_order_release);
++        period_=std::chrono::nanoseconds(1000000000LL/frame_rate);
+         worker_ = std::thread([this] { run(); });
+     }
+ 
+@@ -198,8 +203,9 @@
+         height_.store(height, std::memory_order_relaxed);
+     }
+ 
+-    bool snapshot(cfm::Frame& frame, std::string& error) const {
++    bool snapshot(cfm::Frame& frame, std::string& error,Stats& stats) const {
+         std::lock_guard<std::mutex> lock(mutex_);
++        stats=stats_;
+         if (!have_frame_) {
+             frame = {};
+             error = error_;
+@@ -224,15 +230,22 @@
+         // leaving a small scheduling gap for the game and input dispatcher.
+         // The renderer remains independent and can present at the display
+         // rate even when a complete hierarchy walk takes longer.
++        auto next_sample=std::chrono::steady_clock::now();
+         while (!stop_.load(std::memory_order_acquire)) {
+             cfm::Frame next;
++            const auto begin=std::chrono::steady_clock::now();
+             const auto timestamp = Now();
+             const bool ok = reader_ && reader_->read(
+                 next, width_.load(std::memory_order_relaxed),
+                 height_.load(std::memory_order_relaxed), timestamp);
+             {
+                 std::lock_guard<std::mutex> lock(mutex_);
++                ++stats_.attempts;
++                stats_.last_ms=std::chrono::duration<double,std::milli>(
++                    std::chrono::steady_clock::now()-begin).count();
++                stats_.total_ms+=stats_.last_ms;
+                 if (ok) {
++                    ++stats_.successes;
+                     latest_ = std::move(next);
+                     have_frame_ = true;
+                     error_.clear();
+@@ -240,7 +253,10 @@
+                     error_ = reader_->error();
+                 }
+             }
+-            std::this_thread::sleep_for(std::chrono::milliseconds(2));
++            next_sample+=period_;
++            const auto end=std::chrono::steady_clock::now();
++            if (end<next_sample) std::this_thread::sleep_until(next_sample);
++            else next_sample=end;
+         }
+     }
+ 
+@@ -251,6 +267,8 @@
+     std::thread worker_;
+     mutable std::mutex mutex_;
+     cfm::Frame latest_;
++    Stats stats_;
++    std::chrono::nanoseconds period_{};
+     std::string error_;
+     bool have_frame_ = false;
+ };
+@@ -264,6 +282,7 @@
+     cfm::RtHookDriver driver;
+     ProcReader proc;
+     std::unique_ptr<cfm::GameReader> reader;
++    cfm::CameraResolver camera;
+     std::unique_ptr<cfm::AimController> control;
+     const char* label=options.mode==Options::Mode::Demo?"DEMO / SYNTHETIC / NO GYRO":
+         options.mode==Options::Mode::Inspect?"LIVE MEMORY / READ ONLY / NO GYRO":"RT-HOOK / LIVE";
+@@ -282,6 +301,9 @@
+         }
+         if (!base) { std::cerr<<"Module base unavailable\n"; return 2; }
+         reader=std::make_unique<cfm::GameReader>(memory,cfm::MakeLiveProvider(memory,base));
++        // Each thread owns its provider state. In particular, the renderer
++        // never writes GameReader::error_ while the worker reads that string.
++        camera=cfm::MakeLiveProvider(memory,base).camera;
+         std::cout<<"pid="<<options.pid<<" module=0x"<<std::hex<<base<<std::dec<<'\n';
+     }
+     IMGUI_CHECKVERSION(); ImGui::CreateContext();
+@@ -294,8 +316,11 @@
+     }
+     std::cout<<label<<" surface="<<graphics.width<<'x'<<graphics.height<<" rotation="<<graphics.rotation<<'\n'<<std::flush;
+     LiveSampler sampler;
+-    if (reader) sampler.start(*reader, static_cast<float>(graphics.width), static_cast<float>(graphics.height));
+-    cfm::DrawingFilter drawing_filter;
++    if (reader) sampler.start(*reader, static_cast<float>(graphics.width), static_cast<float>(graphics.height),options.frame_rate);
++    LiveSampler::Stats sample_stats{},last_sample_stats{};
++    cfm::Matrix4 last_camera{};
++    float last_fov=0;
++    std::uint64_t last_camera_ms=0,camera_successes=0,camera_changes=0;
+     const auto start=Now(); auto last=start; auto last_log=start;
+     const auto frame_period=std::chrono::nanoseconds(1000000000LL/options.frame_rate);
+     auto next_frame=std::chrono::steady_clock::now();
+@@ -303,27 +328,39 @@
+     while (running && (!options.seconds || Now()-start<options.seconds*1000)) {
+         if (!graphics.refresh()) { result=3; break; }
+         if (reader) sampler.resize(static_cast<float>(graphics.width), static_cast<float>(graphics.height));
+-        const auto now=Now();
++        auto now=Now();
+         io.DisplaySize=ImVec2(static_cast<float>(graphics.width),static_cast<float>(graphics.height));
+         io.DeltaTime=static_cast<float>(std::max<std::uint64_t>(1,now-last))*0.001f; last=now;
+         ImGui_ImplOpenGL3_NewFrame(); ImGui::NewFrame();
+         cfm::Frame frame;
+         std::string state;
+         if (options.mode==Options::Mode::Demo) frame=cfm::DemoFrame(io.DisplaySize.x,io.DisplaySize.y,now);
+-        else if (!sampler.snapshot(frame,state)) frame={};
++        else if (!sampler.snapshot(frame,state,sample_stats)) frame={};
+ 
+         // Camera motion is much more frequent than a full actor/bone walk.
+         // Refresh just the projection on the UI thread so a swipe does not
+         // leave the last sample's boxes trailing behind the game view.  The
+         // actor timestamp is preserved; AimController still enforces its
+         // strict 150 ms target age independently of this visual refresh.
+-        if (reader && frame.valid)
+-            reader->refresh_camera(frame,static_cast<float>(graphics.width),
+-                                   static_cast<float>(graphics.height),now);
++        if (camera) {
++            cfm::Matrix4 current; float fov=0;
++            if (camera(current,fov)) {
++                ++camera_successes;
++                if (current.v!=last_camera.v) ++camera_changes;
++                last_camera=current; last_fov=fov; last_camera_ms=Now();
++            }
++            now=Now();
++            // Never jump back to the sampler's older camera after a failed
++            // read. Keep only a bounded copy of the most recent camera.
++            if (last_camera_ms && now-last_camera_ms<=50) {
++                frame.view_projection=last_camera; frame.horizontal_fov=last_fov;
++                frame.width=io.DisplaySize.x; frame.height=io.DisplaySize.y;
++            } else frame.valid=false;
++        }
+ 
+         // A failed sample is retained briefly by LiveSampler to avoid a
+         // one-frame blink.  Do not draw an indefinitely stale actor snapshot.
+-        constexpr std::uint64_t kDrawFrameAgeMs = 400;
++        constexpr std::uint64_t kDrawFrameAgeMs = 100;
+         if (frame.valid && (now<frame.timestamp_ms ||
+                             now-frame.timestamp_ms>kDrawFrameAgeMs))
+             frame.valid=false;
+@@ -333,23 +370,26 @@
+             state=driver.error(); options.aim.enabled=false;
+             std::cerr<<"Gyro stopped: "<<state<<'\n';
+         }
+-        const auto drawing=cfm::BuildDrawing(frame,options.draw,&drawing_filter);
++        const auto drawing=cfm::BuildDrawing(frame,options.draw);
+         auto* canvas=ImGui::GetBackgroundDrawList();
+         canvas->PushClipRect(ImVec2(0,0),io.DisplaySize,true);
+         for (const auto& s:drawing.top_lines) canvas->AddLine({s.from.x,s.from.y},{s.to.x,s.to.y},IM_COL32(255,195,75,220),2);
+-        for (const auto& b:drawing.boxes) canvas->AddRect({b.min.x,b.min.y},{b.max.x,b.max.y},IM_COL32(100,230,170,255),0.0f,2.0f,ImDrawFlags_None);
++        for (const auto& b:drawing.boxes) canvas->AddRect({b.min.x,b.min.y},{b.max.x,b.max.y},IM_COL32(100,230,170,255),0.0f,ImDrawFlags_None,2.0f);
+         for (const auto& s:drawing.skeleton) canvas->AddLine({s.from.x,s.from.y},{s.to.x,s.to.y},IM_COL32(255,255,255,255),2.5f);
+         for (const auto& marker:drawing.head_markers) {
+-            canvas->AddCircleFilled({marker.center.x,marker.center.y},
+-                                    marker.radius,IM_COL32(255,255,255,55),20);
+             canvas->AddCircle({marker.center.x,marker.center.y},
+                               marker.radius,IM_COL32(255,255,255,255),20,2.5f);
+         }
+-        // The only overlay status element is the enemy count at the top
+-        // centre.  It is derived from the boxes actually emitted this frame,
+-        // so disabled/invalid or off-screen actors never inflate the number.
++        // Count the current scene roster, independently of projection and
++        // drawing switches. Turning away must not hide living enemies from
++        // the top-centre counter. Expired scene data cannot retain a count.
++        const bool roster_fresh=frame.timestamp_ms && now>=frame.timestamp_ms &&
++            now-frame.timestamp_ms<=kDrawFrameAgeMs;
++        const auto enemy_count=roster_fresh?static_cast<std::size_t>(std::count_if(
++            frame.actors.begin(),frame.actors.end(),
++            [](const cfm::Actor& actor){return actor.alive&&actor.enemy;})):0;
+         char enemy_text[16]{};
+-        std::snprintf(enemy_text,sizeof(enemy_text),"%zu",drawing.boxes.size());
++        std::snprintf(enemy_text,sizeof(enemy_text),"%zu",enemy_count);
+         constexpr float enemy_font_size=52.0f;
+         ImFont* font=ImGui::GetFont();
+         const ImVec2 text_size=font->CalcTextSizeA(enemy_font_size,FLT_MAX,0.0f,enemy_text);
+@@ -372,9 +412,17 @@
+             std::cout<<"fps="<<fps<<" actors="<<frame.actors.size()
+                      <<" bones="<<drawing.skeleton.size()
+                      <<" boxes="<<drawing.boxes.size()
+-                     <<" valid="<<frame.valid;
++                     <<" enemies="<<enemy_count
++                     <<" valid="<<frame.valid
++                     <<" sample_hz="<<(sample_stats.successes-last_sample_stats.successes)*1000.0/elapsed
++                     <<" sample_ms="<<(sample_stats.total_ms-last_sample_stats.total_ms)/
++                         std::max<std::uint64_t>(1,sample_stats.attempts-last_sample_stats.attempts)
++                     <<" sample_age_ms="<<(frame.timestamp_ms&&now>=frame.timestamp_ms?now-frame.timestamp_ms:0)
++                     <<" camera_ok="<<camera_successes
++                     <<" camera_changes="<<camera_changes;
+             if (!state.empty()) std::cout<<" error="<<state;
+             std::cout<<'\n'<<std::flush; last_log=now; last_log_frame=frame_count;
++            last_sample_stats=sample_stats; camera_successes=camera_changes=0;
+         }
+         next_frame+=frame_period;
+         const auto now_clock=std::chrono::steady_clock::now();
+--- a/src/reader.cpp
++++ b/src/reader.cpp
+@@ -3,6 +3,7 @@
+ #include <cmath>
+ #include <limits>
+ #include <utility>
++#include <unordered_set>
+ 
+ namespace cfm {
+ namespace {
+@@ -83,39 +84,38 @@
+     }
+     if (!provider_.scene(frame)) { frame={}; error_="Scene snapshot failed"; return false; }
+     if (frame.actors.size()>256) { frame={}; error_="Actor count exceeds 256"; return false; }
++    std::unordered_set<std::uint64_t> active;
+     for (auto& actor:frame.actors) {
+         std::uint8_t alive=0;
+         if (!Read(memory_,actor.id,sdk::Pawn::m_IsAlive,alive) || alive!=1) { actor.alive=false; continue; }
+         actor.alive=true;
+-        const auto previous = last_actors_.find(actor.id);
+-        ResolveActorBones(memory_,provider_.position,provider_.chest,actor.id,actor);
++        if (!actor.enemy) continue;
++        active.insert(actor.id);
++        // Resolve the current named model first. Avoid rereading the managed
++        // Biped cache when the verified semantic pose is already complete.
+         if (provider_.semantic_bones) provider_.semantic_bones(actor.id,actor);
+-
+-        // A scene read can race a Unity model/LOD swap.  Keep a previously
+-        // verified joint only for the same live actor and only when this
+-        // sample failed to refresh that particular joint.  This removes
+-        // one-frame holes without freezing a whole actor or inventing new
+-        // coordinates.
+-        if (previous != last_actors_.end() && previous->second.alive) {
+-            std::size_t current_count=0,previous_count=0;
+-            for (std::size_t i=0; i<kBoneCount; ++i) {
+-                if (actor.joints[i].valid) ++current_count;
+-                if (previous->second.joints[i].valid) ++previous_count;
+-            }
+-            // A torn hierarchy read often removes an entire model or half
+-            // of its limbs for one sample.  Mixing that partial pose with a
+-            // previous pose is visibly worse than holding the last complete
+-            // pose, so restore the complete snapshot when the loss is large.
+-            if (previous_count>=8 &&
+-                (current_count<8 || current_count*4<previous_count*3))
+-                actor.joints=previous->second.joints;
+-            else
+-                for (std::size_t i=0; i<kBoneCount; ++i)
+-                    if (!actor.joints[i].valid && previous->second.joints[i].valid)
+-                        actor.joints[i] = previous->second.joints[i];
++        bool complete=true;
++        for (const auto& joint:actor.joints) complete=complete&&joint.valid;
++        if (!complete) {
++            Actor managed;
++            ResolveActorBones(memory_,provider_.position,provider_.chest,actor.id,managed);
++            for (std::size_t i=0;i<kBoneCount;++i)
++                if (!actor.joints[i].valid) actor.joints[i]=managed.joints[i];
+         }
+-        last_actors_[actor.id] = actor;
++        auto& cached=last_actors_[actor.id];
++        for (std::size_t i=0;i<kBoneCount;++i) {
++            if (actor.joints[i].valid) {
++                cached.joints[i]=actor.joints[i]; cached.sampled_ms[i]=timestamp;
++            } else if (cached.joints[i].valid && timestamp>=cached.sampled_ms[i] &&
++                       timestamp-cached.sampled_ms[i]<=50) {
++                actor.joints[i]=cached.joints[i];
++                // A fallback never renews its original sample time. Keep
++                // world coordinates so a new camera still reprojects it.
++            } else cached.joints[i]={};
++        }
+     }
++    for (auto it=last_actors_.begin();it!=last_actors_.end();)
++        if (!active.count(it->first)) it=last_actors_.erase(it); else ++it;
+     frame.width=width; frame.height=height; frame.timestamp_ms=timestamp; frame.valid=true;
+     error_.clear(); return true;
+ }
+--- a/include/cfm/core.hpp
++++ b/include/cfm/core.hpp
+@@ -4,7 +4,6 @@
+ #include <cstdint>
+ #include <functional>
+ #include <optional>
+-#include <unordered_map>
+ #include <vector>
+ 
+ namespace cfm {
+@@ -44,6 +43,9 @@
+     Vec2 center{};
+     // Radius is derived from the projected head-to-neck size, not from the
+     // display resolution.  Far-away actors therefore get a smaller marker.
++    // The centre is offset beyond the head joint, away from the neck, to
++    // keep the skeleton stroke outside the displayed head ring.
++    // The hollow white ring is enlarged by 25%, independently of the body.
+     float radius = 0;
+ };
+ struct Drawing {
+@@ -54,18 +56,6 @@
+     std::vector<HeadMarker> head_markers;
+ };
+ struct DrawConfig { bool skeleton = true, boxes = true, top_lines = true; };
+-// Temporal screen-space filter used by the renderer.  The filter is
+-// deliberately outside Frame so the reader remains a raw, replayable memory
+-// snapshot while drawing can suppress sub-pixel transform jitter.
+-struct DrawingFilter {
+-    struct Track {
+-        std::array<Vec2, kBoneCount> points{};
+-        std::array<bool, kBoneCount> valid{};
+-        std::uint64_t timestamp_ms = 0;
+-    };
+-    std::unordered_map<std::uint64_t, Track> tracks;
+-    void clear() { tracks.clear(); }
+-};
+ enum class AimPart { Head, Chest };
+ struct AimConfig {
+     bool enabled = false;
+@@ -79,7 +69,6 @@
+ std::optional<Vec2> Project(const Matrix4&, Vec3, float width, float height);
+ bool ClipSegment(Segment&, float width, float height);
+ Drawing BuildDrawing(const Frame&, const DrawConfig&);
+-Drawing BuildDrawing(const Frame&, const DrawConfig&, DrawingFilter*);
+ std::optional<Target> SelectTarget(const Frame&, const AimConfig&);
+ Frame DemoFrame(float width, float height, std::uint64_t now_ms);
+ 
+--- a/include/cfm/live_reader.hpp
++++ b/include/cfm/live_reader.hpp
+@@ -7,5 +7,10 @@
+                         Matrix4& view_projection,float& horizontal_fov);
+ bool ReadCameraMatricesWithPose(const MemoryRead&,std::uint64_t managed_camera,
+                                 Matrix4& view_projection,float& horizontal_fov);
++// Copy the last stable rendered view/projection pair. A dirty flag marks a
++// pending engine update, not a reason to replace it with a newer Transform
++// pose that the game has not rendered yet. No pose fallback is used here.
++bool ReadCameraRenderMatrices(const MemoryRead&,std::uint64_t managed_camera,
++                              Matrix4& view_projection,float& horizontal_fov);
+ SceneProvider MakeLiveProvider(MemoryRead,std::uint64_t il2cpp_module_base);
+ }
+--- a/include/cfm/reader.hpp
++++ b/include/cfm/reader.hpp
+@@ -43,7 +43,11 @@
+ private:
+     MemoryRead memory_;
+     SceneProvider provider_;
+-    std::unordered_map<std::uint64_t,Actor> last_actors_;
++    struct CachedActor {
++        std::array<Joint,kBoneCount> joints{};
++        std::array<std::uint64_t,kBoneCount> sampled_ms{};
++    };
++    std::unordered_map<std::uint64_t,CachedActor> last_actors_;
+     std::string error_;
+ };
+ } // namespace cfm
+--- a/tests/core_tests.cpp
++++ b/tests/core_tests.cpp
+@@ -24,11 +24,24 @@
+     Segment line{{-100,100},{1100,100}};
+     Check(ClipSegment(line,1000,600) && Near(line.from.x,0) && Near(line.to.x,1000),"clip horizontal");
+     const auto drawing=BuildDrawing(frame,{});
+-    Check(drawing.skeleton.size()==34 && drawing.boxes.size()==2 && drawing.top_lines.size()==2 &&
++    Check(drawing.skeleton.size()==32 && drawing.boxes.size()==2 && drawing.top_lines.size()==2 &&
+           drawing.head_markers.size()==2,"full drawing with shoulders/head markers");
+     Check(Near(drawing.top_lines[0].from.x,500) && Near(drawing.top_lines[0].from.y,0),"top line origin");
++    // A small camera move must be applied in full, including when the actor
++    // sample has not advanced. Screen-space damping used to trail this move.
++    auto shifted=frame; shifted.view_projection.v[3]=0.01f;
++    const auto shifted_drawing=BuildDrawing(shifted,{});
++    Check(Near(shifted_drawing.boxes[0].min.x-drawing.boxes[0].min.x,5),"camera move has no box lag");
++    Check(Near(shifted_drawing.head_markers[0].center.x-drawing.head_markers[0].center.x,5),"camera move has no head lag");
++    shifted.view_projection.v[15]=-1;
++    const auto hidden=BuildDrawing(shifted,{});
++    Check(hidden.skeleton.empty()&&hidden.boxes.empty()&&hidden.head_markers.empty(),"no retained screen points behind camera");
++    auto farther=frame; farther.view_projection.v[15]=2;
++    const auto smaller=BuildDrawing(farther,{});
++    farther.view_projection.v[15]=4;
++    Check(BuildDrawing(farther,{}).head_markers[0].radius<smaller.head_markers[0].radius,"head shrinks with projected scale");
+     frame.actors[0].joints[static_cast<std::size_t>(Bone::Chest)].valid=false;
+-    Check(BuildDrawing(frame,{}).skeleton.size()==32,"missing chest skips torso edges only");
++    Check(BuildDrawing(frame,{}).skeleton.size()==30,"missing chest skips torso edges only");
+     AimConfig aim; aim.enabled=true;
+     Check(SelectTarget(frame,aim)->id==1,"head selection");
+     aim.part=AimPart::Chest;
+@@ -70,5 +83,32 @@
+     Check(!actor.joints[static_cast<std::size_t>(Bone::Chest)].valid,"unknown chest stays invalid");
+     GameReader reader(read,{});
+     Check(!reader.read(frame,1000,600,200) && !frame.valid,"unverified scene fails closed");
++    bool have_pose=true,alive=true;
++    SceneProvider provider;
++    provider.scene=[&](Frame& f) {
++        f=DemoFrame(1000,600,0); f.actors.resize(1);
++        f.actors[0].id=pawn; f.actors[0].joints={}; return true;
++    };
++    provider.position=[](std::uint64_t,Vec3&) { return false; };
++    provider.semantic_bones=[&](std::uint64_t,Actor& a) {
++        if (!have_pose) return false;
++        a.joints=DemoFrame(1000,600,0).actors[0].joints; return true;
++    };
++    MemoryRead alive_read=[&](std::uint64_t address,void* out,std::size_t size) {
++        if (address!=pawn+sdk::Pawn::m_IsAlive||size!=1) return false;
++        *static_cast<std::uint8_t*>(out)=alive?1:0; return true;
++    };
++    GameReader bounded(alive_read,provider);
++    Check(bounded.read(frame,1000,600,100)&&frame.actors[0].joints[0].valid,"read fresh pose");
++    have_pose=false;
++    for (std::uint64_t t:{110,130,149})
++        Check(bounded.read(frame,1000,600,t)&&frame.actors[0].joints[0].valid,"bounded world pose fallback");
++    Check(bounded.read(frame,1000,600,151)&&!frame.actors[0].joints[0].valid,"fallback cannot renew itself");
++    have_pose=true;
++    Check(bounded.read(frame,1000,600,200),"new pose after expiry");
++    alive=false;
++    Check(bounded.read(frame,1000,600,201)&&!frame.actors[0].alive,"death removes cache");
++    alive=true;have_pose=false;
++    Check(bounded.read(frame,1000,600,202)&&!frame.actors[0].joints[0].valid,"respawn cannot reuse dead pose");
+     std::cout<<"core_tests: all checks passed\n";
+ }
+--- a/tests/live_reader_tests.cpp
++++ b/tests/live_reader_tests.cpp
+@@ -64,6 +64,27 @@
+         return ok;
+     };
+     assert(!ReadCameraMatrices(camera_changed,managed,vp,fov));
++    // A pending engine refresh must not alternate between cached view and
++    // a newer pose. The last stable rendered pair remains readable.
++    flags[0]=flags[1]=flags[5]=flags[6]=1; Put(native+0x520,flags);
++    assert(ReadCameraRenderMatrices(Read,managed,vp,fov));
++    Near(vp.v[3],-6);Near(vp.v[7],-12);Near(vp.v[15],5);
++    auto updated=matrices;updated[12]=-4;
++    bool updated_once=false;
++    MemoryRead update_once=[&](std::uint64_t address,void* output,std::size_t size) {
++        const bool ok=Read(address,output,size);
++        if (address==native+0x48&&!updated_once) { Put(native+0x48,updated);updated_once=true; }
++        return ok;
++    };
++    assert(ReadCameraRenderMatrices(update_once,managed,vp,fov));Near(vp.v[3],-8);
++    bool toggle=false;
++    MemoryRead continually_torn=[&](std::uint64_t address,void* output,std::size_t size) {
++        const bool ok=Read(address,output,size);
++        if (address==native+0x48) { Put(native+0x48,toggle?updated:matrices);toggle=!toggle; }
++        return ok;
++    };
++    assert(!ReadCameraRenderMatrices(continually_torn,managed,vp,fov));
++    Put(native+0x48,matrices);
+     // Dirty automatic view uses only an independently verified unit-scale pose.
+     const std::uint64_t gameobject=0x60000,entries=0x70000,camera_transform=0x80000;
+     Put(native+0x38,gameobject);Put(gameobject+0x38,entries);Put(gameobject+0x48,std::uint64_t{1});
+@@ -116,7 +137,50 @@
+     // A unique current name-tree transform replaces a stale cached value.
+     actor.joints[head_index]={{9,9,9},true};
+     assert(provider.semantic_bones(pawn,actor));Near(actor.joints[head_index].world.x,5);
++    // Cached names still fetch new TRS data; they never cache world positions.
++    Put(trs,std::array<float,10>{8,6,7,0,0,0,1,1,1,1});
++    assert(provider.semantic_bones(pawn,actor));Near(actor.joints[head_index].world.x,8);
++    bool trs_changed=false;
++    MemoryRead changed_trs=[&](std::uint64_t address,void* output,std::size_t size) {
++        const bool ok=Read(address,output,size);
++        if (address==trs&&!trs_changed) {
++            Put(trs,std::array<float,10>{12,6,7,0,0,0,1,1,1,1});trs_changed=true;
++        }
++        return ok;
++    };
++    auto pose_provider=MakeLiveProvider(changed_trs,module);
++    assert(pose_provider.semantic_bones(pawn,actor));Near(actor.joints[head_index].world.x,12);
+     Put(bone+0x78,std::uint64_t{0x154000});Put(0x154000,bone);Put(bone+0x88,std::int32_t{1});
+     Actor cyclic;assert(!provider.semantic_bones(pawn,cyclic));assert(!cyclic.joints[head_index].valid);
++    // A training robot has duplicate names in a static mannequin and an
++    // animated b_Root branch. Child ordering must not select the static pose.
++    Put(bone+0x88,std::int32_t{0});
++    const std::uint64_t robot=0x160000,robot_object=0x161000,robot_children=0x162000;
++    const std::uint64_t rig=0x163000,rig_object=0x164000,rig_children=0x165000;
++    const std::uint64_t moving_head=0x166000,moving_object=0x167000,replacement=0x168000,replacement_object=0x169000;
++    auto named=[&](std::uint64_t node,std::uint64_t object,std::uint64_t text,const char* name) {
++        Put(node+0x38,object);Put(object+0x68,text);Put(node+0x88,std::int32_t{0});
++        for (std::size_t i=0;i<=std::strlen(name);++i) Put(text+i,name[i]);
++    };
++    named(robot,robot_object,0x16a003,"Robot");named(rig,rig_object,0x16b003,"b_Root");
++    named(moving_head,moving_object,0x16c003,"b_Head");named(replacement,replacement_object,0x16d003,"b_Head");
++    Put(mesh+0x10,robot);Put(robot+0x78,robot_children);Put(robot+0x88,std::int32_t{2});
++    Put(robot_children,rig);Put(robot_children+8,bone); // Static copy visited first.
++    Put(rig+0x78,rig_children);Put(rig+0x88,std::int32_t{1});Put(rig_children,moving_head);
++    Put(moving_head+0x40,data);Put(moving_head+0x48,std::uint32_t{1});
++    Put(replacement+0x40,data);Put(replacement+0x48,std::uint32_t{2});
++    Put(parents+4,std::int32_t{-1});Put(parents+8,std::int32_t{-1});
++    Put(trs+40,std::array<float,10>{21,6,7,0,0,0,1,1,1,1});
++    Put(trs+80,std::array<float,10>{35,6,7,0,0,0,1,1,1,1});
++    auto robot_provider=MakeLiveProvider(Read,module);Actor robot_actor;
++    assert(robot_provider.semantic_bones(pawn,robot_actor));Near(robot_actor.joints[head_index].world.x,21);
++    Put(trs+40,std::array<float,10>{24,6,7,0,0,0,1,1,1,1});
++    assert(robot_provider.semantic_bones(pawn,robot_actor));Near(robot_actor.joints[head_index].world.x,24);
++    // Swapping content of a child allocation invalidates cached paths even
++    // when all old native nodes, the allocation and its count are unchanged.
++    Put(rig_children,replacement);
++    assert(robot_provider.semantic_bones(pawn,robot_actor));Near(robot_actor.joints[head_index].world.x,35);
++    Put(robot_children,bone);Put(robot_children+8,rig); // Reverse traversal order.
++    assert(robot_provider.semantic_bones(pawn,robot_actor));Near(robot_actor.joints[head_index].world.x,35);
+     return 0;
+ }

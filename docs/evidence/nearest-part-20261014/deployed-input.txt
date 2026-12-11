@@ -1,0 +1,2 @@
+Captured 2026-10-14T03:44:28+08:00
+      1: name=[BBQ] CFM Native Overlay#614#615, id=615, displayId=0, inputConfig=NO_INPUT_CHANNEL | TRUSTED_OVERLAY, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=8918, ownerUid=0, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED

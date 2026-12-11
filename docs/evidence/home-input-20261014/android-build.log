@@ -1,0 +1,13 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/android-arm64
+[1/3] Building CXX object CMakeFiles/cfm_ui.dir/src/ui.cpp.o
+[2/3] Linking CXX static library libcfm_ui.a
+[3/3] Linking CXX executable cfm_overlay
+
+Built native ARM64 executables:
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/android-arm64/cfm_overlay
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/android-arm64/driver_probe
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/android-arm64/reader_benchmark
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/android-arm64/cover_probe
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/android-arm64/auth_probe

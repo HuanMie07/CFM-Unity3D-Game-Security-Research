@@ -1,0 +1,9 @@
+case=held_sniper_prepare source=fire-semantics-types-live.log
+ms=220 pawn=6d0929b000 weapon=6af5560000 inventory_type=1 button_fire=1 button_left=1 secondary=0 attachment_sight=0 sniper_zoom=1 ads_zoom=255 weapon_fire=0 pending=1 shots=0 fire_method=1 fire_mode=0 begin_fire=5094.151367 stop_fire=5095.957520 sniper_mode=0 fov=75.655 base_fov=56.000
+ms=225 pawn=6d0929b000 weapon=6af5560000 inventory_type=1 button_fire=1 button_left=1 secondary=0 attachment_sight=0 sniper_zoom=1 ads_zoom=255 weapon_fire=0 pending=1 shots=0 fire_method=1 fire_mode=0 begin_fire=5094.151367 stop_fire=5095.957520 sniper_mode=0 fov=70.423 base_fov=56.000
+case=melee_action source=fire-semantics-types-live.log
+ms=15205 pawn=6d0929b000 weapon=6b9c7fb000 inventory_type=3 button_fire=1 button_left=1 secondary=0 attachment_sight=0 sniper_zoom=255 ads_zoom=255 weapon_fire=1 pending=1 shots=1 fire_method=1 fire_mode=0 begin_fire=5111.216309 stop_fire=5111.113281 sniper_mode=-1 fov=80.707 base_fov=-1.000
+ms=15305 pawn=6d0929b000 weapon=6b9c7fb000 inventory_type=3 button_fire=0 button_left=0 secondary=0 attachment_sight=0 sniper_zoom=255 ads_zoom=255 weapon_fire=1 pending=0 shots=1 fire_method=0 fire_mode=0 begin_fire=5111.216309 stop_fire=5111.318848 sniper_mode=-1 fov=80.707 base_fov=-1.000
+case=gun_fire source=fire-semantics-shot-live.log
+ms=3615 pawn=6d0929b000 weapon=6af5560000 inventory_type=1 button_fire=0 button_left=0 secondary=0 attachment_sight=0 sniper_zoom=1 ads_zoom=255 weapon_fire=1 pending=0 lifetime_shots=553 shots=0 fire_method=1 fire_mode=0 begin_fire=5530.702148 stop_fire=5530.702148 sniper_mode=0 fov=29.943 base_fov=56.000
+ms=4840 pawn=6d0929b000 weapon=6af5560000 inventory_type=1 button_fire=0 button_left=0 secondary=0 attachment_sight=0 sniper_zoom=1 ads_zoom=255 weapon_fire=1 pending=0 lifetime_shots=554 shots=0 fire_method=1 fire_mode=0 begin_fire=5531.927734 stop_fire=5531.927734 sniper_mode=0 fov=52.490 base_fov=56.000

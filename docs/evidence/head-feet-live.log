@@ -1,0 +1,7 @@
+actor=0 joints=20 left_toe=1 right_toe=1 left_foot_m=0.099219 right_foot_m=0.099219 lines=0 head_alignment_px=-1.000000
+actor=1 joints=20 left_toe=1 right_toe=1 left_foot_m=0.099219 right_foot_m=0.099219 lines=18 head_alignment_px=0.000000
+actor=2 joints=20 left_toe=1 right_toe=1 left_foot_m=0.099218 right_foot_m=0.099218 lines=0 head_alignment_px=-1.000000
+actor=3 joints=20 left_toe=1 right_toe=1 left_foot_m=0.099219 right_foot_m=0.099218 lines=18 head_alignment_px=0.000000
+actor=4 joints=20 left_toe=1 right_toe=1 left_foot_m=0.099218 right_foot_m=0.099219 lines=18 head_alignment_px=0.000000
+actor=5 joints=20 left_toe=1 right_toe=1 left_foot_m=0.099219 right_foot_m=0.099218 lines=18 head_alignment_px=0.000000
+samples=122 valid=122 actor_samples=732 both_feet=732 aligned_head_samples=488 max_head_alignment_px=0.000000 foot_length_m=0.099218..0.099220 latest_lines=72

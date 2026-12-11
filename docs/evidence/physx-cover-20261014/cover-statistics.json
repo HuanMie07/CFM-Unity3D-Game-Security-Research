@@ -1,0 +1,231 @@
+{
+  "source": "run-cover-live.log",
+  "source_sha256": "4c77d22c387c1529de67283f1cde99a7515ea20bb2fd1ee6ef1056b1b1ee12ab",
+  "intervals": 636,
+  "valid_game_intervals": 510,
+  "cover_ready_intervals": 493,
+  "cover_unavailable_intervals": 143,
+  "sampled_error_counts": {
+    "Unsupported rigid actor layout": 7,
+    "PhysX scene changed during read": 9,
+    "Cover scene unavailable": 126,
+    "Unsupported NpShape layout": 1
+  },
+  "nonzero_targets_when_cover_unavailable": 0,
+  "nonzero_target_intervals": 17,
+  "fallback_intervals": 4,
+  "ready_interval_stats": {
+    "fps": {
+      "n": 493,
+      "min": 163.509,
+      "median": 165.0,
+      "p95": 165.0,
+      "max": 165.174
+    },
+    "sample_hz": {
+      "n": 493,
+      "min": 13.9303,
+      "median": 165.0,
+      "p95": 165.174,
+      "max": 166.0
+    },
+    "sample_ms": {
+      "n": 493,
+      "min": 0.0674714,
+      "median": 1.66825,
+      "p95": 3.14591,
+      "max": 3.93551
+    },
+    "sample_age_ms": {
+      "n": 493,
+      "min": 0.0,
+      "median": 5.0,
+      "p95": 8.0,
+      "max": 63.0
+    },
+    "cover_hz": {
+      "n": 493,
+      "min": 1.99005,
+      "median": 30.0,
+      "p95": 31.0,
+      "max": 31.0
+    },
+    "cover_ms": {
+      "n": 493,
+      "min": 5.38526,
+      "median": 13.2556,
+      "p95": 18.7626,
+      "max": 21.9738
+    },
+    "cover_age_ms": {
+      "n": 493,
+      "min": 8.0,
+      "median": 30.0,
+      "p95": 46.0,
+      "max": 50.0
+    }
+  },
+  "last_interval": {
+    "fps": "165",
+    "actors": "9",
+    "bones": "18",
+    "boxes": "1",
+    "bars": "2",
+    "labels": "2",
+    "enemies": "1",
+    "free_for_all": "0",
+    "gyro_ready": "1",
+    "aim_enabled": "1",
+    "aim_paused": "0",
+    "aim_target": "0",
+    "aim_part": "head",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "cover_check": "1",
+    "cover_ready": "1",
+    "cover_colliders": "918",
+    "cover_triangles": "1596",
+    "cover_hz": "30",
+    "cover_ms": "15.8517",
+    "cover_age_ms": "37",
+    "aim_point": "none",
+    "cover_fallback": "0",
+    "local_fire": "unknown",
+    "local_scope": "unknown",
+    "local_weapon": "unknown",
+    "fire_pulse": "0",
+    "aim_triggered": "0",
+    "aim_error_px": "0",
+    "gyro_packets": "2033",
+    "gyro_stops": "68",
+    "gyro_x": "0",
+    "gyro_y": "0",
+    "valid": "1",
+    "sample_hz": "165",
+    "sample_ms": "0.594176",
+    "sample_age_ms": "2",
+    "camera_ok": "165",
+    "camera_changes": "164"
+  },
+  "last_menu_config": {
+    "boxes": "1",
+    "top_lines": "1",
+    "skeleton": "1",
+    "health": "1",
+    "armor": "1",
+    "names": "1",
+    "distances": "1",
+    "count": "1",
+    "free_for_all": "0",
+    "aim_enabled": "1",
+    "aim_part": "head",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "cover_check": "1",
+    "aim_radius": "436.6",
+    "aim_max_distance": "300",
+    "aim_speed": "200",
+    "sensitivity": "32",
+    "multiplier": "0.934467",
+    "auto_orientation": "1",
+    "rotation": "1",
+    "invert_x": "0",
+    "invert_y": "0",
+    "swap_xy": "0",
+    "show_radius": "1"
+  },
+  "transient_error_observations": [
+    {
+      "line": 94,
+      "error": "Unsupported rigid actor layout",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 147,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 355,
+      "error": "Unsupported NpShape layout",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 451,
+      "error": "Unsupported rigid actor layout",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 534,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 670,
+      "error": "Unsupported rigid actor layout",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 749,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 797,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 870,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 874,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 918,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 957,
+      "error": "Unsupported rigid actor layout",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 1075,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 1112,
+      "error": "Unsupported rigid actor layout",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 1212,
+      "error": "Unsupported rigid actor layout",
+      "next_logged_cover_ready": "1"
+    },
+    {
+      "line": 1220,
+      "error": "Unsupported rigid actor layout",
+      "next_logged_cover_ready": "0"
+    },
+    {
+      "line": 1222,
+      "error": "PhysX scene changed during read",
+      "next_logged_cover_ready": "1"
+    }
+  ],
+  "limits": [
+    "One-second interval samples do not enumerate every worker update or gyro packet.",
+    "Nonzero target and fallback counts are observations, not unique players.",
+    "FPS is the overlay presentation loop rate, not game FPS or physical scanout rate.",
+    "cover_hz is successful collision updates per interval; cover_ms is the last attempted update."
+  ],
+  "captured_at": "2026-10-14T02:39:36+08:00"
+}

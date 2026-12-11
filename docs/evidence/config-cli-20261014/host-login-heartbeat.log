@@ -1,0 +1,3 @@
+notice=1 network_error=0 message=
+login=1 network_error=0 message=登录成功
+heartbeat=1 network_error=0 message=心跳验证成功

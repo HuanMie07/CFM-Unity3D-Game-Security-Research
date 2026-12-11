@@ -1,0 +1,13 @@
+DRY RUN: no process, device, file, or driver changes are performed.
++ adb devices
++ adb -s SELECTED_DEVICE shell 'pidof com.tencent.tmgp.cf'
++ adb -s SELECTED_DEVICE shell 'mkdir -p /data/local/tmp/cfm_native_overlay'
++ adb -s SELECTED_DEVICE push /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/bin/cfm_overlay /data/local/tmp/cfm_native_overlay/.cfm_overlay.SHA256.pending
++ adb -s SELECTED_DEVICE push /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/bin/driver_probe /data/local/tmp/cfm_native_overlay/.driver_probe.SHA256.pending
+# Verify both SHA256 digests and chmod 755 before stopping this project.
+# Recheck that PID is unchanged after deployment.
++ adb -s SELECTED_DEVICE shell 'pidof com.tencent.tmgp.cf'
+# Send SIGTERM only to cfm_overlay whose /proc/PID/exe matches this project; wait for exit.
++ adb -s SELECTED_DEVICE shell 'su -c '"'"'mv -f /data/local/tmp/cfm_native_overlay/.cfm_overlay.SHA256.pending /data/local/tmp/cfm_native_overlay/cfm_overlay'"'"''
++ adb -s SELECTED_DEVICE shell 'su -c '"'"'mv -f /data/local/tmp/cfm_native_overlay/.driver_probe.SHA256.pending /data/local/tmp/cfm_native_overlay/driver_probe'"'"''
++ adb -s SELECTED_DEVICE shell 'su -c '"'"'/data/local/tmp/cfm_native_overlay/cfm_overlay --live --pid CURRENT_PID --aim nearest --trigger always --priority crosshair --read-backend proc --radius 1794.0 --cover-check'"'"''

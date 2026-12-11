@@ -1,0 +1,466 @@
+--- a/include/cfm/core.hpp
++++ b/include/cfm/core.hpp
+@@ -253,6 +253,7 @@
+     bool prediction_enabled = false;
+     int prediction_adjust_ms = 0;
+     TrackingTrigger trigger = TrackingTrigger::CpuHardwareBreakpoint;
++    AimTrigger activation = AimTrigger::Always;
+     AimPart part = AimPart::Chest;
+     AimPriority priority = AimPriority::Crosshair;
+     float range_pixels = 220;
+--- a/include/cfm/tracking.hpp
++++ b/include/cfm/tracking.hpp
+@@ -8,9 +8,9 @@
+ #include <unordered_map>
+ 
+ namespace cfm {
+-inline constexpr std::array<const char*,19> kTrackingSelectionGates{{
++inline constexpr std::array<const char*,20> kTrackingSelectionGates{{
+     "not-evaluated","configuration","frame-invalid","observer-or-replay","frame-future","frame-stale",
+-    "ballistic","weapon","cover-unavailable","smoke-unavailable","no-eligible-target","target-stale",
++    "ballistic","weapon","activation","cover-unavailable","smoke-unavailable","no-eligible-target","target-stale",
+     "target-filtered","target-geometry","camera-or-point","direction","lease-expired","prediction-filtered","ready"}};
+ inline unsigned TrackingRecordRetryDelay(unsigned failures){
+     return failures>=6?500:(20u<<((failures?failures:1)-1));
+@@ -28,6 +28,7 @@
+     bool has_coordinate_age=false;
+     bool cover_ready=false,smoke_ready=false,cover_fallback=false;
+     bool fire_component_ready=false,ballistic_direction_ready=false;
++    bool activation_ready=false;
+     const char* point_name="none";
+ };
+ std::optional<TrackingSolution> SolveTracking(const Frame&,const TrackingConfig&,std::uint64_t now_ms,
+--- a/src/config.cpp
++++ b/src/config.cpp
+@@ -124,6 +124,7 @@
+         {"cover_check",tracking.cover_check},{"smoke_check",tracking.smoke_check},
+         {"prediction_enabled",tracking.prediction_enabled},{"prediction_adjust_ms",tracking.prediction_adjust_ms},
+         {"trigger",TrackingTriggerName(tracking.trigger)},
++        {"activation",AimTriggerName(tracking.activation)},
+         {"part",AimPartName(tracking.part)},{"priority",AimPriorityName(tracking.priority)},
+         {"range_pixels",tracking.range_pixels},{"max_distance",tracking.max_distance},
+         {"probability_percent",tracking.probability_percent},{"target_age_ms",tracking.hold_ms}};
+@@ -211,6 +212,7 @@
+     Integer(tracking_json,"prediction_adjust_ms",tracking.prediction_adjust_ms);
+     Choice(tracking_json,"trigger",tracking.trigger,{"cpu-hardware-breakpoint","fire-pulse"});
+     tracking.trigger=TrackingTrigger::CpuHardwareBreakpoint;
++    Choice(tracking_json,"activation",tracking.activation,{"always","fire","scope","scope-or-fire"});
+     Choice(tracking_json,"part",tracking.part,{"head","chest","abdomen","nearest"});
+     Choice(tracking_json,"priority",tracking.priority,{"crosshair","distance"});
+     Float(tracking_json,"range_pixels",tracking.range_pixels);
+@@ -247,6 +249,7 @@
+        static_cast<int>(a.trigger)<0||static_cast<int>(a.trigger)>3||
+        static_cast<int>(a.priority)<0||static_cast<int>(a.priority)>1||
+        static_cast<int>(tracking.trigger)<0||static_cast<int>(tracking.trigger)>1||
++       static_cast<int>(tracking.activation)<0||static_cast<int>(tracking.activation)>3||
+        static_cast<int>(tracking.part)<0||static_cast<int>(tracking.part)>3||
+        static_cast<int>(tracking.priority)<0||static_cast<int>(tracking.priority)>1||
+        !Range(tracking.range_pixels,1,10000)||!Range(tracking.max_distance,1,100000)||
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -84,7 +84,7 @@
+ bool WriteRuntimeStatus(const nlohmann::json& status) {
+     return WriteJsonFile(std::string(cfm::kAppDirectory)+"/runtime_status.json",status);
+ }
+-constexpr const char* kRevision="20261026-predictive-tracking-r27";
++constexpr const char* kRevision="20261026-tracking-activation-r28";
+ // Rendering may run at 120/144/165/240 FPS, but a complete Unity scene and
+ // bone walk must not run at the render cadence.  Sampling it at the display
+ // rate makes the /proc reader compete with the game and is the main source of
+@@ -1195,6 +1195,7 @@
+                      <<" swap_xy="<<effective_aim.gyro.swap_xy<<" show_radius="<<a.show_radius
+                      <<" tracking_enabled="<<options.tracking.enabled
+                      <<" tracking_trigger="<<cfm::TrackingTriggerName(options.tracking.trigger)
++                     <<" tracking_activation="<<cfm::AimTriggerName(options.tracking.activation)
+                      <<" tracking_range="<<options.tracking.range_pixels
+                      <<" tracking_priority="<<cfm::AimPriorityName(options.tracking.priority)
+                      <<" tracking_cover_check="<<options.tracking.cover_check
+@@ -1343,6 +1344,7 @@
+                     {"target",trigger_decision.target},{"reason",trigger_decision.reason},
+                     {"radius_pixels",options.trigger.radius_pixels},{"show_activation",options.trigger.show_activation}}},
+                 {"tracking",{{"enabled",options.tracking.enabled},{"trigger",cfm::TrackingTriggerName(options.tracking.trigger)},
++                    {"activation",cfm::AimTriggerName(options.tracking.activation)},
+                     {"armed",tracking.armed},{"supported",tracking.supported},
+                     {"runtime_gate",tracking.runtime_gate},{"updates",tracking.updates},{"retry_waits",tracking.retry_waits},
+                     {"binding_only_updates",tracking.binding_only_updates},
+@@ -1365,6 +1367,7 @@
+                     {"priority",cfm::AimPriorityName(options.tracking.priority)},
+                     {"cover_check",options.tracking.cover_check},{"smoke_check",options.tracking.smoke_check},
+                     {"selection",{{"gate",tracking.selection.gate},{"frame_age_ms",tracking.selection.frame_age_ms},
++                        {"activation_ready",tracking.selection.activation_ready},
+                         {"fire_component_ready",tracking.selection.fire_component_ready},
+                         {"ballistic_direction_ready",tracking.selection.ballistic_direction_ready},
+                         {"cover_ready",tracking.selection.cover_ready},{"smoke_ready",tracking.selection.smoke_ready},
+--- a/src/runtime_diagnostics.hpp
++++ b/src/runtime_diagnostics.hpp
+@@ -145,6 +145,7 @@
+     Json to=Json::object(),selection=Json::object();
+     Booleans(to,from,{"enabled","armed","active","supported","foreground","cover_check","smoke_check"});
+     Choice(to,from,"trigger",{"cpu-hardware-breakpoint","fire-pulse"});
++    Choice(to,from,"activation",{"always","fire","scope","scope-or-fire"});
+     Choice(to,from,"part",{"head","chest","abdomen","nearest"});
+     Choice(to,from,"priority",{"crosshair","distance"});
+     Counters(to,from,{"hits","accepted","rejected","verified","last_event_count","last_event_ms",
+@@ -167,7 +168,7 @@
+         "left-shoulder","left-upper-arm","left-elbow","left-hand","right-shoulder","right-upper-arm","right-elbow",
+         "right-hand","left-thigh","left-knee","left-ankle","right-thigh","right-knee","right-ankle","left-toes","right-toes"});
+     Booleans(selection,s,{"cover_ready","smoke_ready","cover_fallback","has_coordinate_age",
+-        "fire_component_ready","ballistic_direction_ready"});
++        "fire_component_ready","ballistic_direction_ready","activation_ready"});
+     Counters(selection,s,{"frame_age_ms","eligible_targets","fresh_targets","newest_coordinate_age_ms"});
+     if(!selection.empty())to["selection"]=std::move(selection);
+     Json prediction=Json::object();const auto& p=Object(from,"prediction");
+--- a/src/tracking.cpp
++++ b/src/tracking.cpp
+@@ -30,7 +30,8 @@
+         d.gate=gate;d.message=message;return {};
+     };
+     if(!c.enabled||c.trigger!=TrackingTrigger::CpuHardwareBreakpoint||c.hold_ms<1||c.hold_ms>500||
+-       c.prediction_adjust_ms<-50||c.prediction_adjust_ms>50)
++       c.prediction_adjust_ms<-50||c.prediction_adjust_ms>50||
++       static_cast<int>(c.activation)<0||static_cast<int>(c.activation)>3)
+         return reject("configuration","追踪未启用或配置无效");
+     if(!f.valid)return reject("frame-invalid","等待有效对局数据");
+     if(f.observer_or_replay)return reject("observer-or-replay","观察／死亡回放中，追踪暂停");
+@@ -43,6 +44,8 @@
+     if(!d.fire_component_ready)return reject("ballistic","本地武器射击组件未就绪");
+     if(f.weapon_type!=WeaponType::Main&&f.weapon_type!=WeaponType::Sidearm)
+         return reject("weapon","当前不是已支持的主武器／副武器");
++    d.activation_ready=AimTriggered(f,c.activation);
++    if(!d.activation_ready)return reject("activation","等待追踪的开火／开镜触发条件");
+     // These are selection-only settings. Neither the ordinary aim profile nor
+     // its enable/ballistic/recoil/gyro settings participate in tracking.
+     AimConfig selection;
+@@ -263,6 +266,8 @@
+     if(c.trigger!=TrackingTrigger::CpuHardwareBreakpoint||c.probability_percent<0||c.probability_percent>100){
+         status_.runtime_gate="configuration";
+         (void)disarm_locked("追踪仅支持硬件断点同步方向写回");return;}
++    // Keep fresh motion history while waiting for fire/scope; activation
++    // gates direction publication, not the sampler needed to detect it.
+     if(c.prediction_enabled)predictor_.observe(f,now);
+     auto solution=SolveTracking(f,c,now,&status_.selection);
+     if(c.prediction_enabled){
+--- a/src/ui.cpp
++++ b/src/ui.cpp
+@@ -276,7 +276,7 @@
+     if(status.supported&&Md3::Button(dl,"##trigger_connect","重新连接触摸",{x0,y},{x1,y+72},font,true))connect=true;
+     return changed;
+ }
+-float TrackingContentHeight(){return 100+kCardHeight+kCardGap+8*kFieldStep+96;}
++float TrackingContentHeight(){return 100+kCardHeight+kCardGap+9*kFieldStep+96;}
+ bool TrackingPage(ImDrawList* dl,float x0,float x1,float y,ImFont* font,TrackingConfig& tracking,
+                   const TrackingMenuStatus& status){
+     const auto& theme=UiTheme_Current();
+@@ -292,6 +292,13 @@
+     if(tracking.enabled!=enabled){tracking.enabled=enabled;changed=true;}
+     changed|=Card(dl,right,x1,y,font,"显示追踪范围","黄色圆圈 · 仅用于调试范围",tracking.show_range,"##tracking_show_range");
+     y+=kCardHeight+kCardGap;
++    static const char* activations[]={"始终追踪","开火追踪","开镜追踪","开镜或开火"};
++    int activation=static_cast<int>(tracking.activation);
++    if(DropdownCard(dl,x0,x1,y,font,"追踪触发方式",activation,activations,4,"##tracking_activation",
++                    "独立于自瞄开关 · 触发后仍检查目标与可见性")){
++        tracking.activation=static_cast<AimTrigger>(activation);changed=true;
++    }
++    y+=kFieldStep;
+     static const char* parts[]={"头部","胸部","腹部","最近部位"};
+     int part=static_cast<int>(tracking.part);
+     if(DropdownCard(dl,x0,x1,y,font,"CPU 硬件断点 · 追踪部位",part,parts,4,"##tracking_part",
+--- a/tests/config_tests.cpp
++++ b/tests/config_tests.cpp
+@@ -15,6 +15,7 @@
+     assert(!current.aim.smoke_check);
+     assert(!current.aim.ballistic_aim);
+     assert(!current.tracking.prediction_enabled&&current.tracking.prediction_adjust_ms==0);
++    assert(current.tracking.activation==cfm::AimTrigger::Always);
+     assert(!current.aim.curve_aim&&!current.aim.WeaponProfile(cfm::AimWeaponProfile::Main).curve_aim);
+     assert(current.tracking.cover_check&&current.tracking.smoke_check&&current.tracking.hold_ms==150&&
+            current.tracking.priority==cfm::AimPriority::Crosshair);
+@@ -54,6 +55,7 @@
+     tracking.enabled=true;tracking.show_range=true;
+     tracking.cover_check=false;tracking.smoke_check=true;tracking.priority=cfm::AimPriority::Distance;
+     tracking.trigger=cfm::TrackingTrigger::CpuHardwareBreakpoint;
++    tracking.activation=cfm::AimTrigger::Scope;
+     tracking.range_pixels=333;tracking.max_distance=222;
+     tracking.probability_percent=73;tracking.hold_ms=120;
+     tracking.prediction_enabled=true;tracking.prediction_adjust_ms=-25;
+@@ -76,6 +78,7 @@
+            current.tracking.probability_percent==73&&current.tracking.hold_ms==120);
+     assert(!current.tracking.cover_check&&current.tracking.smoke_check&&current.tracking.priority==cfm::AimPriority::Distance);
+     assert(current.tracking.prediction_enabled&&current.tracking.prediction_adjust_ms==-25);
++    assert(current.tracking.activation==cfm::AimTrigger::Scope);
+     assert(!current.draw.skeleton&&!current.draw.boxes&&!current.draw.top_lines&&!current.draw.health);
+     assert(!current.draw.armor&&!current.draw.names&&!current.draw.distances&&!current.draw.enemy_count&&current.draw.free_for_all);
+     assert(current.draw.faction==cfm::FactionSelection::Infiltrator);
+@@ -130,6 +133,11 @@
+         "{\"schema_version\":1,\"trigger\":{\"confirm_ms\":1.5}}",
+         "{\"schema_version\":1,\"trigger\":{\"fire_touch_radius\":0}}",
+         "{\"schema_version\":1,\"tracking\":{\"trigger\":\"unknown\"}}",
++        "{\"schema_version\":1,\"tracking\":{\"activation\":\"unknown\"}}",
++        "{\"schema_version\":1,\"tracking\":{\"activation\":1}}",
++        "{\"schema_version\":1,\"tracking\":{\"activation\":true}}",
++        "{\"schema_version\":1,\"tracking\":{\"activation\":null}}",
++        "{\"schema_version\":1,\"tracking\":{\"activation\":{}}}",
+         "{\"schema_version\":1,\"tracking\":{\"cover_check\":1}}",
+         "{\"schema_version\":1,\"tracking\":{\"cover_check\":\"true\"}}",
+         "{\"schema_version\":1,\"tracking\":{\"smoke_check\":null}}",
+@@ -152,6 +160,7 @@
+         assert(current.draw.faction==cfm::FactionSelection::Infiltrator);
+         assert(current.tracking.enabled&&current.tracking.probability_percent==73&&current.tracking.hold_ms==120);
+         assert(!current.tracking.cover_check&&current.tracking.smoke_check&&current.tracking.priority==cfm::AimPriority::Distance);
++        assert(current.tracking.activation==cfm::AimTrigger::Scope);
+     }
+     assert(cfm::SaveConfig(file,saved,error));
+     auto bad=saved;bad.aim.radius_pixels=std::numeric_limits<float>::infinity();
+@@ -167,6 +176,33 @@
+         assert(current.aim.cover_check&&current.aim.smoke_check&&current.tracking.hold_ms==120);
+     }
+     bad=saved;bad.tracking.priority=static_cast<cfm::AimPriority>(2);assert(!cfm::SaveConfig(file,bad,error));
++    for(int invalid:{-1,4}){
++        bad=saved;bad.tracking.activation=static_cast<cfm::AimTrigger>(invalid);
++        assert(!cfm::SaveConfig(file,bad,error));
++    }
++    for(auto activation:{cfm::AimTrigger::Always,cfm::AimTrigger::Fire,cfm::AimTrigger::Scope,cfm::AimTrigger::ScopeOrFire}){
++        auto choice=saved;choice.tracking.activation=activation;
++        assert(cfm::SaveConfig(file,choice,error)&&cfm::LoadConfig(file,current,error)==cfm::ConfigLoad::Loaded);
++        assert(current.tracking.activation==activation&&current.tracking.trigger==cfm::TrackingTrigger::CpuHardwareBreakpoint);
++        assert(current.aim.trigger==cfm::AimTrigger::ScopeOrFire&&
++               current.aim.WeaponProfile(cfm::AimWeaponProfile::Main).trigger==cfm::AimTrigger::Always&&
++               current.aim.WeaponProfile(cfm::AimWeaponProfile::Sidearm).trigger==cfm::AimTrigger::Fire);
++        assert(current.tracking.prediction_enabled&&current.tracking.prediction_adjust_ms==-25&&current.tracking.hold_ms==120);
++        std::ifstream input(file);const std::string text((std::istreambuf_iterator<char>(input)),{});
++        assert(text.find(std::string("\"activation\": \"")+cfm::AimTriggerName(activation)+"\"")!=std::string::npos);
++    }
++    // Missing activation always migrates to Always, not the destination's previous setting
++    // or the retired implementation-selector value "fire-pulse".
++    for(const char* text:{
++        R"({"schema_version":1,"tracking":{"enabled":true,"hold_ms":150}})",
++        R"({"schema_version":1,"tracking":{"trigger":"fire-pulse"}})",
++        R"({"schema_version":1,"tracking":{"trigger":"cpu-hardware-breakpoint"}})"}){
++        current.tracking.activation=cfm::AimTrigger::Fire;
++        std::ofstream(file)<<text;
++        assert(cfm::LoadConfig(file,current,error)==cfm::ConfigLoad::Loaded);
++        assert(current.tracking.activation==cfm::AimTrigger::Always&&
++               current.tracking.trigger==cfm::TrackingTrigger::CpuHardwareBreakpoint);
++    }
+     for(int adjustment:{-50,0,50}){
+         auto choice=saved;choice.tracking.prediction_adjust_ms=adjustment;
+         assert(cfm::SaveConfig(file,choice,error)&&cfm::LoadConfig(file,current,error)==cfm::ConfigLoad::Loaded);
+--- a/tests/runtime_diagnostics_tests.cpp
++++ b/tests/runtime_diagnostics_tests.cpp
+@@ -22,6 +22,31 @@
+     assert(filtered["window"]["rejected"]["pose_snapshot"]==4&&!filtered["window"]["rejected"].contains("secret"));
+     assert(filtered["roster"].empty()); // No fabricated fields for older runtimes.
+     assert(!filtered["tracking"].contains("prediction")&&!filtered["sample"].contains("ballistic_stages"));
++    assert(!filtered["tracking"].contains("activation"));
++    auto activating=state;activating["tracking"]["selection"]["gate"]="ready";
++    assert(!RuntimeStatus(activating)["tracking"]["selection"].contains("activation_ready"));
++    activating["tracking"]["selection"]["gate"]="activation";
++    activating["tracking"]["selection_counts"]={{"activation",7},{"secret",99}};
++    for(const auto* activation:{"always","fire","scope","scope-or-fire"})for(bool ready:{false,true}){
++        activating["tracking"]["activation"]=activation;
++        activating["tracking"]["selection"]["activation_ready"]=ready;
++        const auto safe=RuntimeStatus(activating)["tracking"];
++        assert(safe["activation"]==activation&&safe["selection"]["activation_ready"]==ready);
++        assert(safe["selection"]["gate"]=="activation"&&safe["selection_counts"]["activation"]==7);
++        assert(safe["selection_counts"].size()==1&&safe.dump().find("secret")==std::string::npos);
++    }
++    for(const auto& bad:{Json(nullptr),Json(1),Json(true),Json("secret"),Json{{"secret","hidden"}},Json::array()}){
++        activating["tracking"]["activation"]=bad;
++        assert(!RuntimeStatus(activating)["tracking"].contains("activation"));
++    }
++    for(const auto& bad:{Json(nullptr),Json(1),Json(-1),Json("false"),Json{{"secret","hidden"}},Json::array()}){
++        activating["tracking"]["selection"]["activation_ready"]=bad;
++        assert(!RuntimeStatus(activating)["tracking"]["selection"].contains("activation_ready"));
++    }
++    for(const auto& bad:{Json(nullptr),Json(-1),Json(true),Json(1.5),Json("7"),Json{{"secret","hidden"}}}){
++        activating["tracking"]["selection_counts"]["activation"]=bad;
++        assert(!RuntimeStatus(activating)["tracking"].contains("selection_counts"));
++    }
+     auto predictive=state;
+     predictive["tracking"]["prediction"]={{"enabled",true},{"adjust_ms",-25},{"stage","applied"},
+         {"applied",true},{"intervals",2},{"lead_ms",32.5},{"speed",6.0},{"address",123},{"name","secret"}};
+--- a/tests/tracking_tests.cpp
++++ b/tests/tracking_tests.cpp
+@@ -101,6 +101,104 @@
+ }
+ void ClearVisibility(cfm::Frame& f){
+     Cover(f);f.smoke=cfm::SmokeSnapshot{f.world_id,f.game_id,f.timestamp_ms,{}};
++}
++void ActivationSelection(){
++    using Trigger=cfm::AimTrigger;
++    cfm::TrackingConfig c;c.enabled=true;assert(c.activation==Trigger::Always);
++    const std::array<std::optional<bool>,3> states{{std::nullopt,false,true}};
++    for(auto weapon_type:{cfm::WeaponType::Main,cfm::WeaponType::Sidearm})
++    for(auto activation:{Trigger::Always,Trigger::Fire,Trigger::Scope,Trigger::ScopeOrFire})
++    for(auto firing:states)for(auto scoped:states){
++        auto f=Frame();ClearVisibility(f);f.weapon_type=weapon_type;f.firing=firing;f.scoped=scoped;
++        c.activation=activation;
++        const bool expected=activation==Trigger::Always||
++            ((activation==Trigger::Fire||activation==Trigger::ScopeOrFire)&&firing.value_or(false))||
++            ((activation==Trigger::Scope||activation==Trigger::ScopeOrFire)&&scoped.value_or(false));
++        cfm::TrackingSolveDiagnostics d;
++        const auto solution=cfm::SolveTracking(f,c,f.timestamp_ms,&d);
++        assert(bool(solution)==expected&&d.activation_ready==expected);
++        assert(expected==cfm::AimTriggered(f,activation));
++        assert(std::strcmp(d.gate,expected?"ready":"activation")==0);
++    }
++    auto f=Frame();ClearVisibility(f);f.firing=f.scoped=true;
++    cfm::TrackingSolveDiagnostics d;
++    const auto rejected=[&](cfm::Frame bad,U now,const char* gate){
++        assert(!cfm::SolveTracking(bad,c,now,&d)&&std::strcmp(d.gate,gate)==0);
++    };
++    for(auto activation:{Trigger::Always,Trigger::Fire,Trigger::Scope,Trigger::ScopeOrFire}){
++        c.activation=activation;
++        auto bad=f;bad.weapon_type=cfm::WeaponType::Melee;rejected(bad,f.timestamp_ms,"weapon");
++        bad=f;bad.valid=false;rejected(bad,f.timestamp_ms,"frame-invalid");
++        bad=f;bad.observer_or_replay=true;rejected(bad,f.timestamp_ms,"observer-or-replay");
++        bad=f;bad.ballistic.reset();rejected(bad,f.timestamp_ms,"ballistic");
++        rejected(f,f.timestamp_ms+51,"frame-stale");
++        rejected(f,f.timestamp_ms-1,"frame-future");
++        bad=f;bad.cover.reset();rejected(bad,f.timestamp_ms,"cover-unavailable");
++        bad=f;bad.smoke.reset();rejected(bad,f.timestamp_ms,"smoke-unavailable");
++    }
++    for(int invalid:{-1,4}){
++        c.activation=static_cast<Trigger>(invalid);rejected(f,f.timestamp_ms,"configuration");
++    }
++    c.activation=Trigger::Fire;f.firing.reset();f.fire_pulse=1;
++    rejected(f,f.timestamp_ms,"activation"); // Same state semantics as aim, not a latched pulse.
++}
++void ActivationRuntime(){
++    using Trigger=cfm::AimTrigger;
++    State state;cfm::SelectedDriver driver(cfm::SelectedDriverKind::Paradise,[&]{return std::make_unique<Api>(state);});
++    assert(driver.attach(321));cfm::BulletTrackingRuntime runtime(driver);
++    cfm::MemoryRead read=[&](U a,void* out,std::size_t size){return driver.read(a,out,size);};
++    cfm::TrackingConfig c;c.enabled=true;
++    const auto step=[&](Trigger activation,std::optional<bool> firing,std::optional<bool> scoped,bool expected){
++        c.activation=activation;auto f=Frame();ClearVisibility(f);f.firing=firing;f.scoped=scoped;
++        runtime.update(c,f,Now(),true,321,base,read);
++        const auto status=runtime.status();
++        assert(status.armed==expected&&status.active==expected&&bool(status.target)==expected);
++        assert(status.selection.activation_ready==expected);
++        assert(std::strcmp(status.selection.gate,expected?"ready":"activation")==0);
++        std::lock_guard<std::mutex> l(state.mutex);
++        assert(state.config.point_count==(expected?1u:0u));
++        if(expected)for(unsigned r=0;r<PARADISE_REG_COUNT;++r)
++            if(PARADISE_BP_GET_MASK(&state.records[0],r)==PARADISE_BP_OP_WRITE)
++                assert(r==PARADISE_REG_Q8||r==PARADISE_REG_Q9||r==PARADISE_REG_Q10);
++    };
++    step(Trigger::Always,std::nullopt,std::nullopt,true);
++    step(Trigger::Fire,false,false,false); // A mode change withdraws the old direction immediately.
++    step(Trigger::Fire,std::nullopt,true,false);
++    step(Trigger::Fire,true,std::nullopt,true);
++    step(Trigger::Fire,std::nullopt,false,false);
++    step(Trigger::Scope,true,false,false);
++    step(Trigger::Scope,false,true,true);
++    step(Trigger::Scope,false,std::nullopt,false);
++    // Scope -> release-fire -> idle, without disabling tracking or resetting the runtime.
++    step(Trigger::ScopeOrFire,false,true,true);
++    step(Trigger::ScopeOrFire,true,false,true);
++    step(Trigger::ScopeOrFire,false,false,false);
++    step(Trigger::ScopeOrFire,std::nullopt,true,true);
++    step(Trigger::ScopeOrFire,true,std::nullopt,true);
++    step(Trigger::ScopeOrFire,std::nullopt,std::nullopt,false);
++    step(Trigger::Always,false,false,true);
++    for(int invalid:{-1,4}){
++        c.activation=static_cast<Trigger>(invalid);auto f=Frame();ClearVisibility(f);
++        runtime.update(c,f,Now(),true,321,base,read);
++        assert(!runtime.status().armed&&std::strcmp(runtime.status().selection.gate,"configuration")==0);
++    }
++    // Waiting for activation must not disable the motion history needed by the first eligible frame.
++    runtime.reset();c.activation=Trigger::Fire;c.prediction_enabled=true;c.range_pixels=400;
++    cfm::Frame f;
++    for(unsigned i=0;i<3;++i){
++        if(i)std::this_thread::sleep_for(std::chrono::milliseconds(20));
++        f=Frame();ClearVisibility(f);f.firing=false;
++        for(auto& joint:f.actors[0].joints)if(joint.valid)joint.world.x+=i*.2f;
++        f.actors[0].motion=cfm::MotionSample{{1+i*.2f,0,-10},f.timestamp_ms-30,f.timestamp_ms,
++            {11,22,33},cfm::MotionSource::Udp};
++        runtime.update(c,f,Now(),true,321,base,read);
++        assert(!runtime.status().armed&&std::strcmp(runtime.status().selection.gate,"activation")==0);
++    }
++    f.firing=true;runtime.update(c,f,Now(),true,321,base,read);
++    assert(runtime.status().active&&runtime.status().prediction.applied&&runtime.status().prediction.intervals>=2);
++    f.firing=false;runtime.update(c,f,Now(),true,321,base,read);assert(!runtime.status().armed);
++    runtime.reset();
++    {std::lock_guard<std::mutex> l(state.mutex);assert(state.gyro==0&&state.live_vector_mutations==0);}
+ }
+ void VisibilitySelection(){
+     cfm::TrackingConfig c;assert(c.cover_check&&c.smoke_check&&c.hold_ms==150&&c.priority==cfm::AimPriority::Crosshair);
+@@ -368,6 +466,7 @@
+     runtime.reset();assert(state.gyro==0&&state.live_vector_mutations==0);
+ }
+ int main(){
++    ActivationSelection();ActivationRuntime();
+     PredictionRuntime();
+     VisibilitySelection();PrioritySelection();LocalTargetExclusion();VisibilityRuntime();PublicationExpiry();ReleaseFireAndRecordRecovery();DirectionContinuity();
+     cfm::TrackingConfig c;c.enabled=true;c.part=cfm::AimPart::Chest;
+--- a/tests/ui_tests.cpp
++++ b/tests/ui_tests.cpp
+@@ -294,16 +294,28 @@
+     const bool aim_cover=aim.cover_check,aim_smoke=aim.smoke_check;
+     const auto aim_priority=aim.priority;
+     const float tracking_range=settings.tracking.range_pixels;
++    const auto tracking_part=settings.tracking.part,aim_part=aim.part;
++    const auto aim_trigger=aim.trigger;
++    assert(settings.tracking.activation==cfm::AimTrigger::Always);
++    for(int mode:{1,2,3,0}){
++        tap(1650,759);for(int i=0;i<90;++i)frame();
++        assert(tap(1650,836+40*mode)&&static_cast<int>(settings.tracking.activation)==mode);
++        assert(settings.tracking.part==tracking_part&&aim.part==aim_part&&aim.trigger==aim_trigger);
++        assert(settings.tracking.enabled&&settings.tracking.hold_ms==150);
++    }
++    tap(1650,1007);for(int i=0;i<90;++i)frame();
++    assert(tap(1650,1124)&&settings.tracking.priority==cfm::AimPriority::Distance);
++    assert(settings.tracking.range_pixels==tracking_range&&settings.tracking.hold_ms==150&&aim.priority==aim_priority);
++    tap(1650,1007);for(int i=0;i<90;++i)frame();
++    assert(tap(1650,1084)&&settings.tracking.priority==cfm::AimPriority::Crosshair);
++    // The new activation row pushes smoke below the viewport. Scroll one row
++    // before interacting with either visibility switch.
++    io.AddMousePosEvent(1700,900);io.AddMouseWheelEvent(0,-124.f/96.f);frame();frame();
+     assert(tap(2050,1255)&&!settings.tracking.cover_check);
+     assert(tap(2050,1379)&&!settings.tracking.smoke_check);
+     assert(aim.cover_check==aim_cover&&aim.smoke_check==aim_smoke);
+     assert(tap(2050,1255)&&settings.tracking.cover_check);
+     assert(tap(2050,1379)&&settings.tracking.smoke_check);
+-    tap(1650,883);for(int i=0;i<90;++i)frame();
+-    assert(tap(1650,1000)&&settings.tracking.priority==cfm::AimPriority::Distance);
+-    assert(settings.tracking.range_pixels==tracking_range&&settings.tracking.hold_ms==150&&aim.priority==aim_priority);
+-    tap(1650,883);for(int i=0;i<90;++i)frame();
+-    assert(tap(1650,960)&&settings.tracking.priority==cfm::AimPriority::Crosshair);
+     tap(960,970);
+     trigger_status.supported=false;settings.trigger.enabled=false;
+     assert(!tap(1534,654)&&!settings.trigger.enabled);trigger_status.supported=true;
+@@ -370,6 +382,22 @@
+     io.AddMouseButtonEvent(0,false);small_frame();assert(!small_settings.tracking.smoke_check);
+     io.AddMousePosEvent(769,224);small_frame();io.AddMouseButtonEvent(0,true);small_frame();
+     io.AddMouseButtonEvent(0,false);small_frame();assert(!small_settings.tracking.cover_check);
++    // On the compact panel the activation popup opens upward. Every choice
++    // remains reachable and must not click through to the part/priority rows.
++    io.AddMousePosEvent(700,400);io.AddMouseWheelEvent(0,20);small_frame();small_frame();
++    io.AddMouseWheelEvent(0,-124.f/96.f);small_frame();small_frame();
++    const auto small_part=small_settings.tracking.part;
++    const auto small_priority=small_settings.tracking.priority;
++    for(int mode:{1,2,3,0}){
++        io.AddMousePosEvent(700,375);small_frame();io.AddMouseButtonEvent(0,true);small_frame();
++        io.AddMouseButtonEvent(0,false);small_frame();for(int i=0;i<90;++i)small_frame();
++        io.AddMousePosEvent(700,190.f+40*mode);small_frame();
++        io.AddMouseButtonEvent(0,true);assert(small_frame());
++        io.AddMouseButtonEvent(0,false);small_frame();small_frame();
++        assert(static_cast<int>(small_settings.tracking.activation)==mode);
++        assert(small_settings.tracking.part==small_part&&small_settings.tracking.priority==small_priority);
++        assert(small_settings.tracking.prediction_enabled&&!small_settings.tracking.cover_check&&!small_settings.tracking.smoke_check);
++    }
+     io.DisplaySize={3040,1904};
+     ImGui::DestroyContext();std::puts("ui_tests: all checks passed");
+ }
+--- a/tools/runtime_diagnostics.cpp
++++ b/tools/runtime_diagnostics.cpp
+@@ -22,7 +22,7 @@
+ #endif
+ namespace {
+ using namespace cfm::diagnostics;
+-constexpr const char* Revision="20261026-status-only-r27";
++constexpr const char* Revision="20261026-status-only-r28";
+ constexpr const char* Output="/sdcard/HUANMIE-CFM-诊断结果.json";
+ volatile std::sig_atomic_t interrupted=0;
+ void Interrupt(int){interrupted=1;}

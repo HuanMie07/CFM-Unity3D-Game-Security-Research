@@ -1,0 +1,40 @@
+[1;38;5;141m
+  ██╗     ██╗   ██╗ ██████╗ ██╗   ██╗███████╗
+  ██║     ██║   ██║██╔═══██╗╚██╗ ██╔╝██╔════╝
+  ██║     ██║   ██║██║   ██║ ╚████╔╝ █████╗  
+  ██║     ██║   ██║██║   ██║  ╚██╔╝  ██╔══╝  
+  ███████╗╚██████╔╝╚██████╔╝   ██║   ███████╗
+  ╚══════╝ ╚═════╝  ╚═════╝    ╚═╝   ╚══════╝
+                 L U O Y E - C F M
+[0m
+[配置] 已恢复保存的设置
+──────── 公告 ────────
+
+──────────────────────
+请输入单码卡密：
+[验证成功] 到期时间：2026-10-15 05:05:45
+
+  1  有后台（保留终端日志）
+  2  无后台（脱离终端运行）
+请选择 [1/2]：1
+target_fps=165 source=display
+read_backend=proc gyro_ready=1
+pid=6929 module=0x7b392e1000
+physx_unity=0x7b7e90f000 cover_check=0
+PROC READ / RT-HOOK GYRO surface=3040x1904 rotation=1
+input observer /dev/input/event9 name=sun-qrd-sku2-snd-card Button Jack keys=1 touch=0 mode=read-only
+input observer /dev/input/event5 name=NVTCapacitiveTouchScreen keys=0 touch=1 mode=read-only
+input observer /dev/input/event3 name=pmic_resin keys=1 touch=0 mode=read-only
+input observer /dev/input/event0 name=gpio-keys keys=1 touch=0 mode=read-only
+input keys=3 touchscreens=1 running=1 grab=0
+action_ms=16450720 local_weapon=unknown fire_pulse=0 local_fire=unknown local_scope=unknown aim_trigger=always aim_effective=0 aim_target=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0
+[启动成功] HUANMIE-CFM PID=28389
+[启动器退出] 绘制进程继续运行
+fps=165.339 actors=0 bones=0 boxes=0 bars=0 labels=0 enemies=0 free_for_all=0 gyro_ready=1 aim_enabled=0 aim_paused=1 aim_target=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 cover_ready=0 cover_colliders=0 cover_triangles=0 cover_hz=0 cover_ms=0 cover_age_ms=0 aim_point=none cover_fallback=0 local_fire=unknown local_scope=unknown local_weapon=unknown fire_pulse=0 aim_triggered=0 aim_error_px=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0 valid=0 sample_hz=0 sample_ms=0.126732 sample_age_ms=0 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=0 bones=0 boxes=0 bars=0 labels=0 enemies=0 free_for_all=0 gyro_ready=1 aim_enabled=0 aim_paused=1 aim_target=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 cover_ready=0 cover_colliders=0 cover_triangles=0 cover_hz=0 cover_ms=0 cover_age_ms=0 aim_point=none cover_fallback=0 local_fire=unknown local_scope=unknown local_weapon=unknown fire_pulse=0 aim_triggered=0 aim_error_px=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0 valid=0 sample_hz=0 sample_ms=0.118283 sample_age_ms=0 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=0 bones=0 boxes=0 bars=0 labels=0 enemies=0 free_for_all=0 gyro_ready=1 aim_enabled=0 aim_paused=1 aim_target=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 cover_ready=0 cover_colliders=0 cover_triangles=0 cover_hz=0 cover_ms=0 cover_age_ms=0 aim_point=none cover_fallback=0 local_fire=unknown local_scope=unknown local_weapon=unknown fire_pulse=0 aim_triggered=0 aim_error_px=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0 valid=0 sample_hz=0 sample_ms=0.111805 sample_age_ms=0 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+menu=collapsed source=volume
+fps=165 actors=0 bones=0 boxes=0 bars=0 labels=0 enemies=0 free_for_all=0 gyro_ready=1 aim_enabled=0 aim_paused=0 aim_target=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 cover_ready=0 cover_colliders=0 cover_triangles=0 cover_hz=0 cover_ms=0 cover_age_ms=0 aim_point=none cover_fallback=0 local_fire=unknown local_scope=unknown local_weapon=unknown fire_pulse=0 aim_triggered=0 aim_error_px=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0 valid=0 sample_hz=0 sample_ms=0.117369 sample_age_ms=0 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=0 bones=0 boxes=0 bars=0 labels=0 enemies=0 free_for_all=0 gyro_ready=1 aim_enabled=0 aim_paused=0 aim_target=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 cover_ready=0 cover_colliders=0 cover_triangles=0 cover_hz=0 cover_ms=0 cover_age_ms=0 aim_point=none cover_fallback=0 local_fire=unknown local_scope=unknown local_weapon=unknown fire_pulse=0 aim_triggered=0 aim_error_px=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0 valid=0 sample_hz=0 sample_ms=0.083352 sample_age_ms=0 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=0 bones=0 boxes=0 bars=0 labels=0 enemies=0 free_for_all=0 gyro_ready=1 aim_enabled=0 aim_paused=0 aim_target=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 cover_ready=0 cover_colliders=0 cover_triangles=0 cover_hz=0 cover_ms=0 cover_age_ms=0 aim_point=none cover_fallback=0 local_fire=unknown local_scope=unknown local_weapon=unknown fire_pulse=0 aim_triggered=0 aim_error_px=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0 valid=0 sample_hz=0 sample_ms=0.0681016 sample_age_ms=0 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+frames=1008 frames_with_skeleton=0 gyro_packets=0 gyro_stops=0 exit=0

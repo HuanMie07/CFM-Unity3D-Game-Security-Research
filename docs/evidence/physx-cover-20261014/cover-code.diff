@@ -1,0 +1,1588 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -25,14 +25,18 @@
+ target_include_directories(cfm_gyro PUBLIC include)
+ target_compile_options(cfm_gyro PRIVATE -Wall -Wextra)
+ 
++add_library(cfm_collision STATIC src/collision.cpp)
++target_include_directories(cfm_collision PUBLIC include)
++target_compile_options(cfm_collision PRIVATE -Wall -Wextra)
++
+ add_library(cfm_core STATIC src/core.cpp)
+ target_include_directories(cfm_core PUBLIC include)
+-target_link_libraries(cfm_core PUBLIC cfm_gyro)
++target_link_libraries(cfm_core PUBLIC cfm_gyro cfm_collision)
+ target_compile_options(cfm_core PRIVATE -Wall -Wextra)
+ 
+-add_library(cfm_reader STATIC src/reader.cpp src/live_reader.cpp)
++add_library(cfm_reader STATIC src/reader.cpp src/live_reader.cpp src/physx_reader.cpp)
+ target_include_directories(cfm_reader PUBLIC include)
+-target_link_libraries(cfm_reader PUBLIC cfm_core)
++target_link_libraries(cfm_reader PUBLIC cfm_core Threads::Threads)
+ target_compile_options(cfm_reader PRIVATE -Wall -Wextra)
+ 
+ add_library(cfm_input STATIC src/input.cpp)
+@@ -62,6 +66,9 @@
+ add_executable(reader_benchmark tools/reader_benchmark.cpp)
+ target_link_libraries(reader_benchmark PRIVATE cfm_reader Threads::Threads)
+ 
++add_executable(cover_probe tools/cover_probe.cpp)
++target_link_libraries(cover_probe PRIVATE cfm_reader Threads::Threads)
++
+ if(CFM_BUILD_OVERLAY)
+     if(NOT ANDROID)
+         message(FATAL_ERROR "The native overlay target is Android-only; build host tests without CFM_BUILD_OVERLAY")
+@@ -82,7 +89,7 @@
+     target_compile_options(cfm_overlay PRIVATE -Wall -Wextra)
+     target_link_libraries(cfm_overlay PRIVATE cfm_reader cfm_core cfm_driver cfm_gyro cfm_input cfm_ui cfm_imgui_gl
+         android log dl EGL GLESv3 Threads::Threads)
+-    install(TARGETS cfm_overlay driver_probe RUNTIME DESTINATION bin)
++    install(TARGETS cfm_overlay driver_probe reader_benchmark cover_probe RUNTIME DESTINATION bin)
+ endif()
+ 
+ if(CFM_BUILD_TESTS)
+@@ -99,7 +106,11 @@
+     target_link_libraries(input_tests PRIVATE cfm_input)
+     add_executable(ui_tests tests/ui_tests.cpp)
+     target_link_libraries(ui_tests PRIVATE cfm_ui)
+-    foreach(test_target IN ITEMS gyro_tests driver_tests core_tests live_reader_tests input_tests ui_tests)
++    add_executable(cover_tests tests/cover_tests.cpp)
++    target_link_libraries(cover_tests PRIVATE cfm_core)
++    add_executable(physx_reader_tests tests/physx_reader_tests.cpp)
++    target_link_libraries(physx_reader_tests PRIVATE cfm_reader)
++    foreach(test_target IN ITEMS gyro_tests driver_tests core_tests live_reader_tests input_tests ui_tests cover_tests physx_reader_tests)
+         # The checks use assert; keep them active under Release builds too.
+         target_compile_options(${test_target} PRIVATE -Wall -Wextra -UNDEBUG)
+         add_test(NAME ${test_target} COMMAND ${test_target})
+--- a/include/cfm/collision.hpp
++++ b/include/cfm/collision.hpp
+@@ -0,0 +1,64 @@
++#pragma once
++#include "cfm/core.hpp"
++#include <memory>
++#include <string>
++
++namespace cfm {
++struct Quaternion { float x=0,y=0,z=0,w=1; };
++struct Pose { Quaternion rotation{}; Vec3 position{}; };
++struct MeshScale { Vec3 scale{1,1,1}; Quaternion rotation{}; };
++bool ValidPose(const Pose&);
++Vec3 Rotate(Quaternion,Vec3);
++Pose Compose(const Pose&,const Pose&);
++Pose Inverse(const Pose&);
++Vec3 TransformPoint(const Pose&,Vec3);
++Vec3 ScalePoint(const MeshScale&,Vec3);
++
++struct Triangle { Vec3 a{},b{},c{}; };
++enum class GeometryKind { Sphere, Plane, Capsule, Box, Mesh };
++class CollisionMesh {
++public:
++    static std::shared_ptr<const CollisionMesh> Build(std::vector<Triangle>);
++    std::size_t triangle_count() const;
++private:
++    struct Data;
++    explicit CollisionMesh(std::shared_ptr<const Data>);
++    std::shared_ptr<const Data> data_;
++    friend class CollisionScene;
++};
++struct Collider {
++    std::uint64_t id=0;
++    GeometryKind kind=GeometryKind::Box;
++    Pose pose{};
++    MeshScale mesh_scale{};
++    Vec3 half_extents{};
++    float radius=0,half_height=0;
++    std::shared_ptr<const CollisionMesh> mesh;
++};
++enum class Occlusion { Unknown, Clear, Blocked };
++struct RayResult { Occlusion state=Occlusion::Unknown; std::uint64_t collider=0; float fraction=0; };
++class CollisionScene {
++public:
++    static std::shared_ptr<const CollisionScene> Build(std::vector<Collider>);
++    // A finite segment, with only a 1 mm numerical margin at either end.
++    RayResult raycast(Vec3 from,Vec3 to) const;
++    std::size_t collider_count() const;
++    std::size_t triangle_count() const;
++private:
++    struct Data;
++    explicit CollisionScene(std::shared_ptr<const Data>);
++    std::shared_ptr<const Data> data_;
++};
++struct CoverSnapshot {
++    std::uint64_t world_id=0,game_id=0,physics_scene=0,timestamp_ms=0;
++    std::shared_ptr<const CollisionScene> model;
++    std::string error;
++    bool fresh(std::uint64_t world,std::uint64_t game,std::uint64_t scene,
++               std::uint64_t now,std::uint64_t max_age=150) const;
++};
++// Rendered camera, not a newer Transform pose. Orthographic/degenerate views
++// are rejected because they have no unique perspective eye point.
++std::optional<Vec3> CameraOrigin(const Matrix4&);
++std::optional<Vec3> UnprojectAtDepth(const Matrix4&,Vec2 screen,Vec3 depth_point,
++                                   float width,float height);
++} // namespace cfm
+--- a/include/cfm/core.hpp
++++ b/include/cfm/core.hpp
+@@ -3,11 +3,13 @@
+ #include <array>
+ #include <cstdint>
+ #include <functional>
++#include <memory>
+ #include <optional>
+ #include <string>
+ #include <vector>
+ 
+ namespace cfm {
++struct CoverSnapshot;
+ struct Vec2 { float x = 0, y = 0; };
+ struct Vec3 { float x = 0, y = 0, z = 0; };
+ // Row-major view-projection matrix; clip = matrix * column(world, 1).
+@@ -46,6 +48,8 @@
+     bool valid = false;
+     // Records the roster interpretation used by this snapshot.
+     bool free_for_all = false;
++    std::uint64_t world_id=0,game_id=0,physics_scene=0;
++    std::shared_ptr<const CoverSnapshot> cover;
+     float width = 0, height = 0, horizontal_fov = 0;
+     Matrix4 view_projection{};
+     // Local input/weapon state belongs to this actor snapshot. Missing reads
+@@ -98,6 +102,7 @@
+ struct AimConfig {
+     bool enabled = false;
+     bool show_radius = false;
++    bool cover_check = false;
+     AimPart part = AimPart::Head;
+     AimTrigger trigger = AimTrigger::Always;
+     AimPriority priority = AimPriority::Crosshair;
+@@ -105,7 +110,12 @@
+     std::uint64_t max_frame_age_ms = 150;
+     GyroConfig gyro{};
+ };
+-struct Target { std::uint64_t id = 0; Vec2 screen{}; float center_distance = 0; };
++struct Target {
++    std::uint64_t id = 0; Vec2 screen{}; float center_distance = 0;
++    Vec3 world{};
++    const char* point_name="selected";
++    bool cover_fallback=false;
++};
+ 
+ std::optional<Vec2> Project(const Matrix4&, Vec3, float width, float height);
+ bool ClipSegment(Segment&, float width, float height);
+@@ -116,7 +126,7 @@
+ const char* AimPartName(AimPart);
+ const char* AimTriggerName(AimTrigger);
+ const char* AimPriorityName(AimPriority);
+-std::optional<Target> SelectTarget(const Frame&, const AimConfig&);
++std::optional<Target> SelectTarget(const Frame&, const AimConfig&,std::uint64_t now_ms=0);
+ Frame DemoFrame(float width, float height, std::uint64_t now_ms);
+ 
+ // The writer receives (x, y, enable). A pending stop is retried after failures.
+--- a/include/cfm/physx_reader.hpp
++++ b/include/cfm/physx_reader.hpp
+@@ -0,0 +1,30 @@
++#pragma once
++#include "cfm/collision.hpp"
++#include "cfm/reader.hpp"
++
++namespace cfm {
++// Layouts are verified against the running CF 1.0.580.880 Unity ARM64 build.
++// No game function calls, hooks, or memory writes are performed here.
++class PhysxReader {
++public:
++    PhysxReader(MemoryRead,std::uint64_t unity_base,std::uint64_t il2cpp_base);
++    ~PhysxReader();
++    std::shared_ptr<const CoverSnapshot> read(std::uint64_t world,std::uint64_t game,
++                                            std::uint64_t timestamp_ms);
++private:
++    struct Impl;
++    std::unique_ptr<Impl> impl_;
++};
++class CoverSampler {
++public:
++    struct Stats { std::uint64_t attempts=0,successes=0; double last_ms=0; };
++    CoverSampler(MemoryRead,std::uint64_t unity_base,std::uint64_t il2cpp_base);
++    ~CoverSampler();
++    void request(const Frame&,bool enabled);
++    std::shared_ptr<const CoverSnapshot> snapshot(Stats&) const;
++    void stop();
++private:
++    struct Impl;
++    std::unique_ptr<Impl> impl_;
++};
++} // namespace cfm
+--- a/src/collision.cpp
++++ b/src/collision.cpp
+@@ -0,0 +1,280 @@
++#include "cfm/collision.hpp"
++#include <algorithm>
++#include <cmath>
++#include <limits>
++#include <numeric>
++
++namespace cfm {
++namespace {
++Vec3 Add(Vec3 a,Vec3 b){return {a.x+b.x,a.y+b.y,a.z+b.z};}
++Vec3 Sub(Vec3 a,Vec3 b){return {a.x-b.x,a.y-b.y,a.z-b.z};}
++Vec3 Mul(Vec3 a,float s){return {a.x*s,a.y*s,a.z*s};}
++float Dot(Vec3 a,Vec3 b){return a.x*b.x+a.y*b.y+a.z*b.z;}
++Vec3 Cross(Vec3 a,Vec3 b){return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}
++bool Finite(Vec3 v){return std::isfinite(v.x)&&std::isfinite(v.y)&&std::isfinite(v.z);}
++bool ValidQuat(Quaternion q){
++    const float n=q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w;
++    return std::isfinite(n)&&std::abs(n-1)<0.01f;
++}
++Quaternion Conjugate(Quaternion q){return {-q.x,-q.y,-q.z,q.w};}
++Quaternion Product(Quaternion a,Quaternion b){
++    return {a.w*b.x+a.x*b.w+a.y*b.z-a.z*b.y,
++            a.w*b.y-a.x*b.z+a.y*b.w+a.z*b.x,
++            a.w*b.z+a.x*b.y-a.y*b.x+a.z*b.w,
++            a.w*b.w-a.x*b.x-a.y*b.y-a.z*b.z};
++}
++bool ValidScale(const MeshScale& s){
++    return Finite(s.scale)&&ValidQuat(s.rotation)&&
++        std::abs(s.scale.x)>0.000001f&&std::abs(s.scale.y)>0.000001f&&std::abs(s.scale.z)>0.000001f;
++}
++Vec3 Unscale(const MeshScale& s,Vec3 v){
++    v=Rotate(s.rotation,v);v={v.x/s.scale.x,v.y/s.scale.y,v.z/s.scale.z};
++    return Rotate(Conjugate(s.rotation),v);
++}
++float Component(Vec3 p,int axis){return axis==0?p.x:axis==1?p.y:p.z;}
++struct Bounds {
++    Vec3 min{INFINITY,INFINITY,INFINITY},max{-INFINITY,-INFINITY,-INFINITY};
++    void add(Vec3 v){
++        min={std::min(min.x,v.x),std::min(min.y,v.y),std::min(min.z,v.z)};
++        max={std::max(max.x,v.x),std::max(max.y,v.y),std::max(max.z,v.z)};
++    }
++    void add(const Bounds& b){add(b.min);add(b.max);}
++    bool valid() const{return Finite(min)&&Finite(max)&&min.x<=max.x&&min.y<=max.y&&min.z<=max.z;}
++};
++struct Ray { Vec3 from{},delta{}; float low=0,high=1; };
++bool Slabs(const Bounds& b,const Ray& ray,float& low,float& high){
++    low=ray.low;high=ray.high;
++    for(int i=0;i<3;++i){
++        const double p=Component(ray.from,i),d=Component(ray.delta,i);
++        const double min=Component(b.min,i),max=Component(b.max,i);
++        if(std::abs(d)<1e-14){if(p<min||p>max)return false;continue;}
++        double a=(min-p)/d,c=(max-p)/d;if(a>c)std::swap(a,c);
++        low=std::max(low,static_cast<float>(a));high=std::min(high,static_cast<float>(c));
++        if(low>high)return false;
++    }
++    return true;
++}
++struct Bvh {
++    struct Node { Bounds bounds;std::uint32_t begin=0,count=0,left=0,right=0; };
++    std::vector<Node> nodes;
++    std::vector<std::uint32_t> order;
++    void build(const std::vector<Bounds>& bounds){
++        order.resize(bounds.size());std::iota(order.begin(),order.end(),0);
++        nodes.clear();nodes.reserve(bounds.size()*2);
++        if(!bounds.empty())split(bounds,0,static_cast<std::uint32_t>(bounds.size()));
++    }
++    std::uint32_t split(const std::vector<Bounds>& bounds,std::uint32_t begin,std::uint32_t count){
++        const auto index=static_cast<std::uint32_t>(nodes.size());nodes.push_back({});
++        Bounds box,centres;
++        for(std::uint32_t i=begin;i<begin+count;++i){
++            const auto& b=bounds[order[i]];box.add(b);centres.add(Mul(Add(b.min,b.max),0.5f));
++        }
++        nodes[index].bounds=box;
++        if(count<=4){nodes[index].begin=begin;nodes[index].count=count;return index;}
++        const auto ext=Sub(centres.max,centres.min);
++        const int axis=ext.x>=ext.y&&ext.x>=ext.z?0:ext.y>=ext.z?1:2;
++        const auto middle=begin+count/2;
++        std::nth_element(order.begin()+begin,order.begin()+middle,order.begin()+begin+count,
++            [&](auto a,auto b){return Component(Add(bounds[a].min,bounds[a].max),axis)<
++                                     Component(Add(bounds[b].min,bounds[b].max),axis);});
++        const auto left=split(bounds,begin,count/2),right=split(bounds,middle,count-count/2);
++        nodes[index].left=left;nodes[index].right=right;return index;
++    }
++    template<class F> void visit(Ray ray,float& nearest,F&& hit)const{
++        if(nodes.empty())return;
++        // Balanced trees and the bounded input sizes keep stack depth < 32.
++        std::array<std::uint32_t,64> stack{};std::size_t size=1;
++        while(size){
++            const auto& n=nodes[stack[--size]];float low=0,high=0;
++            ray.high=nearest;if(!Slabs(n.bounds,ray,low,high))continue;
++            if(n.count){for(auto i=n.begin;i<n.begin+n.count;++i)hit(order[i],nearest);}
++            else {stack[size++]=n.left;stack[size++]=n.right;}
++        }
++    }
++};
++Bounds TriangleBounds(const Triangle& t){Bounds b;b.add(t.a);b.add(t.b);b.add(t.c);return b;}
++bool TriangleHit(const Triangle& t,const Ray& r,float& distance){
++    const auto e1=Sub(t.b,t.a),e2=Sub(t.c,t.a),p=Cross(r.delta,e2);
++    const double det=Dot(e1,p);
++    const double tolerance=1e-8*std::sqrt(double(Dot(e1,e1))*Dot(e2,e2)*Dot(r.delta,r.delta));
++    if(std::abs(det)<=tolerance)return false;
++    const auto v=Sub(r.from,t.a);const double u=Dot(v,p)/det;
++    if(u<0||u>1)return false;
++    const auto q=Cross(v,e1);const double w=Dot(r.delta,q)/det;
++    if(w<0||u+w>1)return false;
++    const double f=Dot(e2,q)/det;
++    if(f<r.low||f>distance)return false;
++    distance=static_cast<float>(f);return true;
++}
++bool SphereHit(Vec3 centre,float radius,const Ray& ray,float& nearest){
++    const auto p=Sub(ray.from,centre);
++    const double a=Dot(ray.delta,ray.delta),b=Dot(p,ray.delta),c=Dot(p,p)-radius*radius;
++    if(c<=0){nearest=ray.low;return true;}
++    const double discriminant=b*b-a*c;if(a<=1e-20||discriminant<0)return false;
++    const double f=(-b-std::sqrt(discriminant))/a;
++    if(f<ray.low||f>nearest)return false;
++    nearest=static_cast<float>(f);return true;
++}
++bool CapsuleHit(float radius,float half,const Ray& ray,float& nearest){
++    const auto p=ray.from,d=ray.delta;
++    const float cx=std::clamp(p.x,-half,half);
++    if(Dot(Sub(p,{cx,0,0}),Sub(p,{cx,0,0}))<=radius*radius){nearest=ray.low;return true;}
++    bool found=false;
++    const double a=double(d.y)*d.y+double(d.z)*d.z;
++    const double b=double(p.y)*d.y+double(p.z)*d.z,c=double(p.y)*p.y+double(p.z)*p.z-radius*radius;
++    const double disc=b*b-a*c;
++    if(a>1e-20&&disc>=0){
++        const double f=(-b-std::sqrt(disc))/a,x=p.x+d.x*f;
++        if(f>=ray.low&&f<=nearest&&x>=-half&&x<=half){nearest=static_cast<float>(f);found=true;}
++    }
++    found=SphereHit({-half,0,0},radius,ray,nearest)||found;
++    found=SphereHit({half,0,0},radius,ray,nearest)||found;
++    return found;
++}
++template<std::size_t N> bool Solve(std::array<std::array<double,N+1>,N>& a,std::array<double,N>& out){
++    for(std::size_t i=0;i<N;++i){
++        auto best=i;for(auto j=i+1;j<N;++j)if(std::abs(a[j][i])>std::abs(a[best][i]))best=j;
++        if(!std::isfinite(a[best][i])||std::abs(a[best][i])<1e-12)return false;
++        std::swap(a[i],a[best]);const auto pivot=a[i][i];
++        for(auto j=i;j<=N;++j)a[i][j]/=pivot;
++        for(std::size_t j=0;j<N;++j)if(j!=i){
++            const auto factor=a[j][i];for(auto k=i;k<=N;++k)a[j][k]-=factor*a[i][k];
++        }
++    }
++    for(std::size_t i=0;i<N;++i){out[i]=a[i][N];if(!std::isfinite(out[i]))return false;}
++    return true;
++}
++}
++
++bool ValidPose(const Pose& p){return Finite(p.position)&&ValidQuat(p.rotation);}
++Vec3 Rotate(Quaternion q,Vec3 v){
++    const Vec3 xyz{q.x,q.y,q.z};const auto t=Mul(Cross(xyz,v),2);
++    return Add(v,Add(Mul(t,q.w),Cross(xyz,t)));
++}
++Pose Compose(const Pose& a,const Pose& b){return {Product(a.rotation,b.rotation),TransformPoint(a,b.position)};}
++Pose Inverse(const Pose& p){const auto q=Conjugate(p.rotation);return {q,Rotate(q,Mul(p.position,-1))};}
++Vec3 TransformPoint(const Pose& p,Vec3 v){return Add(Rotate(p.rotation,v),p.position);}
++Vec3 ScalePoint(const MeshScale& s,Vec3 v){
++    v=Rotate(s.rotation,v);v={v.x*s.scale.x,v.y*s.scale.y,v.z*s.scale.z};
++    return Rotate(Conjugate(s.rotation),v);
++}
++
++struct CollisionMesh::Data {std::vector<Triangle> triangles;Bounds bounds;Bvh bvh;};
++CollisionMesh::CollisionMesh(std::shared_ptr<const Data> d):data_(std::move(d)){}
++std::shared_ptr<const CollisionMesh> CollisionMesh::Build(std::vector<Triangle> triangles){
++    if(triangles.empty()||triangles.size()>300000)return {};
++    auto data=std::make_shared<Data>();data->triangles=std::move(triangles);
++    std::vector<Bounds> boxes;boxes.reserve(data->triangles.size());
++    for(const auto& t:data->triangles){
++        if(!Finite(t.a)||!Finite(t.b)||!Finite(t.c))return {};
++        const auto b=TriangleBounds(t);data->bounds.add(b);boxes.push_back(b);
++    }
++    data->bvh.build(boxes);
++    return std::shared_ptr<const CollisionMesh>(new CollisionMesh(std::move(data)));
++}
++std::size_t CollisionMesh::triangle_count()const{return data_->triangles.size();}
++
++struct CollisionScene::Data {
++    std::vector<Collider> colliders;std::vector<std::uint32_t> bounded,planes;
++    Bvh bvh;std::size_t triangles=0;
++};
++CollisionScene::CollisionScene(std::shared_ptr<const Data> d):data_(std::move(d)){}
++std::shared_ptr<const CollisionScene> CollisionScene::Build(std::vector<Collider> colliders){
++    if(colliders.size()>50000)return {};
++    auto data=std::make_shared<Data>();data->colliders=std::move(colliders);
++    std::vector<Bounds> boxes;
++    for(std::uint32_t i=0;i<data->colliders.size();++i){
++        const auto& c=data->colliders[i];if(!ValidPose(c.pose))return {};
++        Bounds local;
++        if(c.kind==GeometryKind::Plane){data->planes.push_back(i);continue;}
++        if(c.kind==GeometryKind::Mesh){
++            if(!c.mesh||!ValidScale(c.mesh_scale))return {};
++            local=c.mesh->data_->bounds;data->triangles+=c.mesh->triangle_count();
++        }else{
++            Vec3 ext=c.half_extents;
++            if(c.kind==GeometryKind::Sphere||c.kind==GeometryKind::Capsule){
++                if(!std::isfinite(c.radius)||c.radius<=0||!std::isfinite(c.half_height)||c.half_height<0)return {};
++                ext={c.radius+(c.kind==GeometryKind::Capsule?c.half_height:0),c.radius,c.radius};
++            }
++            if(!Finite(ext)||ext.x<=0||ext.y<=0||ext.z<=0)return {};
++            local.min=Mul(ext,-1);local.max=ext;
++        }
++        Bounds world;
++        for(int corner=0;corner<8;++corner){
++            Vec3 v{corner&1?local.max.x:local.min.x,corner&2?local.max.y:local.min.y,
++                   corner&4?local.max.z:local.min.z};
++            if(c.kind==GeometryKind::Mesh)v=ScalePoint(c.mesh_scale,v);
++            world.add(TransformPoint(c.pose,v));
++        }
++        if(!world.valid())return {};
++        data->bounded.push_back(i);boxes.push_back(world);
++    }
++    data->bvh.build(boxes);
++    return std::shared_ptr<const CollisionScene>(new CollisionScene(std::move(data)));
++}
++RayResult CollisionScene::raycast(Vec3 from,Vec3 to)const{
++    if(!Finite(from)||!Finite(to)||!data_)return {};
++    const auto delta=Sub(to,from);const float length=std::sqrt(Dot(delta,delta));
++    if(!std::isfinite(length)||length<=0.002f)return {};
++    Ray world{from,delta,0.001f/length,1-0.001f/length};
++    float nearest=world.high;RayResult result{Occlusion::Clear,0,1};
++    const auto check=[&](std::uint32_t index,float& f){
++        const auto& c=data_->colliders[index];const auto inv=Inverse(c.pose);
++        Ray local{TransformPoint(inv,from),Rotate(inv.rotation,delta),world.low,f};
++        bool hit=false;
++        switch(c.kind){
++        case GeometryKind::Box:{
++            const Bounds b{Mul(c.half_extents,-1),c.half_extents};float hi=0,lo=0;
++            hit=Slabs(b,local,lo,hi);if(hit)f=lo;break;
++        }
++        case GeometryKind::Sphere:hit=SphereHit({},c.radius,local,f);break;
++        case GeometryKind::Capsule:hit=CapsuleHit(c.radius,c.half_height,local,f);break;
++        case GeometryKind::Plane:
++            if(std::abs(local.delta.x)>1e-12f){
++                const float t=-local.from.x/local.delta.x;hit=t>=world.low&&t<=f;if(hit)f=t;
++            }break;
++        case GeometryKind::Mesh:{
++            local.from=Unscale(c.mesh_scale,local.from);local.delta=Unscale(c.mesh_scale,local.delta);
++            const auto& mesh=*c.mesh->data_;
++            mesh.bvh.visit(local,f,[&](auto j,float& t){if(TriangleHit(mesh.triangles[j],local,t))hit=true;});
++            break;
++        }
++        }
++        if(hit)result={Occlusion::Blocked,c.id,f};
++    };
++    data_->bvh.visit(world,nearest,[&](auto i,float& f){check(data_->bounded[i],f);});
++    for(auto i:data_->planes)check(i,nearest);
++    return result;
++}
++std::size_t CollisionScene::collider_count()const{return data_->colliders.size();}
++std::size_t CollisionScene::triangle_count()const{return data_->triangles;}
++bool CoverSnapshot::fresh(std::uint64_t world,std::uint64_t game,std::uint64_t scene,
++                          std::uint64_t now,std::uint64_t age)const{
++    return model&&error.empty()&&world&&game&&scene&&world==world_id&&game==game_id&&scene==physics_scene&&
++           timestamp_ms&&now>=timestamp_ms&&now-timestamp_ms<=age;
++}
++std::optional<Vec3> CameraOrigin(const Matrix4& matrix){
++    const auto& m=matrix.v;
++    if(double(m[12])*m[12]+double(m[13])*m[13]+double(m[14])*m[14]<1e-12)return {};
++    std::array<std::array<double,4>,3> a{};
++    const int rows[]={0,1,3};
++    for(int i=0;i<3;++i)for(int j=0;j<4;++j)a[i][j]=j==3?-m[rows[i]*4+j]:m[rows[i]*4+j];
++    std::array<double,3> out{};if(!Solve(a,out))return {};
++    const Vec3 eye{static_cast<float>(out[0]),static_cast<float>(out[1]),static_cast<float>(out[2])};
++    return Finite(eye)?std::optional<Vec3>(eye):std::nullopt;
++}
++std::optional<Vec3> UnprojectAtDepth(const Matrix4& matrix,Vec2 screen,Vec3 point,float width,float height){
++    if(width<=0||height<=0||!Finite(point)||!std::isfinite(screen.x)||!std::isfinite(screen.y))return {};
++    const auto& m=matrix.v;
++    const double w=double(m[12])*point.x+double(m[13])*point.y+double(m[14])*point.z+m[15];
++    if(!std::isfinite(w)||w<=0.0001)return {};
++    const double z=(double(m[8])*point.x+double(m[9])*point.y+double(m[10])*point.z+m[11])/w;
++    const double rhs[]={2.0*screen.x/width-1,1-2.0*screen.y/height,z,1};
++    std::array<std::array<double,5>,4> a{};
++    for(int i=0;i<4;++i){for(int j=0;j<4;++j)a[i][j]=m[i*4+j];a[i][4]=rhs[i];}
++    std::array<double,4> out{};if(!Solve(a,out)||std::abs(out[3])<1e-12)return {};
++    const Vec3 result{static_cast<float>(out[0]/out[3]),static_cast<float>(out[1]/out[3]),
++                      static_cast<float>(out[2]/out[3])};
++    return Finite(result)?std::optional<Vec3>(result):std::nullopt;
++}
++} // namespace cfm
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -1,4 +1,5 @@
+ #include "cfm/core.hpp"
++#include "cfm/collision.hpp"
+ #include <algorithm>
+ #include <cmath>
+ #include <cstdio>
+@@ -86,6 +87,66 @@
+         return ProjectJoint(frame,actor,Bone::Chest);
+     }
+     return {};
++}
++std::optional<Vec3> AimWorldPoint(const Frame& frame,const Actor& actor,AimPart part,Vec2 screen){
++    const auto& spine=actor.joints[Idx(Bone::Chest)];
++    if(part==AimPart::Head){
++        const auto& head=actor.joints[Idx(Bone::Head)];
++        return head.valid?UnprojectAtDepth(frame.view_projection,screen,head.world,frame.width,frame.height):std::nullopt;
++    }
++    if(!spine.valid)return {};
++    if(part==AimPart::Abdomen)return spine.world;
++    const auto& neck=actor.joints[Idx(Bone::Neck)];if(!neck.valid)return {};
++    return Vec3{spine.world.x+(neck.world.x-spine.world.x)*0.65f,
++                spine.world.y+(neck.world.y-spine.world.y)*0.65f,
++                spine.world.z+(neck.world.z-spine.world.z)*0.65f};
++}
++std::optional<Target> ActorTarget(const Frame& frame,const Actor& actor,const AimConfig& config,
++                                const std::optional<Vec3>& eye){
++    const auto candidate=[&](Vec2 screen,const std::optional<Vec3>& world,const char* name,bool fallback)
++        ->std::optional<Target>{
++        if(!InViewport(screen,frame.width,frame.height))return {};
++        const float distance=ScreenDistance(screen,{frame.width*0.5f,frame.height*0.5f});
++        if(distance>config.radius_pixels)return {};
++        if(config.cover_check&&(!world||!eye||frame.cover->model->raycast(*eye,*world).state!=Occlusion::Clear))return {};
++        return Target{actor.id,screen,distance,world.value_or(Vec3{}),name,fallback};
++    };
++    const auto selected=AimPoint(frame,actor,config.part);
++    if(selected){
++        const auto target=candidate(*selected,AimWorldPoint(frame,actor,config.part,*selected),AimPartName(config.part),false);
++        if(target)return target;
++    }
++    if(!config.cover_check)return {};
++    std::optional<Target> best;
++    const auto keep=[&](const std::optional<Target>& t){
++        if(t&&(!best||t->center_distance<best->center_distance))best=t;
++    };
++    // The selected part wins even when another point is closer to the reticle.
++    // Only after it fails do other exposed parts compete by reticle distance.
++    for(auto part:{AimPart::Head,AimPart::Chest,AimPart::Abdomen})if(part!=config.part){
++        const auto point=AimPoint(frame,actor,part);
++        if(point)keep(candidate(*point,AimWorldPoint(frame,actor,part,*point),AimPartName(part),true));
++    }
++    static constexpr std::array<const char*,kBoneCount> names{{
++        "head","neck","abdomen","pelvis","left-shoulder","left-upper-arm","left-elbow","left-hand",
++        "right-shoulder","right-upper-arm","right-elbow","right-hand","left-thigh","left-knee","left-ankle",
++        "right-thigh","right-knee","right-ankle","left-toes","right-toes"
++    }};
++    const auto world_candidate=[&](Vec3 p,const char* name){
++        const auto projected=Project(frame.view_projection,p,frame.width,frame.height);
++        if(projected)keep(candidate(*projected,p,name,true));
++    };
++    for(std::size_t i=Idx(Bone::Pelvis);i<kBoneCount;++i)if(actor.joints[i].valid)
++        world_candidate(actor.joints[i].world,names[i]);
++    // A short exposed section can lie between two obstructed joints.
++    for(const auto& edge:edges){
++        const auto& a=actor.joints[Idx(edge.first)];const auto& b=actor.joints[Idx(edge.second)];
++        if(!a.valid||!b.valid)continue;
++        for(float t:{0.25f,0.5f,0.75f})
++            world_candidate({a.world.x+(b.world.x-a.world.x)*t,a.world.y+(b.world.y-a.world.y)*t,
++                             a.world.z+(b.world.z-a.world.z)*t},names[Idx(edge.second)]);
++    }
++    return best;
+ }
+ bool DrawActor(const Actor& actor,const DrawConfig& config) {
+     return actor.alive && (actor.enemy || config.free_for_all);
+@@ -248,19 +309,24 @@
+     }
+     return "unknown";
+ }
+-std::optional<Target> SelectTarget(const Frame& frame, const AimConfig& config) {
++std::optional<Target> SelectTarget(const Frame& frame, const AimConfig& config,std::uint64_t now) {
+     if (!frame.valid || !Viewport(frame.width,frame.height) ||
+         !std::isfinite(config.radius_pixels) || config.radius_pixels<=0 ||
+         !std::isfinite(config.max_distance) || config.max_distance<=0) return {};
++    std::optional<Vec3> eye;
++    if(config.cover_check){
++        if(!frame.cover||!frame.cover->fresh(frame.world_id,frame.game_id,frame.physics_scene,
++                                           now?now:frame.timestamp_ms))return {};
++        eye=CameraOrigin(frame.view_projection);if(!eye)return {};
++    }
+     std::optional<Target> best;
+     float best_distance=0;
+     for (const auto& actor: frame.actors) {
+         if (!actor.alive || !actor.enemy || !actor.id || !std::isfinite(actor.distance) ||
+             actor.distance<0 || actor.distance>config.max_distance) continue;
+-        const auto p=AimPoint(frame,actor,config.part);
+-        if (!p || !InViewport(*p,frame.width,frame.height)) continue;
+-        const float distance=std::hypot(p->x-frame.width*0.5f,p->y-frame.height*0.5f);
+-        if (distance>config.radius_pixels) continue;
++        const auto target=ActorTarget(frame,actor,config,eye);
++        if(!target)continue;
++        const float distance=target->center_distance;
+         // The same viewport, radius, life, team, joint and range filters apply
+         // to both priorities. Break equal world distances by crosshair error,
+         // then actor ID, so actor-list order never decides the result.
+@@ -269,7 +335,7 @@
+         const bool better_distance=!best||actor.distance<best_distance||
+             (actor.distance==best_distance&&better_crosshair);
+         if (config.priority==AimPriority::Distance?better_distance:better_crosshair) {
+-            best=Target{actor.id,*p,distance};best_distance=actor.distance;
++            best=target;best_distance=actor.distance;
+         }
+     }
+     return best;
+@@ -293,7 +359,7 @@
+          (config.trigger==AimTrigger::ScopeOrFire && !frame.scoped.value_or(false)));
+     if (pulse_only && (frame.fire_pulse==consumed_fire_pulse_ || now-frame.timestamp_ms>50))
+         return stop();
+-    target_=SelectTarget(frame,config);
++    target_=SelectTarget(frame,config,now);
+     if (!target_) return stop();
+     const auto output=ProjectedTargetToGyro(target_->screen.x,target_->screen.y,
+         frame.width,frame.height,frame.horizontal_fov,config.gyro);
+--- a/src/live_reader.cpp
++++ b/src/live_reader.cpp
+@@ -557,6 +557,7 @@
+         if(!Read(read,cs,Static::WorldCamera,camera))return false;
+         if(!camera&&!Read(read,cs,Static::VRMainCamera,camera))return false;
+         if(!ReadCameraRenderMatrices(read,camera,frame.view_projection,frame.horizontal_fov))return false;
++        frame.world_id=world;frame.game_id=game;
+         std::uint64_t local_transform=0;Vec3 local_position{};
+         const bool have_local_position=Read(read,localpawn,0x18,local_transform)&&
+             ReadTransformPosition(read,local_transform,local_position);
+@@ -585,6 +586,8 @@
+         }
+         std::uint64_t check=0;std::int32_t check_count=0;
+         if(!Read(read,list,List::Items,check)||check!=items||!Read(read,list,List::Size,check_count)||check_count!=count){frame={};return false;}
++        if(!Read(read,wm,Field::WorldManagerGameWorld,check)||check!=world||
++           !Read(read,world,Field::BaseWorldGame,check)||check!=game){frame={};return false;}
+         if(!Read(read,local,Field::LocalPlayerController,check)||check!=controller||
+            !Read(read,controller,Field::ControllerPawn,check)||check!=localpawn){
+             ResetActions(frame);
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -1,6 +1,7 @@
+ #include "cfm/core.hpp"
+ #include "cfm/driver.hpp"
+ #include "cfm/live_reader.hpp"
++#include "cfm/physx_reader.hpp"
+ #include "cfm/input.hpp"
+ #include "cfm/platform.hpp"
+ #include "cfm/reader.hpp"
+@@ -54,7 +55,7 @@
+         "  --radius PX --max-distance N --speed N --sensitivity N --multiplier N\n"
+         "  --trigger always|fire|scope|scope-or-fire --priority crosshair|distance\n"
+         "  --no-skeleton --no-boxes --no-top-lines --no-health --no-armor\n"
+-        "  --no-names --no-distances --no-count --free-for-all --menu --show-radius\n"
++        "  --no-names --no-distances --no-count --free-for-all --menu --show-radius --cover-check\n"
+         "  Volume up: open menu; volume down: close menu.\n"
+         "Live uses RT-hook 601/603/608; --read-backend proc uses read-only memory with RT-hook 608.\n"
+         "Inspect uses read-only /proc/PID/mem and never outputs gyro.\n"
+@@ -97,6 +98,7 @@
+                 out.aim.gyro.sensitivity=static_cast<int>(n);
+             } else if (arg=="--multiplier") out.aim.gyro.multiplier=static_cast<float>(number(i));
+             else if (arg=="--show-radius") out.aim.show_radius=true;
++            else if (arg=="--cover-check") out.aim.cover_check=true;
+             else if (arg=="--aim") {
+                 if (++i>=argc) throw std::invalid_argument("missing aim part");
+                 const std::string part=argv[i];
+@@ -135,6 +137,7 @@
+         if (out.mode!=Options::Mode::Demo && out.pid<=0) throw std::invalid_argument("--pid is required");
+         if (out.mode!=Options::Mode::Live && out.aim.enabled) throw std::invalid_argument("gyro is available only in --live");
+         if (read_backend_set && out.mode!=Options::Mode::Live) throw std::invalid_argument("--read-backend requires --live");
++        if (out.aim.cover_check && out.mode==Options::Mode::Demo) throw std::invalid_argument("--cover-check requires game memory");
+         if (out.seconds<0 || out.aim.radius_pixels<=0 || out.aim.radius_pixels>10000 ||
+             out.aim.max_distance<=0 || out.aim.max_distance>100000 || out.aim.gyro.aim_speed<=0 ||
+             out.aim.gyro.aim_speed>1000 || out.aim.gyro.multiplier<0 || out.aim.gyro.multiplier>10)
+@@ -204,16 +207,20 @@
+ struct ProcReader {
+     int fd=-1;
+     ~ProcReader() { if (fd>=0) ::close(fd); }
+-    std::uint64_t open(int pid) {
++    static std::uint64_t module(int pid,const char* name) {
+         const std::string path="/proc/"+std::to_string(pid);
+         std::ifstream maps(path+"/maps"); std::string line;
+         std::uint64_t base=0;
+         while (std::getline(maps,line)) {
+             std::istringstream row(line); std::string range,permissions,offset;
+-            if (!(row>>range>>permissions>>offset) || line.find("/libil2cpp.so")==std::string::npos) continue;
++            if (!(row>>range>>permissions>>offset) || line.find(std::string("/")+name)==std::string::npos) continue;
+             if (std::stoull(offset,nullptr,16)==0) { base=std::stoull(range.substr(0,range.find('-')),nullptr,16); break; }
+         }
+-        if (base) fd=::open((path+"/mem").c_str(),O_RDONLY|O_CLOEXEC);
++        return base;
++    }
++    std::uint64_t open(int pid) {
++        const auto base=module(pid,"libil2cpp.so");
++        if (base) fd=::open(("/proc/"+std::to_string(pid)+"/mem").c_str(),O_RDONLY|O_CLOEXEC);
+         return fd>=0?base:0;
+     }
+     bool read(std::uint64_t address,void* output,std::size_t count) {
+@@ -337,6 +344,9 @@
+     cfm::RtHookDriver driver;
+     ProcReader proc;
+     std::unique_ptr<cfm::GameReader> reader;
++    std::unique_ptr<cfm::CoverSampler> cover_sampler;
++    cfm::MemoryRead memory;
++    std::uint64_t unity_base=0;
+     cfm::CameraResolver camera;
+     std::unique_ptr<cfm::AimController> control;
+     std::uint64_t gyro_packets=0,gyro_stops=0;
+@@ -350,7 +360,6 @@
+         options.mode==Options::Mode::Inspect?"LIVE MEMORY / READ ONLY / NO GYRO":
+         options.read_backend==Options::ReadBackend::Proc?"PROC READ / RT-HOOK GYRO":"RT-HOOK / LIVE";
+     if (options.mode!=Options::Mode::Demo) {
+-        cfm::MemoryRead memory;
+         std::uint64_t base=0;
+         if (options.mode==Options::Mode::Live && options.read_backend==Options::ReadBackend::RtHook) {
+             if (!driver.attach(options.pid)) { std::cerr<<driver.error()<<'\n'; return 2; }
+@@ -381,7 +390,12 @@
+         // Each thread owns its provider state. In particular, the renderer
+         // never writes GameReader::error_ while the worker reads that string.
+         camera=cfm::MakeLiveProvider(memory,base).camera;
++        // /proc maps is used only for the module's real load address; memory
++        // reads keep the selected backend. No successful 603 query is assumed.
++        unity_base=ProcReader::module(options.pid,"libunity.so");
++        cover_sampler=std::make_unique<cfm::CoverSampler>(memory,unity_base,base);
+         std::cout<<"pid="<<options.pid<<" module=0x"<<std::hex<<base<<std::dec<<'\n';
++        std::cout<<"physx_unity=0x"<<std::hex<<unity_base<<std::dec<<" cover_check="<<options.aim.cover_check<<'\n';
+     }
+     IMGUI_CHECKVERSION(); ImGui::CreateContext();
+     auto& io=ImGui::GetIO(); io.IniFilename=nullptr; io.LogFilename=nullptr;
+@@ -404,6 +418,7 @@
+     if (reader) sampler.start(*reader, static_cast<float>(graphics.width), static_cast<float>(graphics.height),
+                               options.frame_rate,options.draw.free_for_all);
+     LiveSampler::Stats sample_stats{},last_sample_stats{};
++    cfm::CoverSampler::Stats cover_stats{},last_cover_stats{};
+     cfm::Matrix4 last_camera{};
+     float last_fov=0;
+     std::uint64_t last_camera_ms=0,camera_successes=0,camera_changes=0;
+@@ -485,6 +500,18 @@
+             std::cout<<'\n'<<std::flush;
+         }
+         if (options.aim.gyro.auto_orientation) options.aim.gyro.rotation=graphics.rotation;
++        if(cover_sampler){
++            if(options.aim.cover_check&&unity_base){
++                std::uint64_t scene=0;
++                if(memory(unity_base+0x143a8b8,&scene,sizeof(scene)))frame.physics_scene=scene;
++            }
++            cover_sampler->request(frame,options.aim.cover_check);
++            frame.cover=cover_sampler->snapshot(cover_stats);
++        }
++        // The cover worker may have published after the camera was read.
++        // Compare both snapshots against the current clock, keeping the
++        // actor timestamp unchanged so no read can renew old target data.
++        now=Now();
+         auto effective_aim=options.aim;
+         effective_aim.enabled=effective_aim.enabled && control && driver.gyro_ready() && !menu.blocks_aim();
+         if (control && !control->update(frame,effective_aim,now)) {
+@@ -517,6 +544,7 @@
+                      <<" distances="<<d.distances<<" count="<<d.enemy_count<<" free_for_all="<<d.free_for_all
+                      <<" aim_enabled="<<a.enabled<<" aim_part="<<cfm::AimPartName(a.part)
+                      <<" aim_trigger="<<cfm::AimTriggerName(a.trigger)<<" aim_priority="<<cfm::AimPriorityName(a.priority)
++                     <<" cover_check="<<a.cover_check
+                      <<" aim_radius="<<a.radius_pixels<<" aim_max_distance="<<a.max_distance
+                      <<" aim_speed="<<g.aim_speed<<" sensitivity="<<g.sensitivity
+                      <<" multiplier="<<g.multiplier<<" auto_orientation="<<g.auto_orientation
+@@ -591,6 +619,15 @@
+                      <<" aim_part="<<cfm::AimPartName(options.aim.part)
+                      <<" aim_trigger="<<cfm::AimTriggerName(options.aim.trigger)
+                      <<" aim_priority="<<cfm::AimPriorityName(options.aim.priority)
++                     <<" cover_check="<<options.aim.cover_check
++                     <<" cover_ready="<<(frame.cover&&frame.cover->fresh(frame.world_id,frame.game_id,frame.physics_scene,now))
++                     <<" cover_colliders="<<(frame.cover&&frame.cover->model?frame.cover->model->collider_count():0)
++                     <<" cover_triangles="<<(frame.cover&&frame.cover->model?frame.cover->model->triangle_count():0)
++                     <<" cover_hz="<<(cover_stats.successes-last_cover_stats.successes)*1000.0/elapsed
++                     <<" cover_ms="<<cover_stats.last_ms
++                     <<" cover_age_ms="<<(frame.cover&&now>=frame.cover->timestamp_ms?now-frame.cover->timestamp_ms:0)
++                     <<" aim_point="<<(control&&control->target()?control->target()->point_name:"none")
++                     <<" cover_fallback="<<(control&&control->target()?control->target()->cover_fallback:false)
+                      <<" local_fire="<<(frame.firing?(*frame.firing?"1":"0"):"unknown")
+                      <<" local_scope="<<(frame.scoped?(*frame.scoped?"1":"0"):"unknown")
+                      <<" local_weapon="<<(frame.weapon_type?std::to_string(static_cast<int>(*frame.weapon_type)):"unknown")
+@@ -607,8 +644,10 @@
+                      <<" camera_ok="<<camera_successes
+                      <<" camera_changes="<<camera_changes;
+             if (!state.empty()) std::cout<<" error="<<state;
++            if(frame.cover&&!frame.cover->error.empty())std::cout<<" cover_error="<<frame.cover->error;
+             std::cout<<'\n'<<std::flush; last_log=now; last_log_frame=frame_count;
+             last_sample_stats=sample_stats; camera_successes=camera_changes=0;
++            last_cover_stats=cover_stats;
+         }
+         next_frame+=frame_period;
+         const auto now_clock=std::chrono::steady_clock::now();
+@@ -616,6 +655,7 @@
+         else next_frame=now_clock;
+     }
+     sampler.stop();
++    if(cover_sampler)cover_sampler->stop();
+     input.stop();
+     if (control && !control->stop()) { std::cerr<<"GYRO stop failed: "<<driver.error()<<'\n'; result=4; }
+     control.reset(); driver.detach(); graphics.close(); ImGui::DestroyContext();
+--- a/src/physx_reader.cpp
++++ b/src/physx_reader.cpp
+@@ -0,0 +1,308 @@
++#include "cfm/physx_reader.hpp"
++#include <algorithm>
++#include <atomic>
++#include <chrono>
++#include <condition_variable>
++#include <cstring>
++#include <mutex>
++#include <thread>
++#include <unordered_map>
++#include <unordered_set>
++
++namespace cfm {
++namespace {
++constexpr std::uint64_t kSceneSlot=0x143a8b8,kLayersSlot=0xc8acdf0;
++bool Pointer(std::uint64_t p){return p>=0x10000&&p<(1ULL<<48)&&(p&7)==0;}
++template<class T>T At(const unsigned char* b,std::size_t offset){T v{};std::memcpy(&v,b+offset,sizeof(v));return v;}
++std::uint64_t Hash(const void* ptr,std::size_t n,std::uint64_t h=1469598103934665603ULL){
++    const auto* b=static_cast<const unsigned char*>(ptr);
++    for(std::size_t i=0;i<n;++i){h^=b[i];h*=1099511628211ULL;}return h;
++}
++std::uint64_t Now(){return std::chrono::duration_cast<std::chrono::milliseconds>(
++    std::chrono::steady_clock::now().time_since_epoch()).count();}
++}
++
++struct PhysxReader::Impl {
++    MemoryRead memory;std::uint64_t unity=0,il2cpp=0,scene=0,world=0,game=0,tick=0;
++    std::size_t bytes=0;std::chrono::steady_clock::time_point deadline;
++    std::string error;
++    struct MeshEntry {std::uint64_t tick=0,hash=0;std::shared_ptr<const CollisionMesh> model;};
++    std::unordered_map<std::uint64_t,MeshEntry> meshes;
++    std::uint64_t previous_hash=0;
++    std::shared_ptr<const CollisionScene> previous_model;
++    bool fail(const char* message){if(error.empty())error=message;return false;}
++    bool read(std::uint64_t a,void* p,std::size_t n){
++        if(!memory||a<0x10000||a>=(1ULL<<48)||n>(8U<<20)-bytes||
++           std::chrono::steady_clock::now()>deadline)return fail("PhysX read budget or address invalid");
++        bytes+=n;return memory(a,p,n)||fail("PhysX memory read failed");
++    }
++    template<class T>bool value(std::uint64_t address,T& v){v={};return read(address,&v,sizeof(v));}
++    bool layer_mask(std::uint32_t& mask){
++        std::uint64_t slot=0,klass=0,fields=0,name=0;
++        if(!value(il2cpp+kLayersSlot,slot)||!Pointer(slot)||!value(slot,klass)||!Pointer(klass)||
++           !value(klass+0x10,name)||!value(klass+0xa0,fields)||!Pointer(fields))return fail("Layers class unavailable");
++        std::array<char,7> text{};if(!read(name,text.data(),text.size())||std::strcmp(text.data(),"Layers"))
++            return fail("Unexpected Layers class");
++        std::array<std::int32_t,26> layers{};if(!read(fields,layers.data(),sizeof(layers)))return false;
++        // PhysicsUtil.TraceWorldStaticNoWater plus vehicle geometry. Pawn,
++        // first-person, trigger, water, UI and hollow layers are excluded.
++        mask=0;for(auto index:{2,5,6,7,25}){
++            const auto layer=layers[index];if(layer<0||layer>31)return fail("Invalid cover layer index");
++            mask|=std::uint32_t(1)<<layer;
++        }
++        if(layers[2]!=12||layers[5]!=14||layers[6]!=17||layers[7]!=18||layers[25]!=28)
++            return fail("Unsupported Unity layer mapping");
++        return true;
++    }
++    bool actor_pose(std::uint64_t address,const std::array<unsigned char,0x170>& a,Pose& pose){
++        const auto type=At<std::uint16_t>(a.data(),8);std::uint64_t source=0;
++        if(type==6){
++            source=address+0x90;
++            if(At<std::uint32_t>(a.data(),0x58)&0x40)source=At<std::uint64_t>(a.data(),0x60)+0xb0;
++            Pose again{};
++            if(!value(source,pose)||!value(source,again)||std::memcmp(&pose,&again,sizeof(pose)))
++                return fail("Static actor pose changed during read");
++        }else if(type==5){
++            Pose body_actor=At<Pose>(a.data(),0xb0),body_world=At<Pose>(a.data(),0x130),again{};
++            source=address+0xb0;
++            if(At<std::uint32_t>(a.data(),0x16c)&0x200){
++                source=At<std::uint64_t>(a.data(),0x60)+0xd0;
++                if(!value(source,body_actor))return false;
++            }
++            if(!value(source,again)||std::memcmp(&body_actor,&again,sizeof(again))||
++               !value(address+0x130,again)||std::memcmp(&body_world,&again,sizeof(again))||
++               !ValidPose(body_actor)||!ValidPose(body_world))return fail("Dynamic actor pose changed during read");
++            pose=Compose(body_world,Inverse(body_actor));
++        }else return fail("Unsupported rigid actor type");
++        return ValidPose(pose)||fail("Invalid rigid actor pose");
++    }
++    std::shared_ptr<const CollisionMesh> mesh(std::uint64_t p,int geometry,std::uint64_t& fingerprint){
++        if(!Pointer(p)){fail("Invalid collision mesh pointer");return {};}
++        auto cached=meshes.find(p);
++        if(cached!=meshes.end()&&cached->second.tick==tick){fingerprint=cached->second.hash;return cached->second.model;}
++        std::array<unsigned char,0xf0> h{},again{};
++        if(!read(p,h.data(),h.size()))return {};
++        const auto type=At<std::uint16_t>(h.data(),8);
++        const auto vtable=At<std::uint64_t>(h.data(),0);
++        std::vector<Triangle> triangles;std::uint64_t hash=0;
++        if(geometry==5){
++            if(type!=3||vtable!=unity+0x12a3a30){fail("Unsupported triangle mesh layout");return {};}
++            const auto nv=At<std::uint32_t>(h.data(),0x20),nt=At<std::uint32_t>(h.data(),0x24);
++            const auto vertices=At<std::uint64_t>(h.data(),0x28),indices=At<std::uint64_t>(h.data(),0x30);
++            const bool small=(h[0xe0]&2)!=0;
++            if(nv<3||nv>200000||nt<1||nt>300000||!Pointer(vertices)||!Pointer(indices)){
++                fail("Triangle mesh counts or storage invalid");return {};
++            }
++            std::vector<Vec3> v(nv);std::vector<unsigned char> ix(std::size_t(nt)*3*(small?2:4));
++            if(!read(vertices,v.data(),v.size()*sizeof(Vec3))||!read(indices,ix.data(),ix.size()))return {};
++            hash=Hash(h.data()+0x20,0x18);hash=Hash(&h[0xe0],1,hash);
++            hash=Hash(v.data(),v.size()*sizeof(Vec3),hash);hash=Hash(ix.data(),ix.size(),hash);
++            triangles.reserve(nt);
++            for(std::size_t i=0;i<std::size_t(nt)*3;i+=3){
++                std::array<std::uint32_t,3> x{};
++                for(int j=0;j<3;++j)x[j]=small?At<std::uint16_t>(ix.data(),(i+j)*2):At<std::uint32_t>(ix.data(),(i+j)*4);
++                if(x[0]>=nv||x[1]>=nv||x[2]>=nv){fail("Triangle index outside mesh");return {};}
++                triangles.push_back({v[x[0]],v[x[1]],v[x[2]]});
++            }
++            if(!read(p,again.data(),again.size())||std::memcmp(h.data()+0x20,again.data()+0x20,0x18)||
++               h[0xe0]!=again[0xe0]||At<std::uint64_t>(again.data(),0)!=vtable)
++                {fail("Triangle mesh changed during read");return {};}
++        }else{
++            if(type!=2||vtable!=unity+0x12a3210){fail("Unsupported convex mesh layout");return {};}
++            const auto edges=At<std::uint16_t>(h.data(),0x44);const auto nv=h[0x46],np=h[0x47];
++            const auto polygons=At<std::uint64_t>(h.data(),0x48);
++            if(nv<4||np<4||edges>4096||!Pointer(polygons)){fail("Convex mesh header invalid");return {};}
++            std::vector<unsigned char> poly(std::size_t(np)*20);
++            std::vector<Vec3> v(nv);
++            if(!read(polygons,poly.data(),poly.size())||!read(polygons+poly.size(),v.data(),v.size()*sizeof(Vec3)))return {};
++            std::size_t count=0;
++            for(std::size_t i=0;i<np;++i){
++                const auto base=At<std::uint16_t>(poly.data(),i*20+0x10);
++                const auto n=poly[i*20+0x12];
++                if(n<3||n>nv){fail("Convex polygon invalid");return {};}
++                count=std::max(count,std::size_t(base)+n);
++            }
++            if(count>65025){fail("Convex indices exceed budget");return {};}
++            std::vector<unsigned char> ix(count);
++            const auto index_ptr=polygons+std::size_t(np)*20+std::size_t(nv)*15+std::size_t(edges)*2;
++            if(!read(index_ptr,ix.data(),ix.size()))return {};
++            hash=Hash(h.data()+0x44,0xc);hash=Hash(poly.data(),poly.size(),hash);
++            hash=Hash(v.data(),v.size()*sizeof(Vec3),hash);hash=Hash(ix.data(),ix.size(),hash);
++            for(std::size_t i=0;i<np;++i){
++                const auto base=At<std::uint16_t>(poly.data(),i*20+0x10);
++                const auto n=poly[i*20+0x12];
++                for(std::size_t j=0;j<n;++j)if(ix[base+j]>=nv){fail("Convex vertex index outside mesh");return {};}
++                for(std::size_t j=1;j+1<n;++j)triangles.push_back({v[ix[base]],v[ix[base+j]],v[ix[base+j+1]]});
++            }
++            if(!read(p,again.data(),again.size())||std::memcmp(h.data()+0x44,again.data()+0x44,0xc)||
++               At<std::uint64_t>(again.data(),0)!=vtable){fail("Convex mesh changed during read");return {};}
++        }
++        // Mesh payloads are hashed every update, so refits and pointer reuse
++        // cannot indefinitely retain obsolete geometry with unchanged counts.
++        std::shared_ptr<const CollisionMesh> model;
++        if(cached!=meshes.end()&&cached->second.hash==hash)model=cached->second.model;
++        else model=CollisionMesh::Build(std::move(triangles));
++        if(!model){fail("Collision mesh contains invalid vertices");return {};}
++        meshes[p]={tick,hash,model};fingerprint=hash;return model;
++    }
++    bool shape(std::uint64_t p,std::uint32_t mask,const Pose& actor,
++               std::vector<Collider>& colliders,std::uint64_t& hash){
++        std::array<unsigned char,0xc8> s{},again{};
++        if(!Pointer(p)||!read(p,s.data(),s.size()))return fail("Shape storage unavailable");
++        if(At<std::uint64_t>(s.data(),0)!=unity+0x129da20||At<std::uint16_t>(s.data(),8)!=7)
++            return fail("Unsupported NpShape layout");
++        const auto layer=At<std::uint32_t>(s.data(),0x50);
++        if(layer>31)return fail("Invalid shape query layer");
++        if(!(mask&(std::uint32_t(1)<<layer)))return true;
++        const auto flags=At<std::uint32_t>(s.data(),0x38);
++        const auto stream_ptr=At<std::uint64_t>(s.data(),0x40);
++        std::array<unsigned char,0x68> stream{};
++        if((flags&0x45)&&(!Pointer(stream_ptr)||!read(stream_ptr,stream.data(),stream.size())))return false;
++        const auto shape_flags=(flags&0x40)?stream[0x34]:s[0x90];
++        if(!(shape_flags&2)||(shape_flags&4))return true;
++        const auto* geometry=(flags&1)?stream.data()+0x38:s.data()+0x98;
++        const auto type=At<std::uint32_t>(geometry,0);
++        const Pose local=(flags&4)?At<Pose>(stream.data(),0):At<Pose>(s.data(),0x70);
++        if(!ValidPose(local))return fail("Shape pose invalid");
++        Collider c;c.id=p;c.pose=Compose(actor,local);std::uint64_t mesh_hash=0;
++        switch(type){
++        case 0:c.kind=GeometryKind::Sphere;c.radius=At<float>(geometry,4);break;
++        case 1:c.kind=GeometryKind::Plane;break;
++        case 2:c.kind=GeometryKind::Capsule;c.radius=At<float>(geometry,4);c.half_height=At<float>(geometry,8);break;
++        case 3:c.kind=GeometryKind::Box;c.half_extents=At<Vec3>(geometry,4);break;
++        case 4:case 5:
++            c.kind=GeometryKind::Mesh;c.mesh_scale.scale=At<Vec3>(geometry,4);
++            c.mesh_scale.rotation=At<Quaternion>(geometry,0x10);
++            c.mesh=mesh(At<std::uint64_t>(geometry,type==4?0x20:0x28),type,mesh_hash);
++            if(!c.mesh)return false;
++            break;
++        case 6:return fail("Heightfield layout is not verified for this build");
++        default:return fail("Unsupported collision geometry");
++        }
++        if(!read(p,again.data(),again.size())||At<std::uint32_t>(again.data(),0x38)!=flags||
++           At<std::uint64_t>(again.data(),0x40)!=stream_ptr||
++           std::memcmp(s.data()+0x50,again.data()+0x50,0x10)||
++           (!(flags&4)&&std::memcmp(s.data()+0x70,again.data()+0x70,sizeof(Pose)))||
++           (!(flags&0x40)&&s[0x90]!=again[0x90])||
++           (!(flags&1)&&std::memcmp(s.data()+0x98,again.data()+0x98,48)))
++            return fail("Shape changed during read");
++        if(flags&0x45){
++            std::array<unsigned char,0x68> again_stream{};
++            if(!read(stream_ptr,again_stream.data(),again_stream.size())||stream!=again_stream)
++                return fail("Buffered shape changed during read");
++        }
++        hash=Hash(&p,sizeof(p),hash);hash=Hash(&c.pose,sizeof(c.pose),hash);
++        hash=Hash(geometry,48,hash);hash=Hash(&mesh_hash,sizeof(mesh_hash),hash);
++        colliders.push_back(std::move(c));return true;
++    }
++    std::shared_ptr<const CoverSnapshot> update(std::uint64_t w,std::uint64_t g,std::uint64_t timestamp){
++        auto out=std::make_shared<CoverSnapshot>();out->world_id=w;out->game_id=g;out->timestamp_ms=timestamp;
++        bytes=0;error.clear();deadline=std::chrono::steady_clock::now()+std::chrono::milliseconds(65);++tick;
++        const auto build=[&]()->bool{
++            if(!w||!g||!unity||!il2cpp)return fail("Cover scene unavailable");
++            std::uint64_t current=0,vtable=0;
++            if(!value(unity+kSceneSlot,current)||!Pointer(current)||!value(current,vtable)||vtable!=unity+0x129d600)
++                return fail("Unexpected PhysX scene layout");
++            out->physics_scene=current;
++            if(current!=scene||w!=world||g!=game){
++                meshes.clear();previous_model.reset();previous_hash=0;scene=current;world=w;game=g;
++            }
++            std::uint32_t mask=0;if(!layer_mask(mask))return false;
++            struct Header {std::uint64_t list=0;std::uint32_t count=0,capacity=0;} header,again;
++            if(!value(scene+0x15f8,header)||!Pointer(header.list)||header.count>20000||
++               header.capacity<header.count||header.capacity>100000)return fail("Rigid actor roster invalid");
++            std::vector<std::uint64_t> actors(header.count);
++            if(header.count&&!read(header.list,actors.data(),actors.size()*8))return false;
++            std::vector<Collider> colliders;colliders.reserve(header.count);std::unordered_set<std::uint64_t> seen;
++            std::uint64_t hash=Hash(&mask,sizeof(mask));
++            for(auto p:actors){
++                if(!Pointer(p)||!seen.insert(p).second)return fail("Invalid or duplicate rigid actor");
++                std::array<unsigned char,0x170> a{};if(!read(p,a.data(),a.size()))return false;
++                const auto type=At<std::uint16_t>(a.data(),8),count=At<std::uint16_t>(a.data(),0x30);
++                const auto vt=At<std::uint64_t>(a.data(),0),list=At<std::uint64_t>(a.data(),0x28);
++                if((type!=5&&type!=6)||(vt!=unity+(type==5?0x129eb00:0x129f0e0))||count>1024)
++                    return fail("Unsupported rigid actor layout");
++                std::vector<std::uint64_t> shapes(count);
++                if(count==1)shapes[0]=list;
++                else if(count&&(!Pointer(list)||!read(list,shapes.data(),shapes.size()*8)))return false;
++                if(type==5){
++                    bool relevant=false;
++                    for(auto q:shapes){std::uint32_t layer=0;
++                        if(!Pointer(q)||!value(q+0x50,layer)||layer>31)return fail("Dynamic shape layer invalid");
++                        relevant|=(mask&(std::uint32_t(1)<<layer))!=0;
++                    }
++                    if(!relevant)continue;
++                }
++                Pose pose{};if(count&&!actor_pose(p,a,pose))return false;
++                for(auto q:shapes)if(!shape(q,mask,pose,colliders,hash))return false;
++                std::array<unsigned char,0x38> check{};
++                if(!read(p,check.data(),check.size())||At<std::uint64_t>(check.data(),0)!=vt||
++                   At<std::uint64_t>(check.data(),0x28)!=list||At<std::uint16_t>(check.data(),0x30)!=count)
++                    return fail("Actor shape list changed during read");
++                if(count>1){std::vector<std::uint64_t> checks(count);
++                    if(!read(list,checks.data(),checks.size()*8)||checks!=shapes)return fail("Shape identities changed");}
++                if(colliders.size()>50000)return fail("Collider count exceeds budget");
++            }
++            std::vector<std::uint64_t> checks(header.count);std::uint64_t current_again=0;
++            if(!value(unity+kSceneSlot,current_again)||current_again!=scene||
++               !value(scene+0x15f8,again)||std::memcmp(&header,&again,sizeof(header))||
++               (header.count&&(!read(header.list,checks.data(),checks.size()*8)||checks!=actors)))
++                return fail("PhysX scene changed during read");
++            // An empty roster is a loading state, never proof of clear rays.
++            if(colliders.empty())return fail("No cover geometry in current scene");
++            if(previous_model&&hash==previous_hash)out->model=previous_model;
++            else out->model=CollisionScene::Build(std::move(colliders));
++            if(!out->model)return fail("Invalid collision model");
++            if(std::chrono::steady_clock::now()>deadline)return fail("PhysX build exceeded update budget");
++            previous_model=out->model;previous_hash=hash;
++            for(auto it=meshes.begin();it!=meshes.end();)if(it->second.tick!=tick)it=meshes.erase(it);else ++it;
++            return true;
++        };
++        if(!build()){out->model.reset();out->error=error.empty()?"PhysX snapshot unavailable":error;}
++        return out;
++    }
++};
++PhysxReader::PhysxReader(MemoryRead m,std::uint64_t u,std::uint64_t i):impl_(std::make_unique<Impl>()){
++    impl_->memory=std::move(m);impl_->unity=u;impl_->il2cpp=i;
++}
++PhysxReader::~PhysxReader()=default;
++std::shared_ptr<const CoverSnapshot> PhysxReader::read(std::uint64_t w,std::uint64_t g,std::uint64_t t){return impl_->update(w,g,t);}
++
++struct CoverSampler::Impl {
++    PhysxReader reader;mutable std::mutex mutex;std::condition_variable wake;
++    bool quit=false,enabled=false;std::uint64_t world=0,game=0;
++    Stats stats;std::shared_ptr<const CoverSnapshot> latest;std::thread worker;
++    Impl(MemoryRead m,std::uint64_t u,std::uint64_t i):reader(std::move(m),u,i),worker([this]{run();}){}
++    void run(){
++        std::unique_lock<std::mutex> lock(mutex);
++        while(!quit){
++            wake.wait(lock,[&]{return quit||enabled;});if(quit)break;
++            const auto w=world,g=game;
++            lock.unlock();const auto start=std::chrono::steady_clock::now();
++            auto next=reader.read(w,g,Now());
++            const double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
++            lock.lock();++stats.attempts;stats.last_ms=ms;
++            if(enabled&&w==world&&g==game){stats.successes+=bool(next->model);latest=std::move(next);}
++            // Roughly 30 Hz, independent of both bone sampling and drawing.
++            wake.wait_until(lock,start+std::chrono::milliseconds(33),[&]{return quit||!enabled||w!=world||g!=game;});
++        }
++    }
++};
++CoverSampler::CoverSampler(MemoryRead m,std::uint64_t u,std::uint64_t i):impl_(std::make_unique<Impl>(std::move(m),u,i)){}
++CoverSampler::~CoverSampler(){stop();}
++void CoverSampler::request(const Frame& f,bool enabled){
++    std::lock_guard<std::mutex> lock(impl_->mutex);
++    const auto w=f.valid?f.world_id:0,g=f.valid?f.game_id:0;
++    const bool changed=enabled!=impl_->enabled||w!=impl_->world||g!=impl_->game;
++    if(changed)impl_->latest.reset();
++    impl_->enabled=enabled;impl_->world=w;impl_->game=g;
++    if(changed)impl_->wake.notify_all();
++}
++std::shared_ptr<const CoverSnapshot> CoverSampler::snapshot(Stats& stats)const{
++    std::lock_guard<std::mutex> lock(impl_->mutex);stats=impl_->stats;return impl_->latest;
++}
++void CoverSampler::stop(){
++    {std::lock_guard<std::mutex> lock(impl_->mutex);impl_->quit=true;impl_->wake.notify_all();}
++    if(impl_->worker.joinable())impl_->worker.join();
++}
++} // namespace cfm
+--- a/src/ui.cpp
++++ b/src/ui.cpp
+@@ -24,17 +24,17 @@
+     dl->AddRect(min,max,UiCol(theme.panel_border,alpha),rounding,0,1.8f);
+ }
+ bool Card(ImDrawList* dl,float x0,float x1,float y,ImFont* font,
+-         const char* title,const char* subtitle,bool& value,const char* id){
++         const char* title,const char* subtitle,bool& value,const char* id,float height=kCardHeight){
+     const auto& m=Md3::M();
+     const auto& theme=UiTheme_Current();
+-    Md3::Card(dl,{x0,y},{x1,y+kCardHeight},18);
++    Md3::Card(dl,{x0,y},{x1,y+height},18);
+     const float available=x1-x0-32;
+     const auto text=[&](const char* value,float size,float offset,const ImVec4& color){
+         FittedText(dl,font,value,size,{x0+16,y+offset},available,color);
+     };
+     text(title,m.body_fs,14,theme.on_surface);
+     text(subtitle,m.hint_fs,50,theme.on_surface_var);
+-    return Md3::Switch(dl,id,&value,{x1-16-m.switch_w,y+kCardHeight-12-m.switch_h},m.switch_h);
++    return Md3::Switch(dl,id,&value,{x1-16-m.switch_w,y+height-12-m.switch_h},m.switch_h);
+ }
+ bool SliderCard(ImDrawList* dl,float x0,float x1,float y,ImFont* font,
+                 const char* title,float& value,float low,float high,const char* id){
+@@ -95,7 +95,8 @@
+         changed|=next!=aim.gyro.sensitivity;aim.gyro.sensitivity=next;
+     }
+     y+=kFieldStep;
+-    changed|=SliderCard(dl,x0,x1,y,font,"移动倍率",aim.gyro.multiplier,0.1f,4,"##aim_multiplier");
++    changed|=SliderCard(dl,x0,split,y,font,"移动倍率",aim.gyro.multiplier,0.1f,4,"##aim_multiplier");
++    changed|=Card(dl,right,x1,y,font,"掩体判断","所选部位优先 · 瞄准露出部位",aim.cover_check,"##aim_cover",kFieldHeight);
+     y+=kFieldStep;
+     Md3::Text(dl,font,Md3::M().label_fs,{x0,y+8},theme.on_surface_var,"方向设置");y+=44;
+     changed|=Card(dl,x0,split,y,font,"自动方向","跟随当前屏幕方向",aim.gyro.auto_orientation,"##aim_auto_orientation");
+--- a/tests/cover_tests.cpp
++++ b/tests/cover_tests.cpp
+@@ -0,0 +1,162 @@
++#include "cfm/collision.hpp"
++#include <cassert>
++#include <cmath>
++#include <cstdio>
++#include <limits>
++
++namespace {
++using namespace cfm;
++bool Near(float a,float b){return std::abs(a-b)<0.0002f;}
++void Point(Vec3 a,Vec3 b){assert(Near(a.x,b.x)&&Near(a.y,b.y)&&Near(a.z,b.z));}
++Collider Box(Vec3 position,Vec3 half,std::uint64_t id=1){
++    Collider c;c.id=id;c.pose.position=position;c.half_extents=half;return c;
++}
++void Geometry(){
++    auto scene=CollisionScene::Build({Box({0,0,5},{1,2,0.5f})});assert(scene);
++    auto hit=scene->raycast({0,0,0},{0,0,10});
++    assert(hit.state==Occlusion::Blocked&&hit.collider==1&&Near(hit.fraction,0.45f));
++    assert(scene->raycast({2,0,0},{2,0,10}).state==Occlusion::Clear);
++    assert(scene->raycast({0,0,5},{0,0,10}).state==Occlusion::Blocked);
++    assert(scene->raycast({0,0,0},{0,0,4.5f}).state==Occlusion::Clear);
++    assert(scene->raycast({0,0,0},{0,0,0}).state==Occlusion::Unknown);
++    assert(scene->raycast({NAN,0,0},{0,0,10}).state==Occlusion::Unknown);
++    Collider sphere;sphere.id=2;sphere.kind=GeometryKind::Sphere;sphere.radius=1;sphere.pose.position={0,0,5};
++    scene=CollisionScene::Build({sphere});assert(scene);
++    assert(Near(scene->raycast({0,0,0},{0,0,10}).fraction,0.4f));
++    assert(scene->raycast({1.1f,0,0},{1.1f,0,10}).state==Occlusion::Clear);
++    Collider capsule=sphere;capsule.kind=GeometryKind::Capsule;capsule.half_height=2;
++    scene=CollisionScene::Build({capsule});assert(scene);
++    assert(scene->raycast({2.5f,0,0},{2.5f,0,10}).state==Occlusion::Blocked);
++    assert(scene->raycast({3.1f,0,0},{3.1f,0,10}).state==Occlusion::Clear);
++    assert(scene->raycast({-5,0,5},{5,0,5}).state==Occlusion::Blocked);
++    capsule.pose.rotation={0,0,std::sqrt(0.5f),std::sqrt(0.5f)};
++    scene=CollisionScene::Build({capsule});
++    assert(scene->raycast({0,2.5f,0},{0,2.5f,10}).state==Occlusion::Blocked);
++    assert(scene->raycast({2.5f,0,0},{2.5f,0,10}).state==Occlusion::Clear);
++    Collider plane;plane.kind=GeometryKind::Plane;plane.pose.position={0,0,5};
++    plane.pose.rotation={0,std::sqrt(0.5f),0,std::sqrt(0.5f)};
++    scene=CollisionScene::Build({plane});assert(scene);
++    assert(Near(scene->raycast({0,0,0},{0,0,10}).fraction,0.5f));
++    assert(scene->raycast({0,0,0},{0,0,4}).state==Occlusion::Clear);
++    Collider triangle;triangle.id=3;triangle.kind=GeometryKind::Mesh;
++    triangle.pose.position={0,0,5};
++    triangle.mesh=CollisionMesh::Build({{{-1,-1,0},{1,-1,0},{0,1,0}}});assert(triangle.mesh);
++    scene=CollisionScene::Build({triangle});assert(scene&&scene->triangle_count()==1);
++    assert(Near(scene->raycast({0,0,0},{0,0,10}).fraction,0.5f));
++    assert(scene->raycast({0,0,10},{0,0,0}).state==Occlusion::Blocked); // two-sided cover
++    assert(scene->raycast({1.5f,0,0},{1.5f,0,10}).state==Occlusion::Clear);
++    triangle.mesh_scale.scale={4,2,1};scene=CollisionScene::Build({triangle});
++    assert(scene->raycast({1.5f,0,0},{1.5f,0,10}).state==Occlusion::Blocked);
++    triangle.mesh_scale.rotation={0,0,std::sqrt(0.5f),std::sqrt(0.5f)};
++    scene=CollisionScene::Build({triangle});
++    assert(scene->raycast({1.5f,0,0},{1.5f,0,10}).state==Occlusion::Clear);
++    std::vector<Collider> boxes;for(int i=0;i<200;++i)boxes.push_back(Box({0,0,float(5+i*3)},{1,1,0.2f},i+1));
++    scene=CollisionScene::Build(boxes);assert(scene&&scene->collider_count()==200);
++    hit=scene->raycast({0,0,0},{0,0,1000});assert(hit.collider==1&&Near(hit.fraction,0.0048f));
++    hit=scene->raycast({0,0,1000},{0,0,0});assert(hit.collider==200);
++    auto invalid=Box({0,0,1},{0,1,1});assert(!CollisionScene::Build({invalid}));
++    invalid.half_extents={1,1,1};invalid.pose.rotation.w=0;assert(!CollisionScene::Build({invalid}));
++    triangle.mesh_scale.scale.x=0;assert(!CollisionScene::Build({triangle}));
++    assert(!CollisionMesh::Build({{{NAN,0,0},{0,0,0},{0,1,0}}}));
++}
++Matrix4 Perspective(Vec3 eye={}){
++    return {{1,0,0,-eye.x,0,1,0,-eye.y,0,0,0.5f,-0.5f*eye.z-0.1f,0,0,1,-eye.z}};
++}
++void CameraMath(){
++    const Vec3 eye{2,3,4};const auto matrix=Perspective(eye);const auto origin=CameraOrigin(matrix);
++    assert(origin);Point(*origin,eye);
++    const auto depth=Vec3{2,3,14};const Vec2 desired{623,231};
++    const auto world=UnprojectAtDepth(matrix,desired,depth,1000,600);assert(world);
++    const auto projected=Project(matrix,*world,1000,600);assert(projected);
++    assert(Near(projected->x,desired.x)&&Near(projected->y,desired.y)&&Near(world->z,depth.z));
++    const Matrix4 turned{{0,0,-1,4,0,1,0,-3,0.5f,0,0,-1.1f,1,0,0,-2}};
++    assert(CameraOrigin(turned));Point(*CameraOrigin(turned),eye);
++    auto ortho=DemoFrame(1000,600,100).view_projection;assert(!CameraOrigin(ortho));
++    assert(!UnprojectAtDepth(Matrix4{},desired,depth,1000,600));
++    assert(!UnprojectAtDepth(matrix,desired,{2,3,3},1000,600));
++    const Quaternion z90{0,0,std::sqrt(0.5f),std::sqrt(0.5f)};
++    Point(TransformPoint({z90,{1,2,3}},{1,0,0}),{1,3,3});
++    Point(TransformPoint(Inverse({z90,{1,2,3}}),{1,3,3}),{1,0,0});
++    Point(Compose({z90,{1,2,3}},{{},{1,0,0}}).position,{1,3,3});
++    Point(ScalePoint({{2,3,4},z90},{1,2,3}),{3,4,12});
++}
++Frame Scene(){
++    auto frame=DemoFrame(1000,600,100);frame.actors.resize(1);
++    frame.world_id=10;frame.game_id=20;frame.physics_scene=30;frame.view_projection=Perspective();
++    for(auto& j:frame.actors[0].joints)j.world={0,j.world.y*5,10};
++    return frame;
++}
++void SetCover(Frame& frame,std::vector<Collider> colliders){
++    auto cover=std::make_shared<CoverSnapshot>();cover->world_id=10;cover->game_id=20;
++    cover->physics_scene=30;cover->timestamp_ms=100;cover->model=CollisionScene::Build(std::move(colliders));
++    assert(cover->model);frame.cover=std::move(cover);
++}
++void Exposure(){
++    auto frame=Scene();AimConfig aim;aim.enabled=true;aim.cover_check=true;aim.radius_pixels=1000;
++    SetCover(frame,{Box({100,100,5},{1,1,1})});
++    for(auto part:{AimPart::Head,AimPart::Chest,AimPart::Abdomen}){
++        aim.part=part;const auto t=SelectTarget(frame,aim,101);assert(t&&!t->cover_fallback);
++        assert(std::string(t->point_name)==AimPartName(part));
++        const auto projected=Project(frame.view_projection,t->world,frame.width,frame.height);assert(projected);
++        assert(Near(projected->x,t->screen.x)&&Near(projected->y,t->screen.y));
++        if(part==AimPart::Head){const auto ring=BuildDrawing(frame,{}).head_markers[0];
++            assert(Near(t->screen.x,ring.center.x)&&Near(t->screen.y,ring.center.y));}
++    }
++    // Low wall hides the torso and all limb samples, exposing only the head.
++    SetCover(frame,{Box({0,-5,5},{5,5.9f,0.05f})});aim.part=AimPart::Chest;
++    auto target=SelectTarget(frame,aim,101);assert(target&&target->cover_fallback&&std::string(target->point_name)=="head");
++    assert(frame.cover->model->raycast({},target->world).state==Occlusion::Clear);
++    // A slit over the upper torso, with head and abdomen occluded.
++    SetCover(frame,{Box({0,5.8f,5},{5,5,0.01f},1),Box({0,-4.35f,5},{5,5,0.01f},2)});
++    aim.part=AimPart::Head;target=SelectTarget(frame,aim,101);assert(target&&target->cover_fallback);
++    assert(target->world.y>1.3f&&target->world.y<1.6f);
++    aim.part=AimPart::Chest;target=SelectTarget(frame,aim,101);assert(target&&!target->cover_fallback);
++    // Only a hand/arm extends outside a wall edge.
++    frame.actors[0].joints[static_cast<std::size_t>(Bone::RightHand)].world.x=1;
++    SetCover(frame,{Box({-2,0,5},{2.15f,5,0.01f})});aim.part=AimPart::Head;
++    target=SelectTarget(frame,aim,101);assert(target&&target->cover_fallback&&target->world.x>0.3f);
++    // Both endpoints are hidden; the middle of the forearm is exposed.
++    frame.actors[0].joints={};
++    frame.actors[0].joints[static_cast<std::size_t>(Bone::RightForearm)]={{-1,0,10},true};
++    frame.actors[0].joints[static_cast<std::size_t>(Bone::RightHand)]={{1,0,10},true};
++    SetCover(frame,{Box({-2.6f,0,5},{2.5f,5,0.01f}),Box({2.6f,0,5},{2.5f,5,0.01f},2)});
++    target=SelectTarget(frame,aim,101);assert(target&&Near(target->world.x,0));
++    frame=Scene();SetCover(frame,{Box({0,0,5},{5,5,0.1f})});
++    assert(!SelectTarget(frame,aim,101));aim.cover_check=false;
++    assert(SelectTarget(frame,aim,101)); // switch off restores the original selection
++    aim.cover_check=true;SetCover(frame,{Box({100,100,5},{1,1,1})});
++    for(auto& j:frame.actors[0].joints)j.world.x=3;
++    aim.radius_pixels=5;assert(!SelectTarget(frame,aim,101));
++    aim.radius_pixels=1000;frame.actors[0].enemy=false;assert(!SelectTarget(frame,aim,101));
++    frame.actors[0].enemy=true;frame.actors[0].alive=false;assert(!SelectTarget(frame,aim,101));
++    frame=Scene();SetCover(frame,{Box({100,100,5},{1,1,1})});
++    auto other=frame.actors[0];other.id=2;other.distance=1;
++    for(auto& j:other.joints)j.world.x+=1;
++    frame.actors.push_back(other);aim.priority=AimPriority::Crosshair;
++    assert(SelectTarget(frame,aim,101)->id==1);aim.priority=AimPriority::Distance;
++    assert(SelectTarget(frame,aim,101)->id==2);
++}
++void FreshnessAndStops(){
++    auto frame=Scene();SetCover(frame,{Box({100,100,5},{1,1,1})});
++    AimConfig aim;aim.enabled=true;aim.cover_check=true;aim.radius_pixels=1000;
++    assert(SelectTarget(frame,aim,250));assert(!SelectTarget(frame,aim,251));
++    assert(!SelectTarget(frame,aim,99));
++    for(auto field:{&Frame::world_id,&Frame::game_id,&Frame::physics_scene}){
++        auto changed=frame;++(changed.*field);assert(!SelectTarget(changed,aim,101));
++    }
++    auto error=std::make_shared<CoverSnapshot>(*frame.cover);error->error="read failed";
++    frame.cover=error;assert(!SelectTarget(frame,aim,101));
++    error->error.clear();error->model.reset();assert(!SelectTarget(frame,aim,101));
++    SetCover(frame,{Box({100,100,5},{1,1,1})});
++    int writes=0,stops=0;
++    AimController control([&](float,float,bool on){on?++writes:++stops;return true;});
++    assert(control.update(frame,aim,101)&&writes==1);
++    SetCover(frame,{Box({0,0,5},{5,5,0.1f})});
++    assert(control.update(frame,aim,102)&&stops==1&&!control.target());
++    SetCover(frame,{Box({100,100,5},{1,1,1})});aim.trigger=AimTrigger::Scope;
++    frame.scoped=false;assert(control.update(frame,aim,103)&&writes==1);
++    frame.scoped=true;assert(control.update(frame,aim,104)&&writes==2);
++    frame.weapon_type=WeaponType::Melee;assert(control.update(frame,aim,105)&&stops==2);
++}
++}
++int main(){Geometry();CameraMath();Exposure();FreshnessAndStops();std::puts("cover_tests: all checks passed");}
+--- a/tests/physx_reader_tests.cpp
++++ b/tests/physx_reader_tests.cpp
+@@ -0,0 +1,136 @@
++#include "cfm/physx_reader.hpp"
++#include <cassert>
++#include <cmath>
++#include <cstdio>
++#include <cstring>
++#include <map>
++
++namespace {
++using namespace cfm;
++constexpr std::uint64_t unity=0x10000000,il2cpp=0x20000000,scene=0x30000000,
++    roster=0x30100000,actor=0x30200000,shape=0x30300000,slot=0x30400000,
++    klass=0x30500000,fields=0x30600000,name=0x30700000,mesh=0x30800000,
++    vertices=0x30900000,indices=0x30a00000,stream=0x30b00000,polygons=0x30c00000;
++struct Memory {
++    std::map<std::uint64_t,std::vector<unsigned char>> blocks;
++    std::uint64_t fail_address=0;
++    std::function<void(std::uint64_t,std::size_t)> after_read;
++    void block(std::uint64_t p,std::size_t n){blocks[p].resize(n);}
++    template<class T>void put(std::uint64_t p,T value){
++        auto it=blocks.upper_bound(p);assert(it!=blocks.begin());--it;
++        const auto offset=p-it->first;assert(offset+sizeof(T)<=it->second.size());
++        std::memcpy(it->second.data()+offset,&value,sizeof(value));
++    }
++    bool read(std::uint64_t p,void* out,std::size_t n){
++        if(p==fail_address)return false;
++        auto it=blocks.upper_bound(p);if(it==blocks.begin())return false;--it;
++        const auto offset=p-it->first;if(offset+n>it->second.size())return false;
++        std::memcpy(out,it->second.data()+offset,n);if(after_read)after_read(p,n);return true;
++    }
++    MemoryRead reader(){return [this](auto p,void* out,auto n){return read(p,out,n);};}
++    Memory(){
++        block(unity+0x143a8b8,8);put(unity+0x143a8b8,scene);
++        block(il2cpp+0xc8acdf0,8);put(il2cpp+0xc8acdf0,slot);
++        block(slot,8);put(slot,klass);block(klass,0xa8);put(klass+0x10,name);put(klass+0xa0,fields);
++        block(name,8);std::memcpy(blocks[name].data(),"Layers",7);
++        block(fields,26*4);put<std::int32_t>(fields+2*4,12);put<std::int32_t>(fields+5*4,14);
++        put<std::int32_t>(fields+6*4,17);put<std::int32_t>(fields+7*4,18);put<std::int32_t>(fields+25*4,28);
++        block(scene,0x1608);put(scene,unity+0x129d600);put(scene+0x15f8,roster);
++        put<std::uint32_t>(scene+0x1600,1);put<std::uint32_t>(scene+0x1604,1);
++        block(roster,16);put(roster,actor);block(actor,0x170);
++        put(actor,unity+0x129f0e0);put<std::uint16_t>(actor+8,6);
++        put(actor+0x28,shape);put<std::uint16_t>(actor+0x30,1);put(actor+0x90,Pose{{},{0,0,5}});
++        block(shape,0xc8);put(shape,unity+0x129da20);put<std::uint16_t>(shape+8,7);
++        put<std::uint32_t>(shape+0x50,12);put(shape+0x70,Pose{});put<std::uint8_t>(shape+0x90,2);
++        box(shape+0x98);block(stream,0x200);
++    }
++    void box(std::uint64_t p){put<std::uint32_t>(p,3);put(p+4,Vec3{1,1,0.5f});}
++    void triangle(bool small){
++        put<std::uint32_t>(shape+0x98,5);put(shape+0x9c,Vec3{1,1,1});put(shape+0xa8,Quaternion{});
++        put(shape+0xc0,mesh);block(mesh,0xf0);put(mesh,unity+0x12a3a30);put<std::uint16_t>(mesh+8,3);
++        put<std::uint32_t>(mesh+0x20,3);put<std::uint32_t>(mesh+0x24,1);
++        put(mesh+0x28,vertices);put(mesh+0x30,indices);put<std::uint8_t>(mesh+0xe0,small?2:0);
++        block(vertices,36);put(vertices,Vec3{-1,-1,0});put(vertices+12,Vec3{1,-1,0});put(vertices+24,Vec3{0,1,0});
++        block(indices,small?6:12);
++        for(int i=0;i<3;++i)if(small)put<std::uint16_t>(indices+i*2,i);else put<std::uint32_t>(indices+i*4,i);
++    }
++    void convex(){
++        put<std::uint32_t>(shape+0x98,4);put(shape+0x9c,Vec3{1,1,1});put(shape+0xa8,Quaternion{});
++        put(shape+0xb8,mesh);block(mesh,0xf0);put(mesh,unity+0x12a3210);put<std::uint16_t>(mesh+8,2);
++        put<std::uint16_t>(mesh+0x44,6);put<std::uint8_t>(mesh+0x46,4);put<std::uint8_t>(mesh+0x47,4);
++        put(mesh+0x48,polygons);block(polygons,164);
++        for(int face=0;face<4;++face){put<std::uint16_t>(polygons+face*20+0x10,face*3);
++            put<std::uint8_t>(polygons+face*20+0x12,3);}
++        const Vec3 v[]={{-1,-1,0},{1,-1,0},{0,1,0},{0,0,2}};
++        for(int i=0;i<4;++i)put(polygons+80+i*12,v[i]);
++        const std::uint8_t ix[]={0,2,1,0,1,3,1,2,3,2,0,3};
++        for(int i=0;i<12;++i)put<std::uint8_t>(polygons+152+i,ix[i]);
++    }
++};
++void ValidModels(){
++    Memory mem;PhysxReader reader(mem.reader(),unity,il2cpp);
++    auto snap=reader.read(1,2,100);assert(snap->error.empty()&&snap->model&&snap->physics_scene==scene);
++    assert(snap->fresh(1,2,scene,101)&&snap->model->collider_count()==1);
++    assert(snap->model->raycast({},{0,0,10}).state==Occlusion::Blocked);
++    const auto repeated=reader.read(1,2,110);assert(repeated->model==snap->model);
++    mem.put(actor+0x90,Pose{{},{2,0,5}});
++    auto moved=reader.read(1,2,120);assert(moved->model&&moved->model!=snap->model);
++    assert(moved->model->raycast({},{0,0,10}).state==Occlusion::Clear);
++    assert(snap->model->raycast({},{0,0,10}).state==Occlusion::Blocked); // immutable published snapshot
++    mem.put(actor+0x90,Pose{{},{0,0,5}});
++    for(bool small:{false,true}){
++        mem.triangle(small);auto tri=reader.read(1,2,130);assert(tri->model&&tri->model->triangle_count()==1);
++        assert(tri->model->raycast({},{0,0,10}).state==Occlusion::Blocked);
++        mem.put(vertices,Vec3{4,-1,0});mem.put(vertices+12,Vec3{6,-1,0});mem.put(vertices+24,Vec3{5,1,0});
++        auto refit=reader.read(1,2,140);assert(refit->model&&refit->model!=tri->model);
++        assert(refit->model->raycast({},{0,0,10}).state==Occlusion::Clear);
++    }
++    mem.convex();auto convex=reader.read(1,2,150);assert(convex->model&&convex->model->triangle_count()==4);
++    assert(convex->model->raycast({},{0,0,10}).state==Occlusion::Blocked);
++}
++void BufferedAndDynamic(){
++    Memory mem;mem.put<std::uint32_t>(actor+0x58,0x40);mem.put(actor+0x60,stream);
++    mem.put(stream+0xb0,Pose{{},{0,0,5}});mem.put(actor+0x90,Pose{{},{0,0,100}});
++    PhysxReader reader(mem.reader(),unity,il2cpp);auto snap=reader.read(1,2,100);assert(snap->model);
++    assert(snap->model->raycast({},{0,0,10}).state==Occlusion::Blocked);
++    // Buffered shape geometry, local pose and flags override inline values.
++    mem.put<std::uint32_t>(shape+0x38,0x45);mem.put(shape+0x40,stream);
++    mem.put(stream,Pose{{},{0,0,2}});mem.put<std::uint8_t>(stream+0x34,2);mem.box(stream+0x38);
++    mem.put<std::uint8_t>(shape+0x90,4);snap=reader.read(1,2,110);assert(snap->model);
++    assert(std::abs(snap->model->raycast({},{0,0,10}).fraction-0.65f)<0.001f);
++    mem.put(actor,unity+0x129eb00);mem.put<std::uint16_t>(actor+8,5);
++    mem.put<std::uint32_t>(actor+0x16c,0);mem.put(actor+0xb0,Pose{{},{0,0,1}});
++    mem.put(actor+0x130,Pose{{},{0,0,6}});snap=reader.read(1,2,120);assert(snap->model);
++    assert(std::abs(snap->model->raycast({},{0,0,10}).fraction-0.65f)<0.001f);
++    mem.put<std::uint32_t>(actor+0x16c,0x200);mem.put(stream+0xd0,Pose{{},{0,0,2}});
++    snap=reader.read(1,2,130);assert(snap->model);
++    assert(std::abs(snap->model->raycast({},{0,0,10}).fraction-0.55f)<0.001f);
++}
++void Failures(){
++    Memory mem;PhysxReader reader(mem.reader(),unity,il2cpp);assert(reader.read(1,2,100)->model);
++    const auto failed=[&](){const auto s=reader.read(1,2,110);assert(!s->model&&!s->error.empty());};
++    mem.fail_address=shape;failed();mem.fail_address=0;
++    mem.put<std::uint32_t>(shape+0x98,6);failed(); // unsupported heightfield must never be clear
++    mem.box(shape+0x98);mem.put<std::uint8_t>(shape+0x90,6);failed(); // all trigger/loading geometry
++    mem.put<std::uint8_t>(shape+0x90,2);mem.put<std::uint32_t>(shape+0x50,1);failed();
++    mem.put<std::uint32_t>(shape+0x50,12);mem.put<std::uint32_t>(scene+0x1600,20001);failed();
++    mem.put<std::uint32_t>(scene+0x1600,1);mem.triangle(true);mem.put<std::uint16_t>(indices,3);failed();
++    mem.put<std::uint16_t>(indices,0);mem.put(vertices,Vec3{NAN,0,0});failed();
++    mem.put(vertices,Vec3{-1,-1,0});
++    mem.after_read=[&](std::uint64_t p,std::size_t){if(p==shape)mem.put<std::uint32_t>(shape+0x38,1);};
++    failed();mem.after_read={};mem.put<std::uint32_t>(shape+0x38,0);
++    mem.after_read=[&](std::uint64_t p,std::size_t){if(p==roster)mem.put(roster,actor+0x10000);};
++    failed();mem.after_read={};mem.put(roster,actor);
++    assert(reader.read(3,4,120)->model);assert(!reader.read(0,4,130)->model);
++}
++void MultipleShapes(){
++    Memory mem;constexpr auto second=shape+0x1000,shape_list=shape+0x2000;
++    mem.block(second,0xc8);mem.blocks[second]=mem.blocks[shape];
++    mem.put<std::uint32_t>(second+0x50,1);mem.put(second+0x70,Pose{{0,0,0,0},{}}); // irrelevant invalid pose
++    mem.block(shape_list,16);mem.put(shape_list,shape);mem.put(shape_list+8,second);
++    mem.put(actor+0x28,shape_list);mem.put<std::uint16_t>(actor+0x30,2);
++    PhysxReader reader(mem.reader(),unity,il2cpp);auto snapshot=reader.read(1,2,100);
++    assert(snapshot->model&&snapshot->model->collider_count()==1);
++}
++}
++int main(){ValidModels();BufferedAndDynamic();Failures();MultipleShapes();std::puts("physx_reader_tests: all checks passed");}
+--- a/tests/ui_tests.cpp
++++ b/tests/ui_tests.cpp
+@@ -93,6 +93,13 @@
+     assert(tap(1990,1009)&&aim.priority==cfm::AimPriority::Distance);
+     assert(aim.radius_pixels==old_radius&&aim.max_distance==old_distance);
+     assert(tap(1500,1006)&&aim.radius_pixels!=old_radius);
++    assert(!aim.cover_check);
++    const auto old_part=aim.part;const auto old_trigger=aim.trigger;const auto old_priority=aim.priority;
++    // The right-column cover switch shares the multiplier row, while all
++    // original target/trigger selectors retain their independent state.
++    assert(tap(2050,1255)&&aim.cover_check);
++    assert(aim.part==old_part&&aim.trigger==old_trigger&&aim.priority==old_priority);
++    assert(tap(2050,1255)&&!aim.cover_check);
+     aim_status.gyro_available=false;
+     frame();assert(!aim.enabled);
+     assert(!tap(1534,654)&&!aim.enabled);
+--- a/tools/android_build.sh
++++ b/tools/android_build.sh
+@@ -37,5 +37,5 @@
+     -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \
+     -DCFM_BUILD_TESTS=OFF -DCFM_BUILD_OVERLAY=ON
+ "$CMAKE_BIN" --build "$BUILD_DIR" --parallel "${CFM_JOBS:-4}"
+-printf '\nBuilt native ARM64 executables:\n  %s\n  %s\n  %s\n' \
+-    "$BUILD_DIR/cfm_overlay" "$BUILD_DIR/driver_probe" "$BUILD_DIR/reader_benchmark"
++printf '\nBuilt native ARM64 executables:\n  %s\n  %s\n  %s\n  %s\n' \
++    "$BUILD_DIR/cfm_overlay" "$BUILD_DIR/driver_probe" "$BUILD_DIR/reader_benchmark" "$BUILD_DIR/cover_probe"
+--- a/tools/cover_probe.cpp
++++ b/tools/cover_probe.cpp
+@@ -0,0 +1,86 @@
++#include "cfm/physx_reader.hpp"
++#include "cfm/live_reader.hpp"
++#include <chrono>
++#include <cstdio>
++#include <cstdlib>
++#include <fcntl.h>
++#include <fstream>
++#include <sstream>
++#include <thread>
++#include <unistd.h>
++
++// Read-only diagnostics: no display layer, touch capture or gyro output.
++namespace {
++std::uint64_t Now(){return std::chrono::duration_cast<std::chrono::milliseconds>(
++    std::chrono::steady_clock::now().time_since_epoch()).count();}
++std::uint64_t Module(int pid,const char* name){
++    std::ifstream maps("/proc/"+std::to_string(pid)+"/maps");std::string line;
++    while(std::getline(maps,line)){
++        if(line.find(std::string("/")+name)==std::string::npos)continue;
++        std::istringstream in(line);std::string range,permissions,offset;
++        if(in>>range>>permissions>>offset&&std::stoull(offset,nullptr,16)==0)
++            return std::stoull(range.substr(0,range.find('-')),nullptr,16);
++    }
++    return 0;
++}
++const char* State(cfm::Occlusion state){
++    return state==cfm::Occlusion::Clear?"clear":state==cfm::Occlusion::Blocked?"blocked":"unknown";
++}
++}
++int main(int argc,char** argv){
++    if(argc!=3){std::fprintf(stderr,"cover_probe PID SECONDS (1..60)\n");return 1;}
++    const int pid=std::atoi(argv[1]),seconds=std::atoi(argv[2]);
++    if(pid<=0||seconds<1||seconds>60)return 1;
++    const auto unity=Module(pid,"libunity.so"),il2cpp=Module(pid,"libil2cpp.so");
++    const int fd=::open(("/proc/"+std::to_string(pid)+"/mem").c_str(),O_RDONLY|O_CLOEXEC);
++    if(!unity||!il2cpp||fd<0){std::perror("modules/mem");if(fd>=0)::close(fd);return 2;}
++    std::uint64_t reads=0,bytes=0;
++    cfm::MemoryRead memory=[&](auto address,void* out,std::size_t size){
++        ++reads;bytes+=size;return ::pread(fd,out,size,static_cast<off_t>(address))==static_cast<ssize_t>(size);
++    };
++    cfm::GameReader game(memory,cfm::MakeLiveProvider(memory,il2cpp));
++    cfm::PhysxReader physics(memory,unity,il2cpp);
++    std::printf("unity=0x%llx il2cpp=0x%llx\n",(unsigned long long)unity,(unsigned long long)il2cpp);
++    const auto end=Now()+seconds*1000;unsigned samples=0,valid=0,models=0;
++    while(Now()<end){
++        cfm::Frame frame;const bool ok=game.read(frame,3040,1904,Now());
++        ++samples;valid+=ok;
++        if(!ok){std::printf("scene_error=%s\n",game.error().c_str());}
++        else {
++            const auto begin=Now(),read_begin=reads,byte_begin=bytes;
++            frame.cover=physics.read(frame.world_id,frame.game_id,begin);
++            frame.physics_scene=frame.cover->physics_scene;models+=bool(frame.cover->model);
++            std::printf("sample=%u world=0x%llx game=0x%llx physics=0x%llx actors=%zu model=%d colliders=%zu triangles=%zu ms=%llu reads=%llu bytes=%llu error=%s\n",
++                samples,(unsigned long long)frame.world_id,(unsigned long long)frame.game_id,
++                (unsigned long long)frame.physics_scene,frame.actors.size(),bool(frame.cover->model),
++                frame.cover->model?frame.cover->model->collider_count():0,
++                frame.cover->model?frame.cover->model->triangle_count():0,
++                (unsigned long long)(Now()-begin),(unsigned long long)(reads-read_begin),
++                (unsigned long long)(bytes-byte_begin),frame.cover->error.c_str());
++            const auto eye=cfm::CameraOrigin(frame.view_projection);
++            if(eye&&frame.cover->model){
++                std::printf("eye=%.4f,%.4f,%.4f\n",eye->x,eye->y,eye->z);
++                for(const auto& actor:frame.actors)if(actor.alive&&actor.enemy){
++                    for(auto part:{cfm::AimPart::Head,cfm::AimPart::Chest,cfm::AimPart::Abdomen}){
++                        auto one=frame;one.actors={actor};cfm::AimConfig aim;aim.part=part;
++                        aim.radius_pixels=10000;const auto selected=cfm::SelectTarget(one,aim);
++                        if(selected){
++                            const auto ray=frame.cover->model->raycast(*eye,selected->world);
++                            std::printf("actor=0x%llx part=%s world=%.4f,%.4f,%.4f screen=%.2f,%.2f ray=%s collider=0x%llx fraction=%.5f\n",
++                                (unsigned long long)actor.id,cfm::AimPartName(part),selected->world.x,
++                                selected->world.y,selected->world.z,selected->screen.x,selected->screen.y,
++                                State(ray.state),(unsigned long long)ray.collider,ray.fraction);
++                        }
++                        aim.cover_check=true;const auto exposed=cfm::SelectTarget(one,aim,Now());
++                        std::printf("actor=0x%llx selected=%s exposed=%s fallback=%d\n",
++                            (unsigned long long)actor.id,cfm::AimPartName(part),exposed?exposed->point_name:"none",
++                            exposed?exposed->cover_fallback:false);
++                    }
++                }
++            }
++        }
++        std::fflush(stdout);std::this_thread::sleep_for(std::chrono::milliseconds(200));
++    }
++    std::printf("summary samples=%u valid=%u models=%u\n",samples,valid,models);::close(fd);
++    return valid&&models?0:3;
++}
+--- a/tools/run_device.sh
++++ b/tools/run_device.sh
+@@ -52,6 +52,7 @@
+ parser.add_argument('--free-for-all', action='store_true', help='draw all other living players')
+ parser.add_argument('--menu', action='store_true', help='start with the drawing menu expanded')
+ parser.add_argument('--show-radius', action='store_true', help='show the aim radius circle')
++parser.add_argument('--cover-check', action='store_true', help='prefer selected exposed part using PhysX geometry')
+ parser.add_argument('--dry-run', action='store_true')
+ args = parser.parse_args(sys.argv[2:])
+ 
+@@ -59,6 +60,8 @@
+     parser.error('--aim head/chest/abdomen requires --live')
+ if args.read_backend is not None and not args.live:
+     parser.error('--read-backend requires --live')
++if args.cover_check and args.demo:
++    parser.error('--cover-check requires game memory')
+ if args.fps is not None and not 30 <= args.fps <= 240:
+     parser.error('--fps must be an integer from 30 to 240')
+ if args.pid is not None and not 0 < args.pid <= 2147483647:
+@@ -122,7 +125,7 @@
+         if value is not None:
+             argv += ['--' + name.replace('_', '-'), str(value)]
+     for name in ['no_skeleton', 'no_boxes', 'no_top_lines', 'no_health', 'no_armor',
+-                 'no_names', 'no_distances', 'no_count', 'free_for_all', 'menu', 'show_radius']:
++                 'no_names', 'no_distances', 'no_count', 'free_for_all', 'menu', 'show_radius', 'cover_check']:
+         if getattr(args, name):
+             argv.append('--' + name.replace('_', '-'))
+     return argv

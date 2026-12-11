@@ -1,0 +1,88 @@
+[1/87] Building CXX object CMakeFiles/cfm_core.dir/src/smoke.cpp.o
+[2/87] Building CXX object CMakeFiles/cfm_core.dir/src/ballistic.cpp.o
+[3/87] Building CXX object CMakeFiles/cfm_collision.dir/src/collision.cpp.o
+[4/87] Linking CXX static library libcfm_collision.a
+[5/87] Building CXX object CMakeFiles/cfm_core.dir/src/core.cpp.o
+[6/87] Building CXX object CMakeFiles/cfm_core.dir/src/trigger.cpp.o
+[7/87] Linking CXX static library libcfm_core.a
+[8/87] Building CXX object CMakeFiles/cfm_reader.dir/src/reader.cpp.o
+[9/87] Building CXX object CMakeFiles/cfm_reader.dir/src/physx_reader.cpp.o
+[10/87] Building CXX object CMakeFiles/cfm_udp_coordinates.dir/src/udp_coordinates.cpp.o
+[11/87] Linking CXX static library libcfm_udp_coordinates.a
+[12/87] Building CXX object CMakeFiles/cfm_udp_live.dir/src/udp_live.cpp.o
+[13/87] Linking CXX static library libcfm_udp_live.a
+[14/87] Building CXX object CMakeFiles/cfm_config.dir/src/config.cpp.o
+[15/87] Linking CXX static library libcfm_config.a
+[16/87] Building CXX object CMakeFiles/cfm_tracking.dir/src/tracking.cpp.o
+[17/87] Building CXX object CMakeFiles/cfm_tracking.dir/src/tracking_prediction.cpp.o
+[18/87] Linking CXX static library libcfm_tracking.a
+[19/87] Building CXX object CMakeFiles/cfm_input.dir/src/input.cpp.o
+[20/87] Building CXX object CMakeFiles/cfm_input.dir/src/touch.cpp.o
+[21/87] Linking CXX static library libcfm_input.a
+[22/87] Building CXX object CMakeFiles/cfm_ui.dir/src/ui.cpp.o
+[23/87] Building CXX object CMakeFiles/cfm_ui.dir/src/ui_fonts.cpp.o
+[24/87] Building CXX object CMakeFiles/reader_benchmark.dir/tools/reader_benchmark.cpp.o
+[25/87] Linking CXX static library libcfm_ui.a
+[26/87] Building CXX object CMakeFiles/cfm_reader.dir/src/live_reader.cpp.o
+[27/87] Linking CXX static library libcfm_reader.a
+[28/87] Linking CXX executable reader_benchmark
+[29/87] Building CXX object CMakeFiles/cover_probe.dir/tools/cover_probe.cpp.o
+[30/87] Linking CXX executable cover_probe
+[31/87] Building CXX object CMakeFiles/coordinate_trace.dir/tools/coordinate_trace.cpp.o
+[32/87] Linking CXX executable coordinate_trace
+ld: warning: ignoring duplicate libraries: 'libcfm_process_identity.a'
+[33/87] Building CXX object CMakeFiles/cfm_diagnostics.dir/tools/runtime_diagnostics.cpp.o
+[34/87] Linking CXX executable cfm_diagnostics
+[35/87] Building CXX object CMakeFiles/live_sampler_tests.dir/tests/live_sampler_tests.cpp.o
+[36/87] Linking CXX executable live_sampler_tests
+[37/87] Building CXX object CMakeFiles/tracking_prediction_tests.dir/tests/tracking_prediction_tests.cpp.o
+[38/87] Linking CXX executable tracking_prediction_tests
+[39/87] Building CXX object CMakeFiles/udp_session_tests.dir/tests/udp_session_tests.cpp.o
+[40/87] Linking CXX executable udp_session_tests
+[41/87] Building CXX object CMakeFiles/tracking_tests.dir/tests/tracking_tests.cpp.o
+[42/87] Linking CXX executable tracking_tests
+[43/87] Building CXX object CMakeFiles/udp_coordinates_tests.dir/tests/udp_coordinates_tests.cpp.o
+[44/87] Linking CXX executable udp_coordinates_tests
+[45/87] Building CXX object CMakeFiles/curve_aim_tests.dir/tests/curve_aim_tests.cpp.o
+[46/87] Linking CXX executable curve_aim_tests
+[47/87] Building CXX object CMakeFiles/live_world_camera_tests.dir/tests/live_world_camera_tests.cpp.o
+[48/87] Linking CXX executable live_world_camera_tests
+[49/87] Building CXX object CMakeFiles/core_tests.dir/tests/core_tests.cpp.o
+[50/87] Linking CXX executable core_tests
+[51/87] Building CXX object CMakeFiles/live_pawn_root_tests.dir/tests/live_pawn_root_tests.cpp.o
+[52/87] Building CXX object CMakeFiles/runtime_diagnostics_tests.dir/tests/runtime_diagnostics_tests.cpp.o
+[53/87] Linking CXX executable runtime_diagnostics_tests
+[54/87] Linking CXX executable live_pawn_root_tests
+[55/87] Building CXX object CMakeFiles/live_coordinate_recovery_tests.dir/tests/live_coordinate_recovery_tests.cpp.o
+[56/87] Linking CXX executable live_coordinate_recovery_tests
+[57/87] Building CXX object CMakeFiles/live_player_info_binding_tests.dir/tests/live_player_info_binding_tests.cpp.o
+[58/87] Linking CXX executable live_player_info_binding_tests
+[59/87] Building CXX object CMakeFiles/input_tests.dir/tests/input_tests.cpp.o
+[60/87] Linking CXX executable input_tests
+[61/87] Building CXX object CMakeFiles/live_protected_fields_tests.dir/tests/live_protected_fields_tests.cpp.o
+[62/87] Building CXX object CMakeFiles/trigger_tests.dir/tests/trigger_tests.cpp.o
+[63/87] Linking CXX executable live_protected_fields_tests
+[64/87] Linking CXX executable trigger_tests
+[65/87] Linking CXX executable focus_tests
+[66/87] Building CXX object CMakeFiles/live_reader_tests.dir/tests/live_reader_tests.cpp.o
+[67/87] Linking CXX executable live_reader_tests
+[68/87] Building CXX object CMakeFiles/live_pose_snapshot_tests.dir/tests/live_pose_snapshot_tests.cpp.o
+[69/87] Linking CXX executable live_pose_snapshot_tests
+[70/87] Building CXX object CMakeFiles/touch_tests.dir/tests/touch_tests.cpp.o
+[71/87] Linking CXX executable touch_tests
+[72/87] Building CXX object CMakeFiles/ui_tests.dir/tests/ui_tests.cpp.o
+[73/87] Linking CXX executable ui_tests
+[74/87] Building CXX object CMakeFiles/smoke_tests.dir/tests/smoke_tests.cpp.o
+[75/87] Building CXX object CMakeFiles/cover_tests.dir/tests/cover_tests.cpp.o
+[76/87] Linking CXX executable smoke_tests
+[77/87] Linking CXX executable cover_tests
+[78/87] Building CXX object CMakeFiles/ballistic_tests.dir/tests/ballistic_tests.cpp.o
+[79/87] Linking CXX executable ballistic_tests
+[80/87] Building CXX object CMakeFiles/live_smoke_tests.dir/tests/live_smoke_tests.cpp.o
+[81/87] Linking CXX executable live_smoke_tests
+[82/87] Building CXX object CMakeFiles/physx_reader_tests.dir/tests/physx_reader_tests.cpp.o
+[83/87] Linking CXX executable physx_reader_tests
+[84/87] Building CXX object CMakeFiles/live_ballistic_tests.dir/tests/live_ballistic_tests.cpp.o
+[85/87] Linking CXX executable live_ballistic_tests
+[86/87] Building CXX object CMakeFiles/config_tests.dir/tests/config_tests.cpp.o
+[87/87] Linking CXX executable config_tests

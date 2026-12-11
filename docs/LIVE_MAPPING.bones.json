@@ -1,0 +1,1432 @@
+{
+  "pid": 5459,
+  "moduleBase": "0x7782928000",
+  "libunityBase": "0x784c20f000",
+  "checkedAtUnix": 1791825083.075684,
+  "pawns": [
+    {
+      "pawn": "0x7735f9c000",
+      "meshManaged": "0x771213a3a0",
+      "meshNative": "0x795c3506c0",
+      "nodes": [
+        {
+          "native": "0x795c3506c0",
+          "depth": 0,
+          "parent": null,
+          "name": "CF_FamilyP_Kui_1P_Go_GPUSkin(Clone)",
+          "gameObject": "0x792b7095a0",
+          "namePointer": "0x7a2bade6a8",
+          "childCount": 2,
+          "managedCandidate": "0x771213a3a0"
+        },
+        {
+          "native": "0x795b2c9dc0",
+          "depth": 1,
+          "parent": "0x795c3506c0",
+          "name": "1P_CF_Kui_P",
+          "gameObject": "0x792b6ff780",
+          "namePointer": "0x790bd19968",
+          "childCount": 0,
+          "managedCandidate": "0x7712148c40"
+        },
+        {
+          "native": "0x795b324ea0",
+          "depth": 1,
+          "parent": "0x795c3506c0",
+          "name": "Bip01",
+          "gameObject": "0x792b7229e0",
+          "namePointer": "0x790bc852e8",
+          "childCount": 2,
+          "managedCandidate": "0x7712148c20"
+        },
+        {
+          "native": "0x795b2602e0",
+          "depth": 2,
+          "parent": "0x795b324ea0",
+          "name": "b_Hips",
+          "gameObject": "0x792b6d9870",
+          "namePointer": "0x790bc522e8",
+          "childCount": 3,
+          "managedCandidate": "0x7712148c00"
+        },
+        {
+          "native": "0x795b2d74a0",
+          "depth": 3,
+          "parent": "0x795b2602e0",
+          "name": "b_LeftLegUpper",
+          "gameObject": "0x792b73afb0",
+          "namePointer": "0x790bcd3e68",
+          "childCount": 1,
+          "managedCandidate": "0x7712148be0"
+        },
+        {
+          "native": "0x795b2f5980",
+          "depth": 4,
+          "parent": "0x795b2d74a0",
+          "name": "b_LeftLeg",
+          "gameObject": "0x792b6bc230",
+          "namePointer": "0x790bd07268",
+          "childCount": 1,
+          "managedCandidate": "0x7712148bc0"
+        },
+        {
+          "native": "0x795b318c00",
+          "depth": 5,
+          "parent": "0x795b2f5980",
+          "name": "b_LeftAnkle",
+          "gameObject": "0x792b691fc0",
+          "namePointer": "0x790bc4dde8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148ba0"
+        },
+        {
+          "native": "0x795b255360",
+          "depth": 6,
+          "parent": "0x795b318c00",
+          "name": "b_LeftToe",
+          "gameObject": "0x792b6bea10",
+          "namePointer": "0x790bcdbc68",
+          "childCount": 1,
+          "managedCandidate": "0x7712148b80"
+        },
+        {
+          "native": "0x795b331260",
+          "depth": 7,
+          "parent": "0x795b255360",
+          "name": "Bip01 L Toe0Nub",
+          "gameObject": "0x792b5cc5f0",
+          "namePointer": "0x790bc82928",
+          "childCount": 0,
+          "managedCandidate": "0x7712148b60"
+        },
+        {
+          "native": "0x795b2faf00",
+          "depth": 3,
+          "parent": "0x795b2602e0",
+          "name": "b_RightLegUpper",
+          "gameObject": "0x792b63f3a0",
+          "namePointer": "0x790bde8a68",
+          "childCount": 1,
+          "managedCandidate": "0x7712148b40"
+        },
+        {
+          "native": "0x795b287220",
+          "depth": 4,
+          "parent": "0x795b2faf00",
+          "name": "b_RightLeg",
+          "gameObject": "0x792b68b530",
+          "namePointer": "0x790bde4968",
+          "childCount": 1,
+          "managedCandidate": "0x7712148b00"
+        },
+        {
+          "native": "0x795b274800",
+          "depth": 5,
+          "parent": "0x795b287220",
+          "name": "b_RightAnkle",
+          "gameObject": "0x792b69b650",
+          "namePointer": "0x790bcd9668",
+          "childCount": 1,
+          "managedCandidate": "0x7712148ae0"
+        },
+        {
+          "native": "0x795b2fd540",
+          "depth": 6,
+          "parent": "0x795b274800",
+          "name": "b_RightToe",
+          "gameObject": "0x792b6753d0",
+          "namePointer": "0x790bc83b28",
+          "childCount": 1,
+          "managedCandidate": "0x7712148ac0"
+        },
+        {
+          "native": "0x795b277aa0",
+          "depth": 7,
+          "parent": "0x795b2fd540",
+          "name": "Bip01 R Toe0Nub",
+          "gameObject": "0x792b7043d0",
+          "namePointer": "0x790bcd40a8",
+          "childCount": 0,
+          "managedCandidate": "0x7712148aa0"
+        },
+        {
+          "native": "0x795b25a580",
+          "depth": 3,
+          "parent": "0x795b2602e0",
+          "name": "b_Spine",
+          "gameObject": "0x792b6a60d0",
+          "namePointer": "0x790bca8828",
+          "childCount": 1,
+          "managedCandidate": "0x7712148a80"
+        },
+        {
+          "native": "0x795b25f200",
+          "depth": 4,
+          "parent": "0x795b25a580",
+          "name": "b_Neck",
+          "gameObject": "0x792b6ff410",
+          "namePointer": "0x790bc4ec68",
+          "childCount": 3,
+          "managedCandidate": "0x7712148a60"
+        },
+        {
+          "native": "0x795b2c67c0",
+          "depth": 5,
+          "parent": "0x795b25f200",
+          "name": "b_Head",
+          "gameObject": "0x792b685180",
+          "namePointer": "0x790bcdd4e8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148a40"
+        },
+        {
+          "native": "0x795b261cc0",
+          "depth": 6,
+          "parent": "0x795b2c67c0",
+          "name": "Bip01 HeadNub",
+          "gameObject": "0x792b640f20",
+          "namePointer": "0x790bd220e8",
+          "childCount": 0,
+          "managedCandidate": "0x7712148a20"
+        },
+        {
+          "native": "0x795b26b6e0",
+          "depth": 5,
+          "parent": "0x795b25f200",
+          "name": "b_LeftClav",
+          "gameObject": "0x792b669ae0",
+          "namePointer": "0x790bcaf528",
+          "childCount": 1,
+          "managedCandidate": "0x7712148a00"
+        },
+        {
+          "native": "0x795b318420",
+          "depth": 6,
+          "parent": "0x795b26b6e0",
+          "name": "b_LeftArm",
+          "gameObject": "0x792b711a50",
+          "namePointer": "0x790bd09468",
+          "childCount": 2,
+          "managedCandidate": "0x77121489e0"
+        },
+        {
+          "native": "0x795b2c2f80",
+          "depth": 7,
+          "parent": "0x795b318420",
+          "name": "b_LeftForeArm",
+          "gameObject": "0x792b656e70",
+          "namePointer": "0x790bcdb728",
+          "childCount": 1,
+          "managedCandidate": "0x77121489c0"
+        },
+        {
+          "native": "0x795b2b8480",
+          "depth": 8,
+          "parent": "0x795b2c2f80",
+          "name": "b_LeftHand",
+          "gameObject": "0x792b73dc60",
+          "namePointer": "0x790bd44368",
+          "childCount": 5,
+          "managedCandidate": "0x77121489a0"
+        },
+        {
+          "native": "0x795b2706c0",
+          "depth": 9,
+          "parent": "0x795b2b8480",
+          "name": "b_LeftIndex1",
+          "gameObject": "0x792b69a730",
+          "namePointer": "0x790bcfe3e8",
+          "childCount": 2,
+          "managedCandidate": "0x7712148980"
+        },
+        {
+          "native": "0x795b2ca120",
+          "depth": 10,
+          "parent": "0x795b2706c0",
+          "name": "b_LeftIndex2",
+          "gameObject": "0x792b697190",
+          "namePointer": "0x790bc75168",
+          "childCount": 1,
+          "managedCandidate": "0x7712148960"
+        },
+        {
+          "native": "0x795b305b20",
+          "depth": 11,
+          "parent": "0x795b2ca120",
+          "name": "b_LeftIndex3",
+          "gameObject": "0x792b6c67e0",
+          "namePointer": "0x790bd26fa8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148940"
+        },
+        {
+          "native": "0x795b299e80",
+          "depth": 12,
+          "parent": "0x795b305b20",
+          "name": "Bip01 L Finger1Nub",
+          "gameObject": "0x792b722d50",
+          "namePointer": "0x79abcdb868",
+          "childCount": 0,
+          "managedCandidate": "0x7712148920"
+        },
+        {
+          "native": "0x795c303a40",
+          "depth": 10,
+          "parent": "0x795b2706c0",
+          "name": "PVP_Ring_JieZhi_TongYongBan_ZhiYe_1P(Clone)",
+          "gameObject": "0x792cd30e20",
+          "namePointer": "0x7a2b8e2268",
+          "childCount": 0,
+          "managedCandidate": "0x76f14028c0"
+        },
+        {
+          "native": "0x795b258a80",
+          "depth": 9,
+          "parent": "0x795b2b8480",
+          "name": "b_LeftMiddle1",
+          "gameObject": "0x792b6f9110",
+          "namePointer": "0x790bd79968",
+          "childCount": 1,
+          "managedCandidate": "0x7712148900"
+        },
+        {
+          "native": "0x795b2841c0",
+          "depth": 10,
+          "parent": "0x795b258a80",
+          "name": "b_LeftMiddle2",
+          "gameObject": "0x792b6b7110",
+          "namePointer": "0x790bcdf6e8",
+          "childCount": 1,
+          "managedCandidate": "0x77121488e0"
+        },
+        {
+          "native": "0x795b261ba0",
+          "depth": 11,
+          "parent": "0x795b2841c0",
+          "name": "b_LeftMiddle3",
+          "gameObject": "0x792b642b50",
+          "namePointer": "0x790bcfd928",
+          "childCount": 1,
+          "managedCandidate": "0x77121488c0"
+        },
+        {
+          "native": "0x795b2dbb80",
+          "depth": 12,
+          "parent": "0x795b261ba0",
+          "name": "Bip01 L Finger2Nub",
+          "gameObject": "0x792b6f6bf0",
+          "namePointer": "0x79abce9b98",
+          "childCount": 0,
+          "managedCandidate": "0x77121488a0"
+        },
+        {
+          "native": "0x795b31d880",
+          "depth": 9,
+          "parent": "0x795b2b8480",
+          "name": "b_LeftPinky1",
+          "gameObject": "0x792b5b8380",
+          "namePointer": "0x790bc6a328",
+          "childCount": 1,
+          "managedCandidate": "0x7712148880"
+        },
+        {
+          "native": "0x795b2e1340",
+          "depth": 10,
+          "parent": "0x795b31d880",
+          "name": "b_LeftPinky2",
+          "gameObject": "0x792b6a6b20",
+          "namePointer": "0x790bd0b668",
+          "childCount": 1,
+          "managedCandidate": "0x7712148860"
+        },
+        {
+          "native": "0x795b2fa3c0",
+          "depth": 11,
+          "parent": "0x795b2e1340",
+          "name": "b_LeftPinky3",
+          "gameObject": "0x792b6caca0",
+          "namePointer": "0x790bc88ce8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148840"
+        },
+        {
+          "native": "0x795b2ee480",
+          "depth": 12,
+          "parent": "0x795b2fa3c0",
+          "name": "Bip01 L Finger4Nub",
+          "gameObject": "0x792b6f3e90",
+          "namePointer": "0x79abcf0f38",
+          "childCount": 0,
+          "managedCandidate": "0x7712148820"
+        },
+        {
+          "native": "0x795b2a8be0",
+          "depth": 9,
+          "parent": "0x795b2b8480",
+          "name": "b_LeftRing1",
+          "gameObject": "0x792b6a8490",
+          "namePointer": "0x790bd20228",
+          "childCount": 1,
+          "managedCandidate": "0x7712148800"
+        },
+        {
+          "native": "0x795b2e7760",
+          "depth": 10,
+          "parent": "0x795b2a8be0",
+          "name": "b_LeftRing2",
+          "gameObject": "0x792b6d1b50",
+          "namePointer": "0x790bca4d28",
+          "childCount": 1,
+          "managedCandidate": "0x77121487e0"
+        },
+        {
+          "native": "0x795b2d01e0",
+          "depth": 11,
+          "parent": "0x795b2e7760",
+          "name": "b_LeftRing3",
+          "gameObject": "0x792b702590",
+          "namePointer": "0x790bc84668",
+          "childCount": 1,
+          "managedCandidate": "0x77121487c0"
+        },
+        {
+          "native": "0x795b2ca900",
+          "depth": 12,
+          "parent": "0x795b2d01e0",
+          "name": "Bip01 L Finger3Nub",
+          "gameObject": "0x792b6729e0",
+          "namePointer": "0x79abcb2cd8",
+          "childCount": 0,
+          "managedCandidate": "0x77121487a0"
+        },
+        {
+          "native": "0x795b2c44e0",
+          "depth": 9,
+          "parent": "0x795b2b8480",
+          "name": "b_LeftThumb1",
+          "gameObject": "0x792b6982c0",
+          "namePointer": "0x790bd0d3e8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148780"
+        },
+        {
+          "native": "0x795b2a26a0",
+          "depth": 10,
+          "parent": "0x795b2c44e0",
+          "name": "b_LeftThumb2",
+          "gameObject": "0x792b6e3b60",
+          "namePointer": "0x790bb29d68",
+          "childCount": 2,
+          "managedCandidate": "0x7712148760"
+        },
+        {
+          "native": "0x795b33bfa0",
+          "depth": 11,
+          "parent": "0x795b2a26a0",
+          "name": "b_LeftThumb3",
+          "gameObject": "0x792b701720",
+          "namePointer": "0x790bd29a68",
+          "childCount": 1,
+          "managedCandidate": "0x7712148740"
+        },
+        {
+          "native": "0x795b23e6e0",
+          "depth": 12,
+          "parent": "0x795b33bfa0",
+          "name": "Bip01 L Finger0Nub",
+          "gameObject": "0x792b737540",
+          "namePointer": "0x79abcc46b8",
+          "childCount": 0,
+          "managedCandidate": "0x7712148720"
+        },
+        {
+          "native": "0x795cb0ba60",
+          "depth": 11,
+          "parent": "0x795b2a26a0",
+          "name": "Property_112_JieZhi_JinShe_1P(Clone)",
+          "gameObject": "0x792ccd1e10",
+          "namePointer": "0x7a2bc988a8",
+          "childCount": 1,
+          "managedCandidate": "0x76f1402880"
+        },
+        {
+          "native": "0x795cb2c340",
+          "depth": 12,
+          "parent": "0x795cb0ba60",
+          "name": "Particle System",
+          "gameObject": "0x792cc9e5c0",
+          "namePointer": "0x790c4e1a68",
+          "childCount": 0,
+          "managedCandidate": "0x76f14a2700"
+        },
+        {
+          "native": "0x795b2520c0",
+          "depth": 7,
+          "parent": "0x795b318420",
+          "name": "b_LeftForeArmRoll",
+          "gameObject": "0x792b719980",
+          "namePointer": "0x79abd3dfb8",
+          "childCount": 0,
+          "managedCandidate": "0x7712148700"
+        },
+        {
+          "native": "0x795b2dc480",
+          "depth": 5,
+          "parent": "0x795b25f200",
+          "name": "b_RightClav",
+          "gameObject": "0x792b6c9e30",
+          "namePointer": "0x790bc88e68",
+          "childCount": 1,
+          "managedCandidate": "0x77121486e0"
+        },
+        {
+          "native": "0x795b2b5ae0",
+          "depth": 6,
+          "parent": "0x795b2dc480",
+          "name": "b_RightArm",
+          "gameObject": "0x792b658940",
+          "namePointer": "0x790bc54268",
+          "childCount": 2,
+          "managedCandidate": "0x77121486c0"
+        },
+        {
+          "native": "0x795b2b1e20",
+          "depth": 7,
+          "parent": "0x795b2b5ae0",
+          "name": "b_RightForeArm",
+          "gameObject": "0x792b63f190",
+          "namePointer": "0x790bce88a8",
+          "childCount": 1,
+          "managedCandidate": "0x77121486a0"
+        },
+        {
+          "native": "0x795b3235e0",
+          "depth": 8,
+          "parent": "0x795b2b1e20",
+          "name": "b_RightHand",
+          "gameObject": "0x792b69caf0",
+          "namePointer": "0x790bcdb328",
+          "childCount": 5,
+          "managedCandidate": "0x7712148680"
+        },
+        {
+          "native": "0x795b25a8e0",
+          "depth": 9,
+          "parent": "0x795b3235e0",
+          "name": "b_RightIndex1",
+          "gameObject": "0x792b68f730",
+          "namePointer": "0x790bcac4a8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148640"
+        },
+        {
+          "native": "0x795b301b00",
+          "depth": 10,
+          "parent": "0x795b25a8e0",
+          "name": "b_RightIndex2",
+          "gameObject": "0x792b72c120",
+          "namePointer": "0x790bd057a8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148620"
+        },
+        {
+          "native": "0x795b32fac0",
+          "depth": 11,
+          "parent": "0x795b301b00",
+          "name": "b_RightIndex3",
+          "gameObject": "0x792b715e60",
+          "namePointer": "0x790bd07f68",
+          "childCount": 1,
+          "managedCandidate": "0x7712148600"
+        },
+        {
+          "native": "0x795b2bdb20",
+          "depth": 12,
+          "parent": "0x795b32fac0",
+          "name": "Bip01 R Finger1Nub",
+          "gameObject": "0x792b65dd20",
+          "namePointer": "0x79abc834d8",
+          "childCount": 0,
+          "managedCandidate": "0x77121485e0"
+        },
+        {
+          "native": "0x795b28df40",
+          "depth": 9,
+          "parent": "0x795b3235e0",
+          "name": "b_RightMiddle1",
+          "gameObject": "0x792b70cd50",
+          "namePointer": "0x790bce83a8",
+          "childCount": 1,
+          "managedCandidate": "0x77121485c0"
+        },
+        {
+          "native": "0x795b2fef20",
+          "depth": 10,
+          "parent": "0x795b28df40",
+          "name": "b_RightMiddle2",
+          "gameObject": "0x792b6f9f80",
+          "namePointer": "0x790bcd67a8",
+          "childCount": 1,
+          "managedCandidate": "0x77121485a0"
+        },
+        {
+          "native": "0x795b23dba0",
+          "depth": 11,
+          "parent": "0x795b2fef20",
+          "name": "b_RightMiddle3",
+          "gameObject": "0x792b699080",
+          "namePointer": "0x790bd3fc28",
+          "childCount": 1,
+          "managedCandidate": "0x7712148580"
+        },
+        {
+          "native": "0x795b256560",
+          "depth": 12,
+          "parent": "0x795b23dba0",
+          "name": "Bip01 R Finger2Nub",
+          "gameObject": "0x792b6409a0",
+          "namePointer": "0x79abca3f58",
+          "childCount": 0,
+          "managedCandidate": "0x7712148560"
+        },
+        {
+          "native": "0x795b2b3260",
+          "depth": 9,
+          "parent": "0x795b3235e0",
+          "name": "b_RightPinky1",
+          "gameObject": "0x792b6bec20",
+          "namePointer": "0x790bd0f368",
+          "childCount": 1,
+          "managedCandidate": "0x7712148540"
+        },
+        {
+          "native": "0x795b279360",
+          "depth": 10,
+          "parent": "0x795b2b3260",
+          "name": "b_RightPinky2",
+          "gameObject": "0x792b6bd150",
+          "namePointer": "0x790bcdac28",
+          "childCount": 1,
+          "managedCandidate": "0x7712148520"
+        },
+        {
+          "native": "0x795b3061e0",
+          "depth": 11,
+          "parent": "0x795b279360",
+          "name": "b_RightPinky3",
+          "gameObject": "0x792b6b9160",
+          "namePointer": "0x790bd33e28",
+          "childCount": 1,
+          "managedCandidate": "0x7712148500"
+        },
+        {
+          "native": "0x795b29fbe0",
+          "depth": 12,
+          "parent": "0x795b3061e0",
+          "name": "Bip01 R Finger4Nub",
+          "gameObject": "0x792b67abd0",
+          "namePointer": "0x79abcfd0a8",
+          "childCount": 0,
+          "managedCandidate": "0x77121484e0"
+        },
+        {
+          "native": "0x795b243c60",
+          "depth": 9,
+          "parent": "0x795b3235e0",
+          "name": "b_RightRing1",
+          "gameObject": "0x792b684890",
+          "namePointer": "0x790bd251a8",
+          "childCount": 1,
+          "managedCandidate": "0x77121484c0"
+        },
+        {
+          "native": "0x795b25bf60",
+          "depth": 10,
+          "parent": "0x795b243c60",
+          "name": "b_RightRing2",
+          "gameObject": "0x792b6dfe30",
+          "namePointer": "0x790bc56e28",
+          "childCount": 1,
+          "managedCandidate": "0x77121484a0"
+        },
+        {
+          "native": "0x795b2abd60",
+          "depth": 11,
+          "parent": "0x795b25bf60",
+          "name": "b_RightRing3",
+          "gameObject": "0x792b6d1730",
+          "namePointer": "0x790bd21d68",
+          "childCount": 1,
+          "managedCandidate": "0x7712148480"
+        },
+        {
+          "native": "0x795b2d8a00",
+          "depth": 12,
+          "parent": "0x795b2abd60",
+          "name": "Bip01 R Finger3Nub",
+          "gameObject": "0x792b71c8f0",
+          "namePointer": "0x79abd1b328",
+          "childCount": 0,
+          "managedCandidate": "0x7712148460"
+        },
+        {
+          "native": "0x795b338d00",
+          "depth": 9,
+          "parent": "0x795b3235e0",
+          "name": "b_RightThumb1",
+          "gameObject": "0x792b644d00",
+          "namePointer": "0x790bc48868",
+          "childCount": 1,
+          "managedCandidate": "0x7712148440"
+        },
+        {
+          "native": "0x795b2e9800",
+          "depth": 10,
+          "parent": "0x795b338d00",
+          "name": "b_RightThumb2",
+          "gameObject": "0x792b644a40",
+          "namePointer": "0x790bcdf928",
+          "childCount": 1,
+          "managedCandidate": "0x7712148420"
+        },
+        {
+          "native": "0x795b2ab580",
+          "depth": 11,
+          "parent": "0x795b2e9800",
+          "name": "b_RightThumb3",
+          "gameObject": "0x792b72bd00",
+          "namePointer": "0x790bd003a8",
+          "childCount": 1,
+          "managedCandidate": "0x7712148400"
+        },
+        {
+          "native": "0x795b274a40",
+          "depth": 12,
+          "parent": "0x795b2ab580",
+          "name": "Bip01 R Finger0Nub",
+          "gameObject": "0x792b7270b0",
+          "namePointer": "0x79abcc25e8",
+          "childCount": 0,
+          "managedCandidate": "0x77121483e0"
+        },
+        {
+          "native": "0x795b2e1e80",
+          "depth": 7,
+          "parent": "0x795b2b5ae0",
+          "name": "b_RightForeArmRoll",
+          "gameObject": "0x792b732370",
+          "namePointer": "0x79abd2b868",
+          "childCount": 0,
+          "managedCandidate": "0x77121483c0"
+        },
+        {
+          "native": "0x795b2d3d80",
+          "depth": 2,
+          "parent": "0x795b324ea0",
+          "name": "Bip01 Footsteps",
+          "gameObject": "0x792b646720",
+          "namePointer": "0x790bca4ce8",
+          "childCount": 0,
+          "managedCandidate": "0x77121483a0"
+        }
+      ]
+    },
+    {
+      "pawn": "0x76786d7000",
+      "meshManaged": "0x76f4211840",
+      "meshNative": "0x795be31600",
+      "nodes": [
+        {
+          "native": "0x795be31600",
+          "depth": 0,
+          "parent": null,
+          "name": "CF_FamilyB_Yun_QingChun_3P_Go_GPUSkin(Clone)",
+          "gameObject": "0x792cabf580",
+          "namePointer": "0x7a2bbef228",
+          "childCount": 4,
+          "managedCandidate": "0x76f4211840"
+        },
+        {
+          "native": "0x795be2bae0",
+          "depth": 1,
+          "parent": "0x795be31600",
+          "name": "b_Root",
+          "gameObject": "0x792cac8690",
+          "namePointer": "0x790bed7128",
+          "childCount": 1,
+          "managedCandidate": "0x76f4211500"
+        },
+        {
+          "native": "0x795c023660",
+          "depth": 2,
+          "parent": "0x795be2bae0",
+          "name": "Bip01",
+          "gameObject": "0x792cab6050",
+          "namePointer": "0x790be63f68",
+          "childCount": 1,
+          "managedCandidate": "0x76f42114e0"
+        },
+        {
+          "native": "0x795bf71dc0",
+          "depth": 3,
+          "parent": "0x795c023660",
+          "name": "b_Hips",
+          "gameObject": "0x792cb300d0",
+          "namePointer": "0x790bf36b28",
+          "childCount": 4,
+          "managedCandidate": "0x76f42114c0"
+        },
+        {
+          "native": "0x795c020f00",
+          "depth": 4,
+          "parent": "0x795bf71dc0",
+          "name": "b_LeftLegUpper",
+          "gameObject": "0x792ca4de80",
+          "namePointer": "0x790bebb328",
+          "childCount": 2,
+          "managedCandidate": "0x76f42114a0"
+        },
+        {
+          "native": "0x795bfb1fc0",
+          "depth": 5,
+          "parent": "0x795c020f00",
+          "name": "b_LeftLeg",
+          "gameObject": "0x792ca77800",
+          "namePointer": "0x790be93028",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211480"
+        },
+        {
+          "native": "0x795c13b500",
+          "depth": 6,
+          "parent": "0x795bfb1fc0",
+          "name": "b_LeftAnkle",
+          "gameObject": "0x792cab2f80",
+          "namePointer": "0x790bf11368",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211460"
+        },
+        {
+          "native": "0x795c1737e0",
+          "depth": 7,
+          "parent": "0x795c13b500",
+          "name": "b_LeftToe",
+          "gameObject": "0x792ca96700",
+          "namePointer": "0x790bf0e4e8",
+          "childCount": 1,
+          "managedCandidate": "0x76f4211440"
+        },
+        {
+          "native": "0x795c1a8040",
+          "depth": 8,
+          "parent": "0x795c1737e0",
+          "name": "Foot",
+          "gameObject": "0x792ca60200",
+          "namePointer": "0x790be7b2e8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211420"
+        },
+        {
+          "native": "0x795c1edfa0",
+          "depth": 7,
+          "parent": "0x795c13b500",
+          "name": "Foot",
+          "gameObject": "0x792caa3d80",
+          "namePointer": "0x790be57ce8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211400"
+        },
+        {
+          "native": "0x795c2087c0",
+          "depth": 6,
+          "parent": "0x795bfb1fc0",
+          "name": "Foot",
+          "gameObject": "0x792ca99880",
+          "namePointer": "0x790bf1b128",
+          "childCount": 0,
+          "managedCandidate": "0x76f42113e0"
+        },
+        {
+          "native": "0x795c198d40",
+          "depth": 5,
+          "parent": "0x795c020f00",
+          "name": "Thigh",
+          "gameObject": "0x792ca85350",
+          "namePointer": "0x790be59fe8",
+          "childCount": 0,
+          "managedCandidate": "0x76f42113c0"
+        },
+        {
+          "native": "0x795c22b140",
+          "depth": 4,
+          "parent": "0x795bf71dc0",
+          "name": "b_RightLegUpper",
+          "gameObject": "0x792cb2bf80",
+          "namePointer": "0x790bea4828",
+          "childCount": 2,
+          "managedCandidate": "0x76f42113a0"
+        },
+        {
+          "native": "0x795c237ce0",
+          "depth": 5,
+          "parent": "0x795c22b140",
+          "name": "b_RightLeg",
+          "gameObject": "0x792cb0ab60",
+          "namePointer": "0x790bf04c28",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211380"
+        },
+        {
+          "native": "0x795c188180",
+          "depth": 6,
+          "parent": "0x795c237ce0",
+          "name": "b_RightAnkle",
+          "gameObject": "0x792ca43c40",
+          "namePointer": "0x790bea2168",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211360"
+        },
+        {
+          "native": "0x795c1e75e0",
+          "depth": 7,
+          "parent": "0x795c188180",
+          "name": "b_RightToe",
+          "gameObject": "0x792caa9a50",
+          "namePointer": "0x790bf083a8",
+          "childCount": 1,
+          "managedCandidate": "0x76f4211340"
+        },
+        {
+          "native": "0x795c22d9c0",
+          "depth": 8,
+          "parent": "0x795c1e75e0",
+          "name": "Foot",
+          "gameObject": "0x792cb26150",
+          "namePointer": "0x790bf141a8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211320"
+        },
+        {
+          "native": "0x795c3544a0",
+          "depth": 7,
+          "parent": "0x795c188180",
+          "name": "Foot",
+          "gameObject": "0x792ca8e510",
+          "namePointer": "0x790be9a4e8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211300"
+        },
+        {
+          "native": "0x795c3a6340",
+          "depth": 6,
+          "parent": "0x795c237ce0",
+          "name": "Foot",
+          "gameObject": "0x792ca82070",
+          "namePointer": "0x790be73428",
+          "childCount": 0,
+          "managedCandidate": "0x76f42112e0"
+        },
+        {
+          "native": "0x795c5716a0",
+          "depth": 5,
+          "parent": "0x795c22b140",
+          "name": "Thigh",
+          "gameObject": "0x792ca56cd0",
+          "namePointer": "0x790be7c268",
+          "childCount": 0,
+          "managedCandidate": "0x76f42112c0"
+        },
+        {
+          "native": "0x795c7886c0",
+          "depth": 4,
+          "parent": "0x795bf71dc0",
+          "name": "b_Spine",
+          "gameObject": "0x792ca51d10",
+          "namePointer": "0x790bebc728",
+          "childCount": 2,
+          "managedCandidate": "0x76f42112a0"
+        },
+        {
+          "native": "0x795c779a80",
+          "depth": 5,
+          "parent": "0x795c7886c0",
+          "name": "b_Neck",
+          "gameObject": "0x792caa28e0",
+          "namePointer": "0x790bea2d68",
+          "childCount": 4,
+          "managedCandidate": "0x76f4211280"
+        },
+        {
+          "native": "0x795c74a7a0",
+          "depth": 6,
+          "parent": "0x795c779a80",
+          "name": "b_Head",
+          "gameObject": "0x792ca955d0",
+          "namePointer": "0x790be87528",
+          "childCount": 1,
+          "managedCandidate": "0x76f4211260"
+        },
+        {
+          "native": "0x795c7f7a80",
+          "depth": 7,
+          "parent": "0x795c74a7a0",
+          "name": "Head",
+          "gameObject": "0x792cac7560",
+          "namePointer": "0x790be63728",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211240"
+        },
+        {
+          "native": "0x795c776ea0",
+          "depth": 6,
+          "parent": "0x795c779a80",
+          "name": "b_LeftClav",
+          "gameObject": "0x792cae0f20",
+          "namePointer": "0x790beaf828",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211220"
+        },
+        {
+          "native": "0x795c796d60",
+          "depth": 7,
+          "parent": "0x795c776ea0",
+          "name": "b_LeftArm",
+          "gameObject": "0x792cb09ae0",
+          "namePointer": "0x790bf26028",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211200"
+        },
+        {
+          "native": "0x795c806fc0",
+          "depth": 8,
+          "parent": "0x795c796d60",
+          "name": "b_LeftForeArm",
+          "gameObject": "0x792ca91a00",
+          "namePointer": "0x790bf29868",
+          "childCount": 2,
+          "managedCandidate": "0x76f42111e0"
+        },
+        {
+          "native": "0x795c839780",
+          "depth": 9,
+          "parent": "0x795c806fc0",
+          "name": "b_LeftHand",
+          "gameObject": "0x792ca58220",
+          "namePointer": "0x790bed03e8",
+          "childCount": 4,
+          "managedCandidate": "0x76f42111c0"
+        },
+        {
+          "native": "0x795c81c020",
+          "depth": 10,
+          "parent": "0x795c839780",
+          "name": "b_LeftIndex1",
+          "gameObject": "0x792cb23d90",
+          "namePointer": "0x790bed8328",
+          "childCount": 1,
+          "managedCandidate": "0x76f42111a0"
+        },
+        {
+          "native": "0x795c8d7400",
+          "depth": 11,
+          "parent": "0x795c81c020",
+          "name": "Coll.b_LeftIndex1",
+          "gameObject": "0x792cb24ec0",
+          "namePointer": "0x79abd69b18",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211180"
+        },
+        {
+          "native": "0x795c926120",
+          "depth": 10,
+          "parent": "0x795c839780",
+          "name": "b_LeftThumb1",
+          "gameObject": "0x792caaafa0",
+          "namePointer": "0x790be65428",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211160"
+        },
+        {
+          "native": "0x795c8dc620",
+          "depth": 11,
+          "parent": "0x795c926120",
+          "name": "Coll.b_LeftThumb1",
+          "gameObject": "0x792ca579e0",
+          "namePointer": "0x79abe1e428",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211140"
+        },
+        {
+          "native": "0x795cab66e0",
+          "depth": 11,
+          "parent": "0x795c926120",
+          "name": "Ring_GrimReaper_Gold_3P_L(Clone)",
+          "gameObject": "0x792ca95520",
+          "namePointer": "0x79acbf1e38",
+          "childCount": 1,
+          "managedCandidate": "0x76f4214840"
+        },
+        {
+          "native": "0x795caadb60",
+          "depth": 12,
+          "parent": "0x795cab66e0",
+          "name": "FX_Ring_GrimReaper_Gold",
+          "gameObject": "0x792caa3ee0",
+          "namePointer": "0x79acbab4d8",
+          "childCount": 1,
+          "managedCandidate": "0x76f42140c0"
+        },
+        {
+          "native": "0x795ca71980",
+          "depth": 13,
+          "parent": "0x795caadb60",
+          "name": "FX_Ring_GrimReaper_Gold",
+          "gameObject": "0x792ca68130",
+          "namePointer": "0x79acb72db8",
+          "childCount": 0,
+          "managedCandidate": "0x76f42140a0"
+        },
+        {
+          "native": "0x795c9243e0",
+          "depth": 10,
+          "parent": "0x795c839780",
+          "name": "b_LeftWeapon",
+          "gameObject": "0x792ca57a90",
+          "namePointer": "0x790bf08768",
+          "childCount": 1,
+          "managedCandidate": "0x76f4211120"
+        },
+        {
+          "native": "0x795c16c760",
+          "depth": 11,
+          "parent": "0x795c9243e0",
+          "name": "Female_Prefab_3P_DesertEagle_Hero_Yuan_L_Go(Clone)001",
+          "gameObject": "0x792cbe7870",
+          "namePointer": "0x7a6b75c2b8",
+          "childCount": 1,
+          "managedCandidate": "0x76f427a880"
+        },
+        {
+          "native": "0x795bfa7700",
+          "depth": 12,
+          "parent": "0x795c16c760",
+          "name": "MuzzleFlashSocket_R",
+          "gameObject": "0x792cb6aa90",
+          "namePointer": "0x79acb5b0c8",
+          "childCount": 1,
+          "managedCandidate": "0x76f427a460"
+        },
+        {
+          "native": "0x795ca76cc0",
+          "depth": 13,
+          "parent": "0x795bfa7700",
+          "name": "FX_3P_Gunfire_DesertEagle_Hero_Yuan(Clone)002",
+          "gameObject": "0x792cb488b0",
+          "namePointer": "0x7a2bb6c248",
+          "childCount": 2,
+          "managedCandidate": "0x76f4296740"
+        },
+        {
+          "native": "0x795ca8cce0",
+          "depth": 14,
+          "parent": "0x795ca76cc0",
+          "name": "shine02",
+          "gameObject": "0x792cbce220",
+          "namePointer": "0x790c71b468",
+          "childCount": 0,
+          "managedCandidate": "0x76f42965c0"
+        },
+        {
+          "native": "0x795cb0cea0",
+          "depth": 14,
+          "parent": "0x795ca76cc0",
+          "name": "P_Gunfire_1P02",
+          "gameObject": "0x792cb997f0",
+          "namePointer": "0x790c67f728",
+          "childCount": 0,
+          "managedCandidate": "0x76f4296580"
+        },
+        {
+          "native": "0x795c8a7ee0",
+          "depth": 10,
+          "parent": "0x795c839780",
+          "name": "Arm",
+          "gameObject": "0x792caf4f80",
+          "namePointer": "0x790be55128",
+          "childCount": 0,
+          "managedCandidate": "0x76f4211100"
+        },
+        {
+          "native": "0x795c8e7fc0",
+          "depth": 9,
+          "parent": "0x795c806fc0",
+          "name": "Arm",
+          "gameObject": "0x792caa0b50",
+          "namePointer": "0x790bedd8a8",
+          "childCount": 0,
+          "managedCandidate": "0x76f42110e0"
+        },
+        {
+          "native": "0x795c9d1240",
+          "depth": 8,
+          "parent": "0x795c796d60",
+          "name": "Arm",
+          "gameObject": "0x792ca8c360",
+          "namePointer": "0x790bf16728",
+          "childCount": 0,
+          "managedCandidate": "0x76f42110c0"
+        },
+        {
+          "native": "0x795ca335e0",
+          "depth": 7,
+          "parent": "0x795c776ea0",
+          "name": "Arm",
+          "gameObject": "0x792ca52ef0",
+          "namePointer": "0x790bf05028",
+          "childCount": 0,
+          "managedCandidate": "0x76f42110a0"
+        },
+        {
+          "native": "0x795c9535a0",
+          "depth": 6,
+          "parent": "0x795c779a80",
+          "name": "b_RightClav",
+          "gameObject": "0x792ca4d430",
+          "namePointer": "0x790be62b68",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211080"
+        },
+        {
+          "native": "0x795ca1e8e0",
+          "depth": 7,
+          "parent": "0x795c9535a0",
+          "name": "b_RightArm",
+          "gameObject": "0x792cb06cd0",
+          "namePointer": "0x790bf14b68",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211060"
+        },
+        {
+          "native": "0x795c9a86e0",
+          "depth": 8,
+          "parent": "0x795ca1e8e0",
+          "name": "b_RightForeArm",
+          "gameObject": "0x792ca48d60",
+          "namePointer": "0x790bea6a68",
+          "childCount": 2,
+          "managedCandidate": "0x76f4211040"
+        },
+        {
+          "native": "0x795ca05080",
+          "depth": 9,
+          "parent": "0x795c9a86e0",
+          "name": "b_RightHand",
+          "gameObject": "0x792cb21d40",
+          "namePointer": "0x790be89268",
+          "childCount": 4,
+          "managedCandidate": "0x76f4211020"
+        },
+        {
+          "native": "0x795cb20640",
+          "depth": 10,
+          "parent": "0x795ca05080",
+          "name": "b_RightIndex1",
+          "gameObject": "0x792ca4e400",
+          "namePointer": "0x790bf0d628",
+          "childCount": 1,
+          "managedCandidate": "0x76f4211000"
+        },
+        {
+          "native": "0x795caeaf40",
+          "depth": 11,
+          "parent": "0x795cb20640",
+          "name": "Coll.b_RightIndex1",
+          "gameObject": "0x792ca5bf50",
+          "namePointer": "0x79abdcdcf8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214fe0"
+        },
+        {
+          "native": "0x795ca7d680",
+          "depth": 10,
+          "parent": "0x795ca05080",
+          "name": "b_RightThumb1",
+          "gameObject": "0x792ca44cc0",
+          "namePointer": "0x790be67f28",
+          "childCount": 1,
+          "managedCandidate": "0x76f4214fc0"
+        },
+        {
+          "native": "0x795cadf6c0",
+          "depth": 11,
+          "parent": "0x795ca7d680",
+          "name": "Coll.b_RightThumb1",
+          "gameObject": "0x792ca773e0",
+          "namePointer": "0x79abd663c8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214fa0"
+        },
+        {
+          "native": "0x795cb212a0",
+          "depth": 10,
+          "parent": "0x795ca05080",
+          "name": "b_RightWeapon",
+          "gameObject": "0x792cae9f80",
+          "namePointer": "0x790be64168",
+          "childCount": 1,
+          "managedCandidate": "0x76f4214f80"
+        },
+        {
+          "native": "0x795c3c4ee0",
+          "depth": 11,
+          "parent": "0x795cb212a0",
+          "name": "Female_Prefab_3P_DesertEagle_Hero_Yuan_R_Go(Clone)001",
+          "gameObject": "0x792c45c0a0",
+          "namePointer": "0x7a6b7b0168",
+          "childCount": 1,
+          "managedCandidate": "0x76f427a3c0"
+        },
+        {
+          "native": "0x795b8c3160",
+          "depth": 12,
+          "parent": "0x795c3c4ee0",
+          "name": "MuzzleFlashSocket_R",
+          "gameObject": "0x792ca41460",
+          "namePointer": "0x79acc05c08",
+          "childCount": 1,
+          "managedCandidate": "0x76f4296940"
+        },
+        {
+          "native": "0x795cae48e0",
+          "depth": 13,
+          "parent": "0x795b8c3160",
+          "name": "FX_3P_Gunfire_DesertEagle_Hero_Yuan(Clone)001",
+          "gameObject": "0x792cc21940",
+          "namePointer": "0x7a2bbfeca8",
+          "childCount": 2,
+          "managedCandidate": "0x76f4296860"
+        },
+        {
+          "native": "0x795ca8da60",
+          "depth": 14,
+          "parent": "0x795cae48e0",
+          "name": "shine02",
+          "gameObject": "0x792cbabcd0",
+          "namePointer": "0x790c71b468",
+          "childCount": 0,
+          "managedCandidate": "0x76f42966a0"
+        },
+        {
+          "native": "0x795ca41140",
+          "depth": 14,
+          "parent": "0x795cae48e0",
+          "name": "P_Gunfire_1P02",
+          "gameObject": "0x792cb5f880",
+          "namePointer": "0x790c67f728",
+          "childCount": 0,
+          "managedCandidate": "0x76f4296660"
+        },
+        {
+          "native": "0x795caee0c0",
+          "depth": 10,
+          "parent": "0x795ca05080",
+          "name": "Arm",
+          "gameObject": "0x792cb28b40",
+          "namePointer": "0x790beba928",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214f60"
+        },
+        {
+          "native": "0x795ca695e0",
+          "depth": 9,
+          "parent": "0x795c9a86e0",
+          "name": "Arm",
+          "gameObject": "0x792cb22a50",
+          "namePointer": "0x790bf0ece8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214f40"
+        },
+        {
+          "native": "0x795caaa680",
+          "depth": 8,
+          "parent": "0x795ca1e8e0",
+          "name": "Arm",
+          "gameObject": "0x792caeb420",
+          "namePointer": "0x790be7caa8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214f20"
+        },
+        {
+          "native": "0x795cade3a0",
+          "depth": 7,
+          "parent": "0x795c9535a0",
+          "name": "Arm",
+          "gameObject": "0x792ca85400",
+          "namePointer": "0x790bf3b868",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214f00"
+        },
+        {
+          "native": "0x795ca59200",
+          "depth": 6,
+          "parent": "0x795c779a80",
+          "name": "Head",
+          "gameObject": "0x792cb201c0",
+          "namePointer": "0x790bf19c28",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214ee0"
+        },
+        {
+          "native": "0x795ca5b600",
+          "depth": 5,
+          "parent": "0x795c7886c0",
+          "name": "Body",
+          "gameObject": "0x792cb00920",
+          "namePointer": "0x790bedf6a8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214ec0"
+        },
+        {
+          "native": "0x795ca73360",
+          "depth": 4,
+          "parent": "0x795bf71dc0",
+          "name": "Body",
+          "gameObject": "0x792ca4fcc0",
+          "namePointer": "0x790bf196a8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214ea0"
+        },
+        {
+          "native": "0x795ca6eec0",
+          "depth": 1,
+          "parent": "0x795be31600",
+          "name": "YunQingChun_BL_3P_LOD0",
+          "gameObject": "0x792ca71ea0",
+          "namePointer": "0x79abdd6858",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214e80"
+        },
+        {
+          "native": "0x795ca68bc0",
+          "depth": 1,
+          "parent": "0x795be31600",
+          "name": "YunQingChun_BL_3P_LOD1",
+          "gameObject": "0x792cb29c70",
+          "namePointer": "0x79abe20868",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214e60"
+        },
+        {
+          "native": "0x795cac6ac0",
+          "depth": 1,
+          "parent": "0x795be31600",
+          "name": "YunQingChun_BL_3P_LOD2",
+          "gameObject": "0x792caa40f0",
+          "namePointer": "0x79abe279d8",
+          "childCount": 0,
+          "managedCandidate": "0x76f4214e40"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "host_passed": 37,
+  "host_failed": 0,
+  "repeated_pass_counts": {
+    "tracking_tests": 20,
+    "tracking_prediction_tests": 20,
+    "live_sampler_tests": 20,
+    "runtime_diagnostics_tests": 20,
+    "config_tests": 20,
+    "ui_tests": 20
+  }
+}

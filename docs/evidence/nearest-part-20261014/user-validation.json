@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-10-14T03:44:28+08:00",
+  "question_item_id": "[\"request_user_input_async\",\"call_mWvH94rQ35IlPEMLUPg54y2M\",0]",
+  "question": "新版已在真机运行。方便时请在“自瞄 → 瞄准部位”选择“最近部位”，并把“自瞄范围”继续拉大，测试部位切换和圆圈大小是否符合你的要求。",
+  "answer": "两项都正常",
+  "scope": [
+    "最近部位选择",
+    "扩大自瞄范围"
+  ],
+  "cover_request": "用户取消靶场掩体修复，认为为空气墙。本轮保留既有 PhysX 读取与碰撞判定。"
+}

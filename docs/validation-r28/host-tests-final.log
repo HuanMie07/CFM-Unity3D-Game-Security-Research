@@ -1,0 +1,80 @@
+Internal ctest changing into directory: /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/new-host
+Test project /Users/lxk/Documents/Codex/2026-10-14/new-chat/work/project/CFM_NativeOverlay/build/new-host
+      Start  1: live_sampler_tests
+ 1/37 Test  #1: live_sampler_tests ...............   Passed    2.90 sec
+      Start  2: tracking_tests
+ 2/37 Test  #2: tracking_tests ...................   Passed    0.93 sec
+      Start  3: tracking_prediction_tests
+ 3/37 Test  #3: tracking_prediction_tests ........   Passed    0.50 sec
+      Start  4: udp_coordinates_tests
+ 4/37 Test  #4: udp_coordinates_tests ............   Passed    0.46 sec
+      Start  5: udp_session_tests
+ 5/37 Test  #5: udp_session_tests ................   Passed    0.49 sec
+      Start  6: native_surface_tests
+ 6/37 Test  #6: native_surface_tests .............   Passed    0.01 sec
+      Start  7: runtime_diagnostics_tests
+ 7/37 Test  #7: runtime_diagnostics_tests ........   Passed    0.53 sec
+      Start  8: diagnostic_metadata_tests
+ 8/37 Test  #8: diagnostic_metadata_tests ........   Passed    0.01 sec
+      Start  9: diagnostic_io_tests
+ 9/37 Test  #9: diagnostic_io_tests ..............   Passed    0.01 sec
+      Start 10: binding_status_tests
+10/37 Test #10: binding_status_tests .............   Passed    0.01 sec
+      Start 11: gyro_tests
+11/37 Test #11: gyro_tests .......................   Passed    0.00 sec
+      Start 12: paradise_driver_tests
+12/37 Test #12: paradise_driver_tests ............   Passed    0.01 sec
+      Start 13: core_tests
+13/37 Test #13: core_tests .......................   Passed    0.51 sec
+      Start 14: curve_aim_tests
+14/37 Test #14: curve_aim_tests ..................   Passed    0.53 sec
+      Start 15: live_reader_tests
+15/37 Test #15: live_reader_tests ................   Passed    0.60 sec
+      Start 16: live_world_camera_tests
+16/37 Test #16: live_world_camera_tests ..........   Passed    0.50 sec
+      Start 17: live_pawn_root_tests
+17/37 Test #17: live_pawn_root_tests .............   Passed    0.61 sec
+      Start 18: live_player_info_binding_tests
+18/37 Test #18: live_player_info_binding_tests ...   Passed    0.51 sec
+      Start 19: live_pose_snapshot_tests
+19/37 Test #19: live_pose_snapshot_tests .........   Passed    0.62 sec
+      Start 20: live_coordinate_recovery_tests
+20/37 Test #20: live_coordinate_recovery_tests ...   Passed    0.49 sec
+      Start 21: live_protected_fields_tests
+21/37 Test #21: live_protected_fields_tests ......   Passed    0.57 sec
+      Start 22: input_tests
+22/37 Test #22: input_tests ......................   Passed    0.48 sec
+      Start 23: trigger_tests
+23/37 Test #23: trigger_tests ....................   Passed    0.44 sec
+      Start 24: touch_tests
+24/37 Test #24: touch_tests ......................   Passed    0.80 sec
+      Start 25: focus_tests
+25/37 Test #25: focus_tests ......................   Passed    0.47 sec
+      Start 26: ui_tests
+26/37 Test #26: ui_tests .........................   Passed    0.69 sec
+      Start 27: cover_tests
+27/37 Test #27: cover_tests ......................   Passed    0.56 sec
+      Start 28: smoke_tests
+28/37 Test #28: smoke_tests ......................   Passed    0.47 sec
+      Start 29: live_smoke_tests
+29/37 Test #29: live_smoke_tests .................   Passed    0.46 sec
+      Start 30: ballistic_tests
+30/37 Test #30: ballistic_tests ..................   Passed    0.46 sec
+      Start 31: live_ballistic_tests
+31/37 Test #31: live_ballistic_tests .............   Passed    0.48 sec
+      Start 32: physx_reader_tests
+32/37 Test #32: physx_reader_tests ...............   Passed    0.85 sec
+      Start 33: config_tests
+33/37 Test #33: config_tests .....................   Passed    0.73 sec
+      Start 34: auth_tests
+34/37 Test #34: auth_tests .......................   Passed    0.28 sec
+      Start 35: launcher_tests
+35/37 Test #35: launcher_tests ...................   Passed    0.12 sec
+      Start 36: process_identity_tests
+36/37 Test #36: process_identity_tests ...........   Passed    0.02 sec
+      Start 37: session_retry_tests
+37/37 Test #37: session_retry_tests ..............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 37
+
+Total Test time (real) =  18.16 sec

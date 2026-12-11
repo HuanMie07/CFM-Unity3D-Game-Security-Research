@@ -1,0 +1,28 @@
+Internal ctest changing into directory: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/host
+Test project /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/build/host
+      Start  1: gyro_tests
+ 1/11 Test  #1: gyro_tests .......................   Passed    0.02 sec
+      Start  2: driver_tests
+ 2/11 Test  #2: driver_tests .....................   Passed    1.03 sec
+      Start  3: core_tests
+ 3/11 Test  #3: core_tests .......................   Passed    0.58 sec
+      Start  4: live_reader_tests
+ 4/11 Test  #4: live_reader_tests ................   Passed    0.71 sec
+      Start  5: input_tests
+ 5/11 Test  #5: input_tests ......................   Passed    0.58 sec
+      Start  6: ui_tests
+ 6/11 Test  #6: ui_tests .........................   Passed    0.99 sec
+      Start  7: cover_tests
+ 7/11 Test  #7: cover_tests ......................   Passed    0.61 sec
+      Start  8: physx_reader_tests
+ 8/11 Test  #8: physx_reader_tests ...............   Passed    0.58 sec
+      Start  9: config_tests
+ 9/11 Test  #9: config_tests .....................   Passed    0.64 sec
+      Start 10: auth_tests
+10/11 Test #10: auth_tests .......................   Passed    0.76 sec
+      Start 11: launcher_tests
+11/11 Test #11: launcher_tests ...................   Passed    0.70 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   7.20 sec

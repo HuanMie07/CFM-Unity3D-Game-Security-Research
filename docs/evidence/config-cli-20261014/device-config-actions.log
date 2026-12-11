@@ -1,0 +1,16 @@
+target_fps=165 source=display
+input keys=3 touchscreens=1 running=1 grab=0
+[心跳] 在线
+[心跳] 在线
+target_fps=60 source=config
+draw_config boxes=1 top_lines=0 skeleton=1 health=1 armor=1 names=0 distances=1 count=1 free_for_all=0 aim_enabled=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 aim_radius=220 aim_max_distance=300 aim_speed=40 sensitivity=100 multiplier=1 auto_orientation=1 rotation=1 invert_x=0 invert_y=0 swap_xy=0 show_radius=0
+config_action=reset success=1
+target_fps=165 source=display
+draw_config boxes=1 top_lines=1 skeleton=1 health=1 armor=1 names=1 distances=1 count=1 free_for_all=0 aim_enabled=0 aim_part=head aim_trigger=always aim_priority=crosshair cover_check=0 aim_radius=220 aim_max_distance=300 aim_speed=40 sensitivity=100 multiplier=1 auto_orientation=1 rotation=1 invert_x=0 invert_y=0 swap_xy=0 show_radius=0
+[心跳] 在线
+[心跳] 在线
+[心跳] 在线
+[心跳] 在线
+[心跳] 在线
+[心跳] 在线
+[心跳] 在线

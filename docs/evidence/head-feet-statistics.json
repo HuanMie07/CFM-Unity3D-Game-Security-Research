@@ -1,0 +1,276 @@
+{
+  "schema_version": 2,
+  "source": "run-head-feet-live.log",
+  "source_sha256": "34673bd250bc1467bcad544029cd101543dd261f1d4ed62cf280bbc7f87a594f",
+  "records": 1038,
+  "per_second_records": 473,
+  "action_records": 562,
+  "valid_interval_records": 473,
+  "invalid_interval_records": 0,
+  "metrics": {
+    "fps": {
+      "min": 162.0,
+      "median": 165.0,
+      "max": 165.0
+    },
+    "sample_hz": {
+      "min": 138.0,
+      "median": 164.0,
+      "max": 166.0
+    },
+    "sample_ms": {
+      "min": 2.87855,
+      "median": 4.83565,
+      "max": 6.88222
+    },
+    "sample_age_ms": {
+      "min": 3.0,
+      "median": 8.0,
+      "max": 20.0
+    },
+    "bones": {
+      "min": 0.0,
+      "median": 72.0,
+      "max": 108.0
+    },
+    "boxes": {
+      "min": 0.0,
+      "median": 4.0,
+      "max": 6.0
+    },
+    "enemies": {
+      "min": 4.0,
+      "median": 6.0,
+      "max": 6.0
+    }
+  },
+  "valid_interval_metrics": {
+    "fps": {
+      "min": 162.0,
+      "median": 165.0,
+      "max": 165.0
+    },
+    "sample_hz": {
+      "min": 138.0,
+      "median": 164.0,
+      "max": 166.0
+    },
+    "sample_ms": {
+      "min": 2.87855,
+      "median": 4.83565,
+      "max": 6.88222
+    },
+    "sample_age_ms": {
+      "min": 3.0,
+      "median": 8.0,
+      "max": 20.0
+    },
+    "bones": {
+      "min": 0.0,
+      "median": 72.0,
+      "max": 108.0
+    },
+    "boxes": {
+      "min": 0.0,
+      "median": 4.0,
+      "max": 6.0
+    },
+    "enemies": {
+      "min": 4.0,
+      "median": 6.0,
+      "max": 6.0
+    }
+  },
+  "interval_records_by_part": {
+    "head": 407,
+    "chest": 66
+  },
+  "interval_records_by_free_for_all": {
+    "unrecorded": 473
+  },
+  "target_records_by_trigger": {
+    "scope-or-fire": 364
+  },
+  "target_records_by_kind": {
+    "action_ms": {
+      "scope-or-fire": 316
+    },
+    "fps": {
+      "scope-or-fire": 48
+    }
+  },
+  "activation_checks": {
+    "configured_enabled": {
+      "not_recorded": 316,
+      "passed": 48
+    },
+    "effective_enabled": {
+      "passed": 316
+    },
+    "fresh_snapshot": {
+      "not_recorded": 316,
+      "passed": 48
+    },
+    "gun_weapon": {
+      "passed": 364
+    },
+    "gyro_ready": {
+      "not_recorded": 316,
+      "passed": 48
+    },
+    "logged_trigger_eligible": {
+      "not_recorded": 316,
+      "passed": 48
+    },
+    "menu_closed": {
+      "not_recorded": 316,
+      "passed": 48
+    },
+    "trigger_condition": {
+      "passed": 364
+    },
+    "valid_snapshot": {
+      "not_recorded": 316,
+      "passed": 48
+    }
+  },
+  "target_records_with_missing_checks": {
+    "action_ms": 316
+  },
+  "activation_invariant_violations": [],
+  "trigger_state_observations": [
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=1 fire=0 scope=0",
+      "records": 378,
+      "nonzero_target_records": 0
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=1 fire=0 scope=1",
+      "records": 323,
+      "nonzero_target_records": 249
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=1 fire=0 scope=unknown",
+      "records": 1,
+      "nonzero_target_records": 0
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=1 fire=1 scope=1",
+      "records": 112,
+      "nonzero_target_records": 110
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=1 fire=unknown scope=0",
+      "records": 3,
+      "nonzero_target_records": 0
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=1 fire=unknown scope=1",
+      "records": 9,
+      "nonzero_target_records": 5
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=2 fire=0 scope=0",
+      "records": 190,
+      "nonzero_target_records": 0
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=2 fire=1 scope=0",
+      "records": 1,
+      "nonzero_target_records": 0
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=3 fire=0 scope=0",
+      "records": 16,
+      "nonzero_target_records": 0
+    },
+    {
+      "aim_trigger": "scope-or-fire",
+      "state": "weapon=unknown fire=unknown scope=unknown",
+      "records": 2,
+      "nonzero_target_records": 0
+    }
+  ],
+  "stale_drawing_or_count_violations": [],
+  "configuration_changes": [],
+  "last_interval": {
+    "fps": "165",
+    "actors": "6",
+    "bones": "90",
+    "boxes": "5",
+    "bars": "10",
+    "labels": "10",
+    "enemies": "6",
+    "gyro_ready": "1",
+    "aim_enabled": "1",
+    "aim_paused": "0",
+    "aim_target": "457834586112",
+    "aim_part": "chest",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "local_fire": "0",
+    "local_scope": "1",
+    "local_weapon": "1",
+    "fire_pulse": "0",
+    "aim_triggered": "1",
+    "aim_error_px": "0.508273",
+    "gyro_packets": "8286",
+    "gyro_stops": "137",
+    "gyro_x": "-0.00670071",
+    "gyro_y": "0.00949965",
+    "valid": "1",
+    "sample_hz": "163",
+    "sample_ms": "4.65606",
+    "sample_age_ms": "11",
+    "camera_ok": "165",
+    "camera_changes": "165"
+  },
+  "last_record": {
+    "fps": "165",
+    "actors": "6",
+    "bones": "90",
+    "boxes": "5",
+    "bars": "10",
+    "labels": "10",
+    "enemies": "6",
+    "gyro_ready": "1",
+    "aim_enabled": "1",
+    "aim_paused": "0",
+    "aim_target": "457834586112",
+    "aim_part": "chest",
+    "aim_trigger": "scope-or-fire",
+    "aim_priority": "crosshair",
+    "local_fire": "0",
+    "local_scope": "1",
+    "local_weapon": "1",
+    "fire_pulse": "0",
+    "aim_triggered": "1",
+    "aim_error_px": "0.508273",
+    "gyro_packets": "8286",
+    "gyro_stops": "137",
+    "gyro_x": "-0.00670071",
+    "gyro_y": "0.00949965",
+    "valid": "1",
+    "sample_hz": "163",
+    "sample_ms": "4.65606",
+    "sample_age_ms": "11",
+    "camera_ok": "165",
+    "camera_changes": "165"
+  },
+  "limits": [
+    "A nonzero aim_target is a target ID/address, not the literal value 1.",
+    "Counts describe logged observations, not unique players or every render frame.",
+    "Action-change records omit validity, age, gyro-ready and menu-state fields; missing checks remain unverified.",
+    "No observed violation does not prove correctness for unlogged frames or all modes/models.",
+    "FPS measures overlay presents, not game FPS; sample_hz measures successful reader samples."
+  ]
+}

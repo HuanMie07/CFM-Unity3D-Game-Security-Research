@@ -1,0 +1,22 @@
+{
+  "game_pid": 5007,
+  "old_overlay_pid": 20320,
+  "new_overlay_pid": 28455,
+  "mode": "inspect",
+  "aim": "off",
+  "fps": 165,
+  "sha256": {
+    "cfm_overlay": "00c504b793cce1301cabd4cce5618b8be8a565a6ea65d0a138edb8094ecbb2c3",
+    "driver_probe": "18184e34e2f6b3ae3b0a5d2a5d7dc018d5d03f0a7ba64cd8a4eab4482507d8a3",
+    "reader_benchmark": "ed89ac45f750ed8b31bfd72eebb0a96795638c655694eefac21cf383b7899a1a"
+  },
+  "log": "/data/local/tmp/cfm_native_overlay/run-hollow-head-20261013.log",
+  "head_ring": {
+    "filled": false,
+    "scale": 1.25,
+    "radius_px": [
+      3.75,
+      22.5
+    ]
+  }
+}

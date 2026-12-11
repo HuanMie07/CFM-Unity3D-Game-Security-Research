@@ -1,0 +1,1332 @@
+{
+  "scope": "Readonly metadata plus offline captured native image evidence; no device actions; CF 1.0.580.880 ARM64",
+  "sources": [
+    {
+      "path": "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CF_1.0.580.880_ARM64/SDK/dump.cs",
+      "sha256": "4b4734679ceaf0d36c273ebff6b388c87ad0bb0f820d9b8597d047b0c8dbc642"
+    },
+    {
+      "path": "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CF_1.0.580.880_ARM64/Offsets/fields.csv",
+      "sha256": "9e029cd4cdb02fbde90e584d4a409d353c30f47236d2a45fbe8c5939fa50eef5"
+    },
+    {
+      "path": "/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CF_1.0.580.880_ARM64/Decrypted/libil2cpp.runtime.analysis.elf",
+      "sha256": "3c8f35d6cd6858808d1b7cec4eebc6d08467cdd497cedb755316562e96564de0"
+    }
+  ],
+  "conclusion": "Semantic BipedReferences fields are present and CSV offsets match dump.cs. No numeric mesh-bone indexing or actual transform parent graph is proven.",
+  "inheritance": [
+    {
+      "type": "WNEngine.Pawn",
+      "name": "Pawn",
+      "declaration": "public class Pawn : AttackableTarget // TypeDefIndex: 14668",
+      "line": 909892,
+      "typeDefinitionIndex": 14668
+    },
+    {
+      "type": "WNGameBase.WNPawn",
+      "name": "WNPawn",
+      "declaration": "public class WNPawn : GamePawn, PawnProxy // TypeDefIndex: 14755",
+      "line": 919574,
+      "typeDefinitionIndex": 14755
+    },
+    {
+      "type": "WNPVPGame.PVPPlayerPawn",
+      "name": "PVPPlayerPawn",
+      "declaration": "public class PVPPlayerPawn : WNPawn // TypeDefIndex: 34255",
+      "line": 1906385,
+      "typeDefinitionIndex": 34255
+    },
+    {
+      "type": "WNGameBase.GamePawn",
+      "name": "GamePawn",
+      "declaration": "public class GamePawn : Pawn // TypeDefIndex: 36588",
+      "line": 2025631,
+      "typeDefinitionIndex": 36588
+    }
+  ],
+  "semanticChain": [
+    "WNPVPGame.PVPPlayerPawn : WNGameBase.WNPawn : WNGameBase.GamePawn : WNEngine.Pawn",
+    "WNEngine.Pawn.m_AnimationEventHandler -> WNEngine.AnimationEventHandler",
+    "WNEngine.AnimationEventHandler.BipedTargets -> RootMotion.BipedReferences"
+  ],
+  "fields": [
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_AnimationEventHandler",
+      "declaration": "protected AnimationEventHandler m_AnimationEventHandler; // 0x158",
+      "dumpLine": 909941,
+      "csvLine": 79432,
+      "offset": 344,
+      "offsetHex": "0x158",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_AvatarModelComponent",
+      "declaration": "protected AvatarModelComponent m_AvatarModelComponent; // 0x1E8",
+      "dumpLine": 909960,
+      "csvLine": 79451,
+      "offset": 488,
+      "offsetHex": "0x1e8",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_HeadTransform",
+      "declaration": "protected Transform m_HeadTransform; // 0x428",
+      "dumpLine": 910091,
+      "csvLine": 79574,
+      "offset": 1064,
+      "offsetHex": "0x428",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_Mesh",
+      "declaration": "protected Transform m_Mesh; // 0x468",
+      "dumpLine": 910100,
+      "csvLine": 79583,
+      "offset": 1128,
+      "offsetHex": "0x468",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_MeshRenderers",
+      "declaration": "protected Renderer[] m_MeshRenderers; // 0x478",
+      "dumpLine": 910102,
+      "csvLine": 79585,
+      "offset": 1144,
+      "offsetHex": "0x478",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_HeadBoneTransform",
+      "declaration": "private Transform m_HeadBoneTransform; // 0x590",
+      "dumpLine": 910167,
+      "csvLine": 79650,
+      "offset": 1424,
+      "offsetHex": "0x590",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_NeckBoneTransform",
+      "declaration": "private Transform m_NeckBoneTransform; // 0x598",
+      "dumpLine": 910168,
+      "csvLine": 79651,
+      "offset": 1432,
+      "offsetHex": "0x598",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_HipsBoneTransform",
+      "declaration": "private Transform m_HipsBoneTransform; // 0x5A0",
+      "dumpLine": 910169,
+      "csvLine": 79652,
+      "offset": 1440,
+      "offsetHex": "0x5a0",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_LeftAnkleBoneTransform",
+      "declaration": "private Transform m_LeftAnkleBoneTransform; // 0x5A8",
+      "dumpLine": 910170,
+      "csvLine": 79653,
+      "offset": 1448,
+      "offsetHex": "0x5a8",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_RightAnkleBoneTransform",
+      "declaration": "private Transform m_RightAnkleBoneTransform; // 0x5B0",
+      "dumpLine": 910171,
+      "csvLine": 79654,
+      "offset": 1456,
+      "offsetHex": "0x5b0",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_SpineSocket",
+      "declaration": "protected Transform m_SpineSocket; // 0x550",
+      "dumpLine": 910148,
+      "csvLine": 79631,
+      "offset": 1360,
+      "offsetHex": "0x550",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_ThirdPersonModelSocket",
+      "declaration": "protected Transform m_ThirdPersonModelSocket; // 0x538",
+      "dumpLine": 910145,
+      "csvLine": 79628,
+      "offset": 1336,
+      "offsetHex": "0x538",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "field": "m_IsAlive",
+      "declaration": "protected bool m_IsAlive; // 0x3F8",
+      "dumpLine": 910076,
+      "csvLine": 79565,
+      "offset": 1016,
+      "offsetHex": "0x3f8",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14668,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AnimationEventHandler",
+      "field": "m_Owner",
+      "declaration": "protected Pawn m_Owner; // 0x18",
+      "dumpLine": 908759,
+      "csvLine": 79206,
+      "offset": 24,
+      "offsetHex": "0x18",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14649,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AnimationEventHandler",
+      "field": "BipedTargets",
+      "declaration": "public BipedReferences BipedTargets; // 0x20",
+      "dumpLine": 908760,
+      "csvLine": 79207,
+      "offset": 32,
+      "offsetHex": "0x20",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14649,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "root",
+      "declaration": "public Transform root; // 0x10",
+      "dumpLine": 744741,
+      "csvLine": 52322,
+      "offset": 16,
+      "offsetHex": "0x10",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "pelvis",
+      "declaration": "public Transform pelvis; // 0x18",
+      "dumpLine": 744742,
+      "csvLine": 52323,
+      "offset": 24,
+      "offsetHex": "0x18",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "leftThigh",
+      "declaration": "public Transform leftThigh; // 0x20",
+      "dumpLine": 744743,
+      "csvLine": 52324,
+      "offset": 32,
+      "offsetHex": "0x20",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "leftCalf",
+      "declaration": "public Transform leftCalf; // 0x28",
+      "dumpLine": 744744,
+      "csvLine": 52325,
+      "offset": 40,
+      "offsetHex": "0x28",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "leftFoot",
+      "declaration": "public Transform leftFoot; // 0x30",
+      "dumpLine": 744745,
+      "csvLine": 52326,
+      "offset": 48,
+      "offsetHex": "0x30",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "rightThigh",
+      "declaration": "public Transform rightThigh; // 0x38",
+      "dumpLine": 744746,
+      "csvLine": 52327,
+      "offset": 56,
+      "offsetHex": "0x38",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "rightCalf",
+      "declaration": "public Transform rightCalf; // 0x40",
+      "dumpLine": 744747,
+      "csvLine": 52328,
+      "offset": 64,
+      "offsetHex": "0x40",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "rightFoot",
+      "declaration": "public Transform rightFoot; // 0x48",
+      "dumpLine": 744748,
+      "csvLine": 52329,
+      "offset": 72,
+      "offsetHex": "0x48",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "leftUpperArm",
+      "declaration": "public Transform leftUpperArm; // 0x50",
+      "dumpLine": 744749,
+      "csvLine": 52330,
+      "offset": 80,
+      "offsetHex": "0x50",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "leftForearm",
+      "declaration": "public Transform leftForearm; // 0x58",
+      "dumpLine": 744750,
+      "csvLine": 52331,
+      "offset": 88,
+      "offsetHex": "0x58",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "leftHand",
+      "declaration": "public Transform leftHand; // 0x60",
+      "dumpLine": 744751,
+      "csvLine": 52332,
+      "offset": 96,
+      "offsetHex": "0x60",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "rightUpperArm",
+      "declaration": "public Transform rightUpperArm; // 0x68",
+      "dumpLine": 744752,
+      "csvLine": 52333,
+      "offset": 104,
+      "offsetHex": "0x68",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "rightForearm",
+      "declaration": "public Transform rightForearm; // 0x70",
+      "dumpLine": 744753,
+      "csvLine": 52334,
+      "offset": 112,
+      "offsetHex": "0x70",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "rightHand",
+      "declaration": "public Transform rightHand; // 0x78",
+      "dumpLine": 744754,
+      "csvLine": 52335,
+      "offset": 120,
+      "offsetHex": "0x78",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "head",
+      "declaration": "public Transform head; // 0x80",
+      "dumpLine": 744755,
+      "csvLine": 52336,
+      "offset": 128,
+      "offsetHex": "0x80",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "spine",
+      "declaration": "public Transform[] spine; // 0x88",
+      "dumpLine": 744756,
+      "csvLine": 52337,
+      "offset": 136,
+      "offsetHex": "0x88",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "field": "eyes",
+      "declaration": "public Transform[] eyes; // 0x90",
+      "dumpLine": 744757,
+      "csvLine": 52338,
+      "offset": 144,
+      "offsetHex": "0x90",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 10629,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.PlayerCamera",
+      "field": "m_FirstPersonCamera",
+      "declaration": "private static Camera m_FirstPersonCamera; // 0x8",
+      "dumpLine": 952770,
+      "csvLine": 85885,
+      "offset": 8,
+      "offsetHex": "0x8",
+      "storageKind": "static",
+      "typeDefinitionIndex": 15504,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.PlayerCamera",
+      "field": "m_WorldCamera",
+      "declaration": "private static Camera m_WorldCamera; // 0x10",
+      "dumpLine": 952771,
+      "csvLine": 85886,
+      "offset": 16,
+      "offsetHex": "0x10",
+      "storageKind": "static",
+      "typeDefinitionIndex": 15504,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.PlayerCamera",
+      "field": "m_WorldPlayerCamera",
+      "declaration": "private static PlayerCamera m_WorldPlayerCamera; // 0x18",
+      "dumpLine": 952772,
+      "csvLine": 85887,
+      "offset": 24,
+      "offsetHex": "0x18",
+      "storageKind": "static",
+      "typeDefinitionIndex": 15504,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.PlayerCamera",
+      "field": "m_WorldCameraPosition",
+      "declaration": "private static Vector3 m_WorldCameraPosition; // 0x3C",
+      "dumpLine": 952779,
+      "csvLine": 85894,
+      "offset": 60,
+      "offsetHex": "0x3c",
+      "storageKind": "static",
+      "typeDefinitionIndex": 15504,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.PlayerCamera",
+      "field": "m_WorldCameraForwardDir",
+      "declaration": "private static Vector3 m_WorldCameraForwardDir; // 0x48",
+      "dumpLine": 952780,
+      "csvLine": 85895,
+      "offset": 72,
+      "offsetHex": "0x48",
+      "storageKind": "static",
+      "typeDefinitionIndex": 15504,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.PlayerCamera",
+      "field": "m_WorldCameraFOV",
+      "declaration": "private static float m_WorldCameraFOV; // 0x54",
+      "dumpLine": 952781,
+      "csvLine": 85896,
+      "offset": 84,
+      "offsetHex": "0x54",
+      "storageKind": "static",
+      "typeDefinitionIndex": 15504,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.PlayerCamera",
+      "field": "m_CurCamera",
+      "declaration": "protected Camera m_CurCamera; // 0x100",
+      "dumpLine": 952807,
+      "csvLine": 85919,
+      "offset": 256,
+      "offsetHex": "0x100",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 15504,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AvatarModelComponent",
+      "field": "m_LocalPlayer1PMesh",
+      "declaration": "protected Transform m_LocalPlayer1PMesh; // 0x28",
+      "dumpLine": 909631,
+      "csvLine": 79362,
+      "offset": 40,
+      "offsetHex": "0x28",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14666,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AvatarModelComponent",
+      "field": "m_LocalPlayer3PMesh",
+      "declaration": "protected Transform m_LocalPlayer3PMesh; // 0x30",
+      "dumpLine": 909632,
+      "csvLine": 79363,
+      "offset": 48,
+      "offsetHex": "0x30",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14666,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AvatarModelComponent",
+      "field": "m_HeadTransform",
+      "declaration": "private Transform m_HeadTransform; // 0x80",
+      "dumpLine": 909643,
+      "csvLine": 79374,
+      "offset": 128,
+      "offsetHex": "0x80",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14666,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AvatarModelComponent",
+      "field": "m_SpinTransform",
+      "declaration": "private Transform m_SpinTransform; // 0x78",
+      "dumpLine": 909642,
+      "csvLine": 79373,
+      "offset": 120,
+      "offsetHex": "0x78",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 14666,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AvatarSkinnedMeshRendererData",
+      "field": "m_BoneList",
+      "declaration": "private List<string> m_BoneList; // 0x18",
+      "dumpLine": 1029865,
+      "csvLine": 104468,
+      "offset": 24,
+      "offsetHex": "0x18",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 16825,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNEngine.AvatarSkinnedMeshRendererData",
+      "field": "m_RootBone",
+      "declaration": "private string m_RootBone; // 0x20",
+      "dumpLine": 1029866,
+      "csvLine": 104469,
+      "offset": 32,
+      "offsetHex": "0x20",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 16825,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNGameBase.GPUSkinRenderer",
+      "field": "bones",
+      "declaration": "public Transform[] bones; // 0x20",
+      "dumpLine": 1371226,
+      "csvLine": 184434,
+      "offset": 32,
+      "offsetHex": "0x20",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 22934,
+      "metadataVerified": true
+    },
+    {
+      "type": "GPUSkinRendererAnyBones",
+      "field": "m_Bones",
+      "declaration": "private Transform[] m_Bones; // 0x20",
+      "dumpLine": 1371346,
+      "csvLine": 184455,
+      "offset": 32,
+      "offsetHex": "0x20",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 22937,
+      "metadataVerified": true
+    },
+    {
+      "type": "GPUSkinRendererAnyBones",
+      "field": "m_BindPoses",
+      "declaration": "private Matrix4x4[] m_BindPoses; // 0x30",
+      "dumpLine": 1371348,
+      "csvLine": 184457,
+      "offset": 48,
+      "offsetHex": "0x30",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 22937,
+      "metadataVerified": true
+    },
+    {
+      "type": "GPUSkinRendererAnyBones",
+      "field": "m_BonePalette",
+      "declaration": "private Matrix4x4[] m_BonePalette; // 0x38",
+      "dumpLine": 1371349,
+      "csvLine": 184458,
+      "offset": 56,
+      "offsetHex": "0x38",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 22937,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNPVPGame.PVPPlayerPawn",
+      "field": "m_RagdollBoneInfos",
+      "declaration": "public List<RagdollBoneInfo> m_RagdollBoneInfos; // 0x1318",
+      "dumpLine": 1906398,
+      "csvLine": 268972,
+      "offset": 4888,
+      "offsetHex": "0x1318",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 34255,
+      "metadataVerified": true
+    },
+    {
+      "type": "WNPVPGame.PVPPlayerPawn",
+      "field": "m_PuppetMasterComponent",
+      "declaration": "private PuppetMaster m_PuppetMasterComponent; // 0x12E8",
+      "dumpLine": 1906388,
+      "csvLine": 268962,
+      "offset": 4840,
+      "offsetHex": "0x12e8",
+      "storageKind": "instance",
+      "typeDefinitionIndex": 34255,
+      "metadataVerified": true
+    }
+  ],
+  "methods": [
+    {
+      "type": "UnityEngine.Transform",
+      "declaration": "public Vector3 get_position() { }",
+      "dumpLine": 340917,
+      "rva": "0x92B8A70",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Transform",
+      "declaration": "private void INTERNAL_get_position(out Vector3 value) { }",
+      "dumpLine": 340924,
+      "rva": "0x92B8AA0",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Transform",
+      "declaration": "public Transform get_parent() { }",
+      "dumpLine": 341031,
+      "rva": "0x92B94B0",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Transform",
+      "declaration": "public Matrix4x4 get_localToWorldMatrix() { }",
+      "dumpLine": 341059,
+      "rva": "0x92B976C",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Transform",
+      "declaration": "private void INTERNAL_get_localToWorldMatrix(out Matrix4x4 value) { }",
+      "dumpLine": 341063,
+      "rva": "0x92B97B8",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Camera",
+      "declaration": "public Matrix4x4 get_worldToCameraMatrix() { }",
+      "dumpLine": 326577,
+      "rva": "0x959908C",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Camera",
+      "declaration": "private void INTERNAL_get_worldToCameraMatrix(out Matrix4x4 value) { }",
+      "dumpLine": 326584,
+      "rva": "0x95990D8",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Camera",
+      "declaration": "public Matrix4x4 get_projectionMatrix() { }",
+      "dumpLine": 326598,
+      "rva": "0x9599220",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Camera",
+      "declaration": "private void INTERNAL_get_projectionMatrix(out Matrix4x4 value) { }",
+      "dumpLine": 326605,
+      "rva": "0x959926C",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Camera",
+      "declaration": "public Vector3 WorldToScreenPoint(Vector3 position) { }",
+      "dumpLine": 326809,
+      "rva": "0x959A628",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Camera",
+      "declaration": "private static void INTERNAL_CALL_WorldToScreenPoint(Camera self, ref Vector3 position, out Vector3 value) { }",
+      "dumpLine": 326813,
+      "rva": "0x959A668",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.SkinnedMeshRenderer",
+      "declaration": "public Transform[] get_bones() { }",
+      "dumpLine": 331501,
+      "rva": "0x9689F1C",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.SkinnedMeshRenderer",
+      "declaration": "public Transform get_rootBone() { }",
+      "dumpLine": 331509,
+      "rva": "0x9689FEC",
+      "bodyAvailable": false
+    },
+    {
+      "type": "UnityEngine.Animator",
+      "declaration": "public Transform GetBoneTransform(HumanBodyBones humanBoneId) { }",
+      "dumpLine": 352178,
+      "rva": "0x8E1EA80",
+      "bodyAvailable": false
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "declaration": "public Transform get_HeadBoneTransform() { }",
+      "dumpLine": 912333,
+      "rva": "0x43AF5F0",
+      "bodyAvailable": false
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "declaration": "public Transform get_NeckBoneTransform() { }",
+      "dumpLine": 912339,
+      "rva": "0x43AF6A4",
+      "bodyAvailable": false
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "declaration": "public Transform get_HipsBoneTransform() { }",
+      "dumpLine": 912342,
+      "rva": "0x43AF744",
+      "bodyAvailable": false
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "declaration": "public Transform get_LeftAnkleBoneTransform() { }",
+      "dumpLine": 912345,
+      "rva": "0x43AF7E4",
+      "bodyAvailable": false
+    },
+    {
+      "type": "WNEngine.Pawn",
+      "declaration": "public Transform get_RightAnkleBoneTransform() { }",
+      "dumpLine": 912348,
+      "rva": "0x43AF884",
+      "bodyAvailable": false
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "declaration": "public static bool AutoDetectReferences(ref BipedReferences references, Transform root, BipedReferences.AutoDetectParams autoDetectParams) { }",
+      "dumpLine": 744781,
+      "rva": "0x7E16508",
+      "bodyAvailable": false
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "declaration": "public static void AssignHumanoidReferences(ref BipedReferences references, Animator animator, BipedReferences.AutoDetectParams autoDetectParams) { }",
+      "dumpLine": 744787,
+      "rva": "0x7E166A8",
+      "bodyAvailable": false
+    },
+    {
+      "type": "RootMotion.BipedReferences",
+      "declaration": "private static void AddBoneToHierarchy(ref Transform[] bones, Transform transform) { }",
+      "dumpLine": 744808,
+      "rva": "0x7E17844",
+      "bodyAvailable": false
+    },
+    {
+      "type": "WNEngine.AnimationEventHandler",
+      "declaration": "public void AutoDetectBipedReferences() { }",
+      "dumpLine": 908771,
+      "rva": "0x893FA34",
+      "bodyAvailable": false
+    },
+    {
+      "type": "WNEngine.AnimationEventHandler",
+      "declaration": "public void CheckAutoDetectBipedReferences() { }",
+      "dumpLine": 908774,
+      "rva": "0x893FDC0",
+      "bodyAvailable": false
+    }
+  ],
+  "boneNameConstants": [
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938348,
+      "declaration": "private const string HeadTransName = \"b_Head\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938349,
+      "declaration": "private const string NeckTransName = \"b_Neck\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938350,
+      "declaration": "private const string ChestTransName = \"b_Spine\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938351,
+      "declaration": "private const string CrotchTransName = \"b_Hips\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938352,
+      "declaration": "private const string LArmTransName = \"b_LeftArm\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938353,
+      "declaration": "private const string RArmTransName = \"b_RightArm\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938354,
+      "declaration": "private const string LForearmTransName = \"b_LeftForeArm\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938355,
+      "declaration": "private const string RForearmTransName = \"b_RightForeArm\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938356,
+      "declaration": "private const string LPalmTransName = \"b_LeftHand\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938357,
+      "declaration": "private const string RPalmTransName = \"b_RightHand\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938358,
+      "declaration": "private const string LThighTransName = \"b_LeftLegUpper\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938359,
+      "declaration": "private const string RThighTransName = \"b_RightLegUpper\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938360,
+      "declaration": "private const string LCalfTransName = \"b_LeftLeg\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938361,
+      "declaration": "private const string RCalfTransName = \"b_RightLeg\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938362,
+      "declaration": "private const string LHeelTransName = \"b_LeftAnkle\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938363,
+      "declaration": "private const string RHeelTransName = \"b_RightAnkle\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938364,
+      "declaration": "private const string LSolesTransName = \"b_LeftToe\";"
+    },
+    {
+      "declaringType": "WNEngine.HitGroupName",
+      "line": 938365,
+      "declaration": "private const string RSolesTransName = \"b_RightToe\";"
+    }
+  ],
+  "humanBodyBonesEnum": [
+    {
+      "name": "Hips",
+      "value": 0,
+      "dumpLine": 352699
+    },
+    {
+      "name": "LeftUpperLeg",
+      "value": 1,
+      "dumpLine": 352700
+    },
+    {
+      "name": "RightUpperLeg",
+      "value": 2,
+      "dumpLine": 352701
+    },
+    {
+      "name": "LeftLowerLeg",
+      "value": 3,
+      "dumpLine": 352702
+    },
+    {
+      "name": "RightLowerLeg",
+      "value": 4,
+      "dumpLine": 352703
+    },
+    {
+      "name": "LeftFoot",
+      "value": 5,
+      "dumpLine": 352704
+    },
+    {
+      "name": "RightFoot",
+      "value": 6,
+      "dumpLine": 352705
+    },
+    {
+      "name": "Spine",
+      "value": 7,
+      "dumpLine": 352706
+    },
+    {
+      "name": "Chest",
+      "value": 8,
+      "dumpLine": 352707
+    },
+    {
+      "name": "UpperChest",
+      "value": 54,
+      "dumpLine": 352708
+    },
+    {
+      "name": "Neck",
+      "value": 9,
+      "dumpLine": 352709
+    },
+    {
+      "name": "Head",
+      "value": 10,
+      "dumpLine": 352710
+    },
+    {
+      "name": "LeftShoulder",
+      "value": 11,
+      "dumpLine": 352711
+    },
+    {
+      "name": "RightShoulder",
+      "value": 12,
+      "dumpLine": 352712
+    },
+    {
+      "name": "LeftUpperArm",
+      "value": 13,
+      "dumpLine": 352713
+    },
+    {
+      "name": "RightUpperArm",
+      "value": 14,
+      "dumpLine": 352714
+    },
+    {
+      "name": "LeftLowerArm",
+      "value": 15,
+      "dumpLine": 352715
+    },
+    {
+      "name": "RightLowerArm",
+      "value": 16,
+      "dumpLine": 352716
+    },
+    {
+      "name": "LeftHand",
+      "value": 17,
+      "dumpLine": 352717
+    },
+    {
+      "name": "RightHand",
+      "value": 18,
+      "dumpLine": 352718
+    },
+    {
+      "name": "LeftToes",
+      "value": 19,
+      "dumpLine": 352719
+    },
+    {
+      "name": "RightToes",
+      "value": 20,
+      "dumpLine": 352720
+    },
+    {
+      "name": "LeftEye",
+      "value": 21,
+      "dumpLine": 352721
+    },
+    {
+      "name": "RightEye",
+      "value": 22,
+      "dumpLine": 352722
+    },
+    {
+      "name": "Jaw",
+      "value": 23,
+      "dumpLine": 352723
+    },
+    {
+      "name": "LeftThumbProximal",
+      "value": 24,
+      "dumpLine": 352724
+    },
+    {
+      "name": "LeftThumbIntermediate",
+      "value": 25,
+      "dumpLine": 352725
+    },
+    {
+      "name": "LeftThumbDistal",
+      "value": 26,
+      "dumpLine": 352726
+    },
+    {
+      "name": "LeftIndexProximal",
+      "value": 27,
+      "dumpLine": 352727
+    },
+    {
+      "name": "LeftIndexIntermediate",
+      "value": 28,
+      "dumpLine": 352728
+    },
+    {
+      "name": "LeftIndexDistal",
+      "value": 29,
+      "dumpLine": 352729
+    },
+    {
+      "name": "LeftMiddleProximal",
+      "value": 30,
+      "dumpLine": 352730
+    },
+    {
+      "name": "LeftMiddleIntermediate",
+      "value": 31,
+      "dumpLine": 352731
+    },
+    {
+      "name": "LeftMiddleDistal",
+      "value": 32,
+      "dumpLine": 352732
+    },
+    {
+      "name": "LeftRingProximal",
+      "value": 33,
+      "dumpLine": 352733
+    },
+    {
+      "name": "LeftRingIntermediate",
+      "value": 34,
+      "dumpLine": 352734
+    },
+    {
+      "name": "LeftRingDistal",
+      "value": 35,
+      "dumpLine": 352735
+    },
+    {
+      "name": "LeftLittleProximal",
+      "value": 36,
+      "dumpLine": 352736
+    },
+    {
+      "name": "LeftLittleIntermediate",
+      "value": 37,
+      "dumpLine": 352737
+    },
+    {
+      "name": "LeftLittleDistal",
+      "value": 38,
+      "dumpLine": 352738
+    },
+    {
+      "name": "RightThumbProximal",
+      "value": 39,
+      "dumpLine": 352739
+    },
+    {
+      "name": "RightThumbIntermediate",
+      "value": 40,
+      "dumpLine": 352740
+    },
+    {
+      "name": "RightThumbDistal",
+      "value": 41,
+      "dumpLine": 352741
+    },
+    {
+      "name": "RightIndexProximal",
+      "value": 42,
+      "dumpLine": 352742
+    },
+    {
+      "name": "RightIndexIntermediate",
+      "value": 43,
+      "dumpLine": 352743
+    },
+    {
+      "name": "RightIndexDistal",
+      "value": 44,
+      "dumpLine": 352744
+    },
+    {
+      "name": "RightMiddleProximal",
+      "value": 45,
+      "dumpLine": 352745
+    },
+    {
+      "name": "RightMiddleIntermediate",
+      "value": 46,
+      "dumpLine": 352746
+    },
+    {
+      "name": "RightMiddleDistal",
+      "value": 47,
+      "dumpLine": 352747
+    },
+    {
+      "name": "RightRingProximal",
+      "value": 48,
+      "dumpLine": 352748
+    },
+    {
+      "name": "RightRingIntermediate",
+      "value": 49,
+      "dumpLine": 352749
+    },
+    {
+      "name": "RightRingDistal",
+      "value": 50,
+      "dumpLine": 352750
+    },
+    {
+      "name": "RightLittleProximal",
+      "value": 51,
+      "dumpLine": 352751
+    },
+    {
+      "name": "RightLittleIntermediate",
+      "value": 52,
+      "dumpLine": 352752
+    },
+    {
+      "name": "RightLittleDistal",
+      "value": 53,
+      "dumpLine": 352753
+    },
+    {
+      "name": "LastBone",
+      "value": 55,
+      "dumpLine": 352754
+    }
+  ],
+  "topology": {
+    "actualTransformParentEdges": [],
+    "actualTransformParentEdgesStatus": "not available in metadata",
+    "meshBoneIndices": {},
+    "meshBoneIndicesStatus": "not available in metadata; HumanBodyBones enum is not a mesh-bones array index",
+    "safeImplementationContract": "Provider returns named joints and explicit parent/child edges, or named joints plus a separately validated semantic skeleton schema. Missing joints omit their segments. No numeric fallbacks.",
+    "conceptualLimbChains": [
+      [
+        "pelvis",
+        "leftThigh",
+        "leftCalf",
+        "leftFoot"
+      ],
+      [
+        "pelvis",
+        "rightThigh",
+        "rightCalf",
+        "rightFoot"
+      ],
+      [
+        "leftUpperArm",
+        "leftForearm",
+        "leftHand"
+      ],
+      [
+        "rightUpperArm",
+        "rightForearm",
+        "rightHand"
+      ]
+    ],
+    "conceptualLimbChainsStatus": "Display convention suggested by semantic field names only; not a claim that each pair is a direct game Transform parent/child.",
+    "torsoStatus": "Native code proves conditional humanoid append order Spine, Chest, optional Neck. Nulls skipped; naming route differs. No universal chest index or live parent topology claimed."
+  },
+  "runtimeValidationRequired": [
+    "Valid current Pawn instances and collection source",
+    "Non-null initialized AnimationEventHandler and BipedTargets for each avatar/LOD/state",
+    "Transform native layout and current world positions; Transform.position has no managed field offset in this dump",
+    "Actual Transform parent/child graph and optional joints; mesh bone array order varies by asset",
+    "Camera currently rendering world scene; static fields are offsets in type static storage, not module RVAs",
+    "Actual camera worldToCamera/projection values, matrix convention, viewport/orientation and near clipping",
+    "Managed array/list native layout for external reading",
+    "Reference lifetime changes across respawn/model replacement"
+  ],
+  "boundaries": [
+    "No driver implementation or device access",
+    "No operational guarantee from metadata alone",
+    "SkinnedMeshRenderer.bones/rootBone and Camera matrices are native-backed properties; no field offset is claimed",
+    "Dump method bodies are empty declarations; RVAs identify methods but do not prove their execution or initialization behavior"
+  ],
+  "nativeEvidence": {
+    "source": "outputs/CF_1.0.580.880_ARM64/Decrypted/libil2cpp.runtime.analysis.elf",
+    "disassemblyFiles": [
+      "biped_functions.disasm.txt",
+      "detect_by_naming.disasm.txt"
+    ],
+    "AutoDetectReferences": {
+      "rva": "0x7e16508",
+      "finding": "Routes either to humanoid assignment or naming detection; live route is not proven."
+    },
+    "AssignHumanoidReferences": {
+      "rva": "0x7e166a8",
+      "finding": "Resets spine to empty; requests HumanBodyBones.Spine (7), Chest (8), and conditionally Neck (9), appending through AddBoneToHierarchy in that order. UpperChest (54) not requested.",
+      "evidenceRvas": [
+        "0x7e16788",
+        "0x7e16940",
+        "0x7e16950",
+        "0x7e1695c",
+        "0x7e16968",
+        "0x7e16978",
+        "0x7e16984",
+        "0x7e169e4",
+        "0x7e169f4",
+        "0x7e16a10"
+      ]
+    },
+    "AddBoneToHierarchy": {
+      "rva": "0x7e17844",
+      "finding": "Skips Unity-null input, resizes array by 1 and appends. Missing bones compress indices.",
+      "evidenceRvas": [
+        "0x7e178b0",
+        "0x7e178b4",
+        "0x7e178d4",
+        "0x7e178dc",
+        "0x7e17910",
+        "0x7e17924"
+      ]
+    },
+    "DetectReferencesByNaming": {
+      "rva": "0x7e16a9c",
+      "finding": "Clears spine, iterates intermediate array backwards, appending entries passing AddBoneToSpine. Intermediate array construction not fully proven; no semantic chest index assigned.",
+      "evidenceRvas": [
+        "0x7e16f64",
+        "0x7e16f74",
+        "0x7e16fac",
+        "0x7e16fc0",
+        "0x7e16fd0",
+        "0x7e16ff0"
+      ]
+    },
+    "arrayLayout": {
+      "lengthOffset": "0x18",
+      "dataOffset": "0x20",
+      "pointerStride": 8,
+      "evidence": "Native AddBoneToHierarchy reads length +0x18 and writes reference array+0x20+index*8; proven for this captured ARM64 IL2CPP Transform[]."
+    },
+    "conditionalChestIndex": "spine[1] is Chest only in humanoid branch with non-null Spine and Chest; these assumptions not established for live instances."
+  },
+  "readerDesign": {
+    "ownership": "Driver adapter injected; reads return success/failure and never mutate target.",
+    "sequence": [
+      "Validate version/object/type when provider supplies identity; Pawn enumeration not derived here.",
+      "Read Pawn+0x158, then AnimationEventHandler+0x20; allow null.",
+      "Read named BipedReferences Transform pointers.",
+      "Read spine pointer +0x88; cap length before reading, keep elements semantically unknown until independently resolved.",
+      "Resolve world positions through supplied Transform resolver; reject failed/nonfinite values.",
+      "Resolve current camera via provider. PlayerCamera static storage pointer required before +0x10.",
+      "Return optional semantic joints, explicit edges, timestamp, camera/viewport, validity; skip unavailable data."
+    ],
+    "chest": "Require explicit semantic Chest from verified humanoid API, verified asset/name mapping or provider. Never identify arbitrary spine element or midpoint as exact Chest.",
+    "methodsAreRvas": "Methods constants are code RVAs for identification, not read offsets or callable external pointers."
+  }
+}

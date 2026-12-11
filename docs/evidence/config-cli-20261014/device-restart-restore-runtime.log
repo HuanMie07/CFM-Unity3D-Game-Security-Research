@@ -1,0 +1,12 @@
+frames=161616 frames_with_skeleton=0 gyro_packets=0 gyro_stops=0 exit=0
+target_fps=165 source=display
+read_backend=proc gyro_ready=1
+pid=6929 module=0x7b392e1000
+physx_unity=0x7b7e90f000 cover_check=0
+PROC READ / RT-HOOK GYRO surface=3040x1904 rotation=1
+input observer /dev/input/event9 name=sun-qrd-sku2-snd-card Button Jack keys=1 touch=0 mode=read-only
+input observer /dev/input/event5 name=NVTCapacitiveTouchScreen keys=0 touch=1 mode=read-only
+input observer /dev/input/event3 name=pmic_resin keys=1 touch=0 mode=read-only
+input observer /dev/input/event0 name=gpio-keys keys=1 touch=0 mode=read-only
+input keys=3 touchscreens=1 running=1 grab=0
+action_ms=15734507 local_weapon=unknown fire_pulse=0 local_fire=unknown local_scope=unknown aim_trigger=always aim_effective=0 aim_target=0 gyro_packets=0 gyro_stops=0 gyro_x=0 gyro_y=0

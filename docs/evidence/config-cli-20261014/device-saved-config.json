@@ -1,0 +1,40 @@
+{
+  "aim": {
+    "cover_check": false,
+    "enabled": false,
+    "gyro": {
+      "aim_speed": 40.0,
+      "auto_orientation": true,
+      "invert_x": false,
+      "invert_y": false,
+      "multiplier": 1.0,
+      "rotation": 1,
+      "sensitivity": 100,
+      "swap_xy": false
+    },
+    "max_distance": 300.0,
+    "max_frame_age_ms": 150,
+    "part": "head",
+    "priority": "crosshair",
+    "radius_pixels": 220.0,
+    "show_radius": false,
+    "trigger": "always"
+  },
+  "app": "HUANMIE-CFM",
+  "display": {
+    "frame_rate": 0,
+    "menu_scale": 0.800000011920929
+  },
+  "drawing": {
+    "armor": true,
+    "boxes": true,
+    "distances": true,
+    "enemy_count": true,
+    "free_for_all": false,
+    "health": true,
+    "names": false,
+    "skeleton": true,
+    "top_lines": false
+  },
+  "schema_version": 1
+}

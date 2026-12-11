@@ -1,0 +1,42 @@
+{
+  "intervals": 457,
+  "valid_intervals": 438,
+  "fps": {
+    "min": 161.515,
+    "median": 165.0,
+    "max": 165.174
+  },
+  "sample_hz": {
+    "min": 117.0,
+    "median": 165.0,
+    "max": 166.0
+  },
+  "sample_ms": {
+    "min": 0.328557,
+    "median": 4.345555,
+    "max": 6.91298
+  },
+  "sample_age_ms": {
+    "min": 3.0,
+    "median": 7.0,
+    "max": 15.0
+  },
+  "bones": {
+    "min": 0.0,
+    "median": 96.0,
+    "max": 96.0
+  },
+  "boxes": {
+    "min": 0.0,
+    "median": 6.0,
+    "max": 6.0
+  },
+  "enemies": {
+    "min": 0.0,
+    "median": 6.0,
+    "max": 6.0
+  },
+  "six_actors_96_segments_intervals": 230,
+  "six_actors_94_segments_intervals": 0,
+  "snapshot_over_100ms_with_drawing_or_count": 0
+}

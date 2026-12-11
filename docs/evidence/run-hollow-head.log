@@ -1,0 +1,532 @@
+pid=5007 module=0x71c9ec1000
+LIVE MEMORY / READ ONLY / NO GYRO surface=3040x1904 rotation=1
+fps=164.179 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165.174 sample_ms=0.97784 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.954039 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.936163 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.883603 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.830182 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.361603 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.303691 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.293748 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.856131 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.973133 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.842624 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.998694 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.744699 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.313954 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.28429 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.453511 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.744664 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.689117 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=15 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.766661 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.702577 sample_age_ms=5 camera_ok=165 camera_changes=159
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.690785 sample_age_ms=5 camera_ok=165 camera_changes=158
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.6469 sample_age_ms=5 camera_ok=165 camera_changes=140
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.684905 sample_age_ms=5 camera_ok=165 camera_changes=129
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.830089 sample_age_ms=5 camera_ok=165 camera_changes=45
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.838657 sample_age_ms=5 camera_ok=165 camera_changes=34
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.81073 sample_age_ms=5 camera_ok=165 camera_changes=30
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.76229 sample_age_ms=5 camera_ok=165 camera_changes=128
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.691941 sample_age_ms=5 camera_ok=165 camera_changes=159
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.693773 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.766163 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.762967 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.674213 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.643364 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.619527 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.637691 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.684098 sample_age_ms=5 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.679439 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.702932 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.733706 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.77118 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.85879 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.937579 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.01111 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.952243 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.947579 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.882132 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.943341 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.926898 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.482659 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.338552 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.297276 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.80322 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.941281 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.938021 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.875191 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.902993 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.920027 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.832981 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.699158 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.81931 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.684331 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.438319 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.21039 sample_age_ms=5 camera_ok=165 camera_changes=160
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.242806 sample_age_ms=5 camera_ok=165 camera_changes=140
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.327305 sample_age_ms=5 camera_ok=165 camera_changes=159
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.517814 sample_age_ms=5 camera_ok=165 camera_changes=153
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.690954 sample_age_ms=5 camera_ok=165 camera_changes=156
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.808908 sample_age_ms=5 camera_ok=165 camera_changes=149
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.791358 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.798973 sample_age_ms=5 camera_ok=165 camera_changes=157
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.746182 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.733585 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.764469 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=11 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.807143 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.879354 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.324156 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.309618 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.256115 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.638571 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.755097 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.767916 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.821289 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.902408 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.984194 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.21519 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.10985 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.999843 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.905616 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.381715 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.328888 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.342849 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.89981 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.900156 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.957277 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.993277 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=164.835 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=164.835 sample_ms=0.924512 sample_age_ms=6 camera_ok=165 camera_changes=165
+fps=165.174 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165.174 sample_ms=0.617978 sample_age_ms=5 camera_ok=166 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.528962 sample_age_ms=5 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.588389 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.806652 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.87366 sample_age_ms=5 camera_ok=165 camera_changes=156
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.01351 sample_age_ms=5 camera_ok=165 camera_changes=39
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.03926 sample_age_ms=5 camera_ok=165 camera_changes=88
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.990354 sample_age_ms=5 camera_ok=165 camera_changes=127
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.718911 sample_age_ms=5 camera_ok=165 camera_changes=160
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.696809 sample_age_ms=5 camera_ok=165 camera_changes=130
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.786823 sample_age_ms=5 camera_ok=165 camera_changes=129
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.733315 sample_age_ms=5 camera_ok=165 camera_changes=135
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.762496 sample_age_ms=5 camera_ok=165 camera_changes=155
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.699189 sample_age_ms=5 camera_ok=165 camera_changes=157
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.743166 sample_age_ms=5 camera_ok=165 camera_changes=155
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.684843 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.752405 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.6868 sample_age_ms=5 camera_ok=165 camera_changes=158
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.658445 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.770757 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.717695 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.659752 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.757045 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.798092 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.82464 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.701963 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.747635 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.699335 sample_age_ms=5 camera_ok=165 camera_changes=49
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.887821 sample_age_ms=5 camera_ok=165 camera_changes=53
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.96553 sample_age_ms=5 camera_ok=165 camera_changes=12
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.985262 sample_age_ms=5 camera_ok=165 camera_changes=118
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.09138 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.00968 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.933954 sample_age_ms=5 camera_ok=165 camera_changes=159
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.849771 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.799165 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.79153 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.803763 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.313546 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.315595 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.311809 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.981044 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.04665 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=1.04587 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.903747 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.992361 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.787878 sample_age_ms=5 camera_ok=165 camera_changes=152
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.703951 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.598783 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.667315 sample_age_ms=5 camera_ok=165 camera_changes=151
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.799497 sample_age_ms=5 camera_ok=165 camera_changes=143
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.762567 sample_age_ms=5 camera_ok=165 camera_changes=73
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.852642 sample_age_ms=5 camera_ok=165 camera_changes=50
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.836691 sample_age_ms=5 camera_ok=165 camera_changes=118
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.809287 sample_age_ms=5 camera_ok=165 camera_changes=96
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.724087 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.715955 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.641544 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.660692 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.665468 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.635556 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.637927 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.703752 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.725696 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.705715 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.709779 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.73506 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.691226 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.708546 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.708361 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.761004 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.831672 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.83816 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.806729 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.962952 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.96159 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.00736 sample_age_ms=5 camera_ok=165 camera_changes=155
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.27548 sample_age_ms=5 camera_ok=165 camera_changes=45
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.41464 sample_age_ms=5 camera_ok=165 camera_changes=91
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.24215 sample_age_ms=5 camera_ok=165 camera_changes=35
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.851018 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.915947 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.926912 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.834839 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.835695 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.886325 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.860274 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.838029 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.965461 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.244139 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.268462 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.36532 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.742821 sample_age_ms=5 camera_ok=165 camera_changes=152
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.77333 sample_age_ms=5 camera_ok=165 camera_changes=141
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.789556 sample_age_ms=5 camera_ok=165 camera_changes=138
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.862389 sample_age_ms=5 camera_ok=165 camera_changes=130
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.611847 sample_age_ms=5 camera_ok=165 camera_changes=142
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.724086 sample_age_ms=5 camera_ok=165 camera_changes=144
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.627595 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.679853 sample_age_ms=5 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.67799 sample_age_ms=5 camera_ok=165 camera_changes=160
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.715744 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.647733 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.693932 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.653254 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.656384 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.687822 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.696512 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.677785 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.682556 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.714088 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.821338 sample_age_ms=5 camera_ok=165 camera_changes=69
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.877995 sample_age_ms=5 camera_ok=165 camera_changes=35
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.0573 sample_age_ms=5 camera_ok=165 camera_changes=77
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.997777 sample_age_ms=5 camera_ok=165 camera_changes=155
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.08272 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.00956 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.948115 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.950378 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.870733 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.348953 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.318534 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.357258 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.839318 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.849345 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.06861 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.15855 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.472042 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.364008 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.354502 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.759868 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.859909 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.699491 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.761168 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.661516 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.205901 sample_age_ms=5 camera_ok=165 camera_changes=146
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.257864 sample_age_ms=5 camera_ok=165 camera_changes=124
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.263934 sample_age_ms=5 camera_ok=165 camera_changes=129
+fps=165 actors=1 bones=14 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.814874 sample_age_ms=5 camera_ok=165 camera_changes=144
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.787379 sample_age_ms=5 camera_ok=165 camera_changes=154
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.785587 sample_age_ms=5 camera_ok=165 camera_changes=159
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.809716 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.711634 sample_age_ms=5 camera_ok=165 camera_changes=159
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.596342 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.526127 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.251818 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.256491 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.48068 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.74254 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.680819 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.66421 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.706282 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.553122 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.233334 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.252216 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.462416 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.971497 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.983381 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.08684 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.03253 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.918139 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.964948 sample_age_ms=5 camera_ok=165 camera_changes=106
+fps=165 actors=1 bones=15 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.08273 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.739426 sample_age_ms=5 camera_ok=165 camera_changes=49
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.7844 sample_age_ms=5 camera_ok=165 camera_changes=160
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.897438 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.08542 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.971573 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.963108 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.466503 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.329245 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.375965 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.888243 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.98243 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.751842 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.805954 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.8111 sample_age_ms=5 camera_ok=165 camera_changes=156
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.728554 sample_age_ms=5 camera_ok=165 camera_changes=157
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.44964 sample_age_ms=5 camera_ok=165 camera_changes=143
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.228572 sample_age_ms=5 camera_ok=165 camera_changes=136
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.243265 sample_age_ms=5 camera_ok=165 camera_changes=144
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.479815 sample_age_ms=5 camera_ok=165 camera_changes=145
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.705488 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.777133 sample_age_ms=5 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.900335 sample_age_ms=5 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.751999 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.670188 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.34905 sample_age_ms=5 camera_ok=165 camera_changes=162
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.239926 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.208344 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.546051 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.695082 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.666824 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.662666 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.307863 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.22611 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.238502 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.824515 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.10941 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.05272 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.981973 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.984158 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.88936 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.396733 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.313656 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.274637 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.756552 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.832624 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.830977 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.833628 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.86099 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.844217 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.918744 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.835354 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.751576 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.826911 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.698813 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.690015 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.706091 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.758082 sample_age_ms=5 camera_ok=165 camera_changes=154
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.689015 sample_age_ms=5 camera_ok=165 camera_changes=140
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.796877 sample_age_ms=5 camera_ok=165 camera_changes=136
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.833951 sample_age_ms=5 camera_ok=165 camera_changes=42
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.826549 sample_age_ms=5 camera_ok=165 camera_changes=140
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.882808 sample_age_ms=5 camera_ok=165 camera_changes=143
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.714596 sample_age_ms=5 camera_ok=165 camera_changes=156
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.63585 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.66456 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.707708 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.688521 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.697544 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.724818 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.703338 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.733077 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.790213 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.255761 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.224704 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.338062 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.813852 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.825191 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=1.01527 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.262765 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.34375 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.453006 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.962059 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.962085 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.871063 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.92547 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.897378 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.860373 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.839693 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.873503 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.998051 sample_age_ms=5 camera_ok=165 camera_changes=109
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.15307 sample_age_ms=5 camera_ok=165 camera_changes=49
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.17696 sample_age_ms=5 camera_ok=165 camera_changes=32
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.08474 sample_age_ms=5 camera_ok=165 camera_changes=102
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.883562 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.776865 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.78987 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.749295 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.873634 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.851765 sample_age_ms=5 camera_ok=165 camera_changes=146
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.705787 sample_age_ms=5 camera_ok=165 camera_changes=149
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.883799 sample_age_ms=5 camera_ok=165 camera_changes=131
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.97757 sample_age_ms=5 camera_ok=165 camera_changes=142
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.996136 sample_age_ms=5 camera_ok=165 camera_changes=143
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=1.05243 sample_age_ms=5 camera_ok=165 camera_changes=40
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.912528 sample_age_ms=5 camera_ok=165 camera_changes=154
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.957196 sample_age_ms=5 camera_ok=165 camera_changes=151
+fps=165 actors=1 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.889949 sample_age_ms=5 camera_ok=165 camera_changes=158
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.935172 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.956979 sample_age_ms=5 camera_ok=165 camera_changes=163
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.965604 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.858325 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.911196 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.842829 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.91851 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.861895 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.864816 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.694645 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.728524 sample_age_ms=5 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.816055 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.99367 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.52716 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.290739 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.346127 sample_age_ms=5 camera_ok=165 camera_changes=36
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.179999 sample_age_ms=5 camera_ok=165 camera_changes=0
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.210926 sample_age_ms=5 camera_ok=165 camera_changes=0
+fps=165 actors=1 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.168153 sample_age_ms=5 camera_ok=165 camera_changes=0
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.58813 sample_age_ms=5 camera_ok=165 camera_changes=123
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.440344 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.219474 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.112979 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.162339 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.633019 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.841471 sample_age_ms=5 camera_ok=165 camera_changes=164
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.867959 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.82738 sample_age_ms=5 camera_ok=165 camera_changes=77
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.792973 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.525665 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.161396 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.150026 sample_age_ms=5 camera_ok=165 camera_changes=144
+fps=165 actors=2 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.419973 sample_age_ms=5 camera_ok=165 camera_changes=106
+fps=165 actors=2 bones=0 boxes=0 enemies=1 valid=1 sample_hz=165 sample_ms=0.781403 sample_age_ms=5 camera_ok=165 camera_changes=140
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.67062 sample_age_ms=5 camera_ok=165 camera_changes=57
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.927756 sample_age_ms=5 camera_ok=165 camera_changes=99
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.586297 sample_age_ms=5 camera_ok=165 camera_changes=129
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.134369 sample_age_ms=5 camera_ok=165 camera_changes=145
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.136265 sample_age_ms=5 camera_ok=165 camera_changes=161
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.152592 sample_age_ms=5 camera_ok=165 camera_changes=165
+fps=165 actors=2 bones=16 boxes=1 enemies=1 valid=1 sample_hz=158 sample_ms=0.562145 sample_age_ms=48 camera_ok=165 camera_changes=155 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0373652 sample_age_ms=1048 camera_ok=165 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0383671 sample_age_ms=2048 camera_ok=62 camera_changes=0 error=Scene snapshot failed
+fps=162.837 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0740476 sample_age_ms=3049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0769069 sample_age_ms=4049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0601986 sample_age_ms=5049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0679896 sample_age_ms=6049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.066627 sample_age_ms=7049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0789893 sample_age_ms=8049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0799182 sample_age_ms=9049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0886121 sample_age_ms=10049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.085626 sample_age_ms=11049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0779312 sample_age_ms=12049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0901963 sample_age_ms=13049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.088988 sample_age_ms=14049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0888466 sample_age_ms=15049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0862981 sample_age_ms=16049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0926272 sample_age_ms=17049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0865988 sample_age_ms=18049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0939362 sample_age_ms=19049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0961221 sample_age_ms=20049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0923166 sample_age_ms=21049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0763696 sample_age_ms=22049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0857649 sample_age_ms=23049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0994947 sample_age_ms=24049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.10507 sample_age_ms=25049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100228 sample_age_ms=26049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0981446 sample_age_ms=27049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100894 sample_age_ms=28049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0993466 sample_age_ms=29049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.102081 sample_age_ms=30049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0965963 sample_age_ms=31049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100904 sample_age_ms=32049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.101433 sample_age_ms=33049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.105028 sample_age_ms=34049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.103075 sample_age_ms=35049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0993797 sample_age_ms=36049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.105573 sample_age_ms=37049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.101458 sample_age_ms=38049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.107009 sample_age_ms=39049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0958065 sample_age_ms=40049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.102748 sample_age_ms=41049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.104343 sample_age_ms=42049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.105726 sample_age_ms=43049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.110827 sample_age_ms=44049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.105085 sample_age_ms=45049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0968305 sample_age_ms=46049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.108574 sample_age_ms=47049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100172 sample_age_ms=48049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.104337 sample_age_ms=49049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.106484 sample_age_ms=50049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.105656 sample_age_ms=51049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0952371 sample_age_ms=52049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.103128 sample_age_ms=53049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0987147 sample_age_ms=54049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.102438 sample_age_ms=55049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.103902 sample_age_ms=56049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.107924 sample_age_ms=57049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0986515 sample_age_ms=58049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0948412 sample_age_ms=59049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0964877 sample_age_ms=60049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.103057 sample_age_ms=61049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0963071 sample_age_ms=62049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.102408 sample_age_ms=63049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100185 sample_age_ms=64049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.101764 sample_age_ms=65049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.106962 sample_age_ms=66049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.103367 sample_age_ms=67049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.104076 sample_age_ms=68049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.101913 sample_age_ms=69049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0996521 sample_age_ms=70049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.10377 sample_age_ms=71049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100323 sample_age_ms=72049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0946575 sample_age_ms=73049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0979637 sample_age_ms=74049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.114934 sample_age_ms=75049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.103552 sample_age_ms=76049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0995994 sample_age_ms=77049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.103998 sample_age_ms=78049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.104013 sample_age_ms=79049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0985246 sample_age_ms=80049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.10692 sample_age_ms=81049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0986868 sample_age_ms=82049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0964154 sample_age_ms=83049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100888 sample_age_ms=84049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100005 sample_age_ms=85049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.10497 sample_age_ms=86049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.098886 sample_age_ms=87049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.100115 sample_age_ms=88049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0979457 sample_age_ms=89049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0998738 sample_age_ms=90049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0991635 sample_age_ms=91049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0970862 sample_age_ms=92049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0998425 sample_age_ms=93049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0995202 sample_age_ms=94049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0971222 sample_age_ms=95049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.105222 sample_age_ms=96049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0993125 sample_age_ms=97049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.104242 sample_age_ms=98049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.101627 sample_age_ms=99049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0445004 sample_age_ms=100049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0563917 sample_age_ms=101049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0781486 sample_age_ms=102049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=165 actors=2 bones=0 boxes=0 enemies=0 valid=0 sample_hz=0 sample_ms=0.0681939 sample_age_ms=103049 camera_ok=0 camera_changes=0 error=Scene snapshot failed
+fps=163.673 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=49.9002 sample_ms=0.0635897 sample_age_ms=2 camera_ok=51 camera_changes=2
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.0899296 sample_age_ms=2 camera_ok=165 camera_changes=96
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.133769 sample_age_ms=2 camera_ok=165 camera_changes=150
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.153916 sample_age_ms=2 camera_ok=165 camera_changes=165
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.13943 sample_age_ms=2 camera_ok=165 camera_changes=165
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.146027 sample_age_ms=2 camera_ok=165 camera_changes=153
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.152943 sample_age_ms=2 camera_ok=165 camera_changes=139
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.151416 sample_age_ms=2 camera_ok=165 camera_changes=123
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.178248 sample_age_ms=2 camera_ok=165 camera_changes=138
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.163052 sample_age_ms=2 camera_ok=165 camera_changes=146
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.169408 sample_age_ms=2 camera_ok=165 camera_changes=159
+fps=165 actors=0 bones=0 boxes=0 enemies=0 valid=1 sample_hz=165 sample_ms=0.165911 sample_age_ms=2 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.948884 sample_age_ms=2 camera_ok=165 camera_changes=160
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.944327 sample_age_ms=2 camera_ok=165 camera_changes=161
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.826561 sample_age_ms=2 camera_ok=165 camera_changes=164
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.792771 sample_age_ms=2 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.756677 sample_age_ms=2 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.787016 sample_age_ms=2 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.817093 sample_age_ms=2 camera_ok=165 camera_changes=165
+fps=165 actors=1 bones=16 boxes=1 enemies=1 valid=1 sample_hz=165 sample_ms=0.982972 sample_age_ms=2 camera_ok=165 camera_changes=165

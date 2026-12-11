@@ -1,0 +1,132 @@
+{
+  "checkedAtUnix": 1791824078.83987,
+  "pid": 5459,
+  "base": "0x7782928000",
+  "moduleMaps": [
+    "7782928000-77864b0000 r-xp 00000000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77864b0000-77864b1000 rwxp 03b88000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77864b1000-77864b4000 r-xp 03b89000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77864b4000-77864b5000 rwxp 03b8c000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77864b5000-77864c0000 r-xp 03b8d000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77864c0000-77864c1000 rwxp 03b98000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77864c1000-7786698000 r-xp 03b99000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786698000-7786699000 rwxp 03d70000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786699000-77866c0000 r-xp 03d71000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77866c0000-77866c2000 rwxp 03d98000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "77866c2000-7786abb000 r-xp 03d9a000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786abb000-7786abc000 rwxp 04193000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786abc000-7786ac1000 r-xp 04194000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786ac1000-7786ac2000 rwxp 04199000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786ac2000-7786cbe000 r-xp 0419a000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786cbe000-7786cbf000 rwxp 04396000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786cbf000-7786cf1000 r-xp 04397000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786cf1000-7786cf2000 rwxp 043c9000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786cf2000-7786f3a000 r-xp 043ca000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786f3a000-7786f3b000 rwxp 04612000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7786f3b000-7787bfa000 r-xp 04613000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7787bfa000-7787bfb000 rwxp 052d2000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7787bfb000-7788574000 r-xp 052d3000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7788574000-7788575000 rwxp 05c4c000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7788575000-7788581000 r-xp 05c4d000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7788581000-7788582000 rwxp 05c59000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7788582000-7789035000 r-xp 05c5a000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7789035000-7789036000 rwxp 0670d000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "7789036000-778b4b5000 r-xp 0670e000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778b4b5000-778b4b6000 rwxp 08b8d000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778b4b6000-778bc1f000 r-xp 08b8e000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778bc1f000-778bc20000 rwxp 092f7000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778bc20000-778e5ab000 r-xp 092f8000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778e5bb000-778f583000 rw-p 0bc83000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778f788000-778f78c000 r-xp 0cc50000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778f798000-778f79c000 rw-p 0cc50000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778f7a8000-778f7ad000 rw-p 0cc50000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so",
+    "778f7b0000-778f7b3000 rw-p 0cc54000 fe:38 19773                          /data/app/~~64jjKXWxAOosZag8dBn9Uw==/com.tencent.tmgp.cf-NzwU7OqKJFKAH7xthCKLvQ==/lib/arm64/libil2cpp.so"
+  ],
+  "mode": "adb exec-out su -c dd, read only",
+  "types": {
+    "WorldManager": {
+      "slotRva": "0xcc86fc8",
+      "class": "0x7aeb1d3170",
+      "staticFields": "0x775b211440",
+      "name": "WorldManager",
+      "namespace": "WNEngine"
+    },
+    "GlobalEngine": {
+      "slotRva": "0xcc849c0",
+      "class": "0x7acbb75730",
+      "staticFields": "0x775b2114d0",
+      "name": "GlobalEngine",
+      "namespace": "WNEngine"
+    },
+    "PlayerCamera": {
+      "slotRva": "0xcc7bc48",
+      "class": "0x7a5b148a50",
+      "staticFields": "0x7908f6ac80",
+      "name": "PlayerCamera",
+      "namespace": "WNEngine"
+    }
+  },
+  "chains": {
+    "pawnList": {
+      "worldManager": "0x78f7c1ec30",
+      "world": "0x7751472f80",
+      "game": "0x7750c6f000",
+      "gameType": "WNPVPGame.WNTeamGame.FairDuelGame.FairDuelGame",
+      "list": "0x786b717780",
+      "listType": ".ListWN`1",
+      "items": "0x78f7f06be0",
+      "count": 2,
+      "capacity": 4
+    },
+    "local": {
+      "engine": "0x78f7ccb980",
+      "localPlayer": "0x78f7a8cf30",
+      "localPlayerType": "WNEngine.LocalPlayer",
+      "controller": "0x767e16f2a0",
+      "pawn": "0x7750c87000",
+      "camp": 1
+    },
+    "camera": {
+      "firstPerson": "0x772605c0a0",
+      "world": "0x772605c080",
+      "worldPlayer": "0x767e442900",
+      "VR": "0x0"
+    }
+  },
+  "samples": [
+    {
+      "index": 0,
+      "pawn": "0x7750c87000",
+      "type": "WNPVPGame.WNTeamGame.FairDuelGame.FairDuelPlayerPawn",
+      "isLocal": true,
+      "isAlive": true,
+      "playerInfo": "0x771b694800",
+      "camp": 1,
+      "animationEventHandler": "0x77042f3a20",
+      "bipedReferences": "0x76f0d44b40",
+      "spineCache": "0x0",
+      "headCache": "0x0",
+      "bipedHead": "0x0",
+      "spineArray": "0x77311de9c0",
+      "spineLength": 0,
+      "spineItems": []
+    },
+    {
+      "index": 1,
+      "pawn": "0x771ae70000",
+      "type": "WNPVPGame.WNTeamGame.FairDuelGame.FairDuelPlayerPawn",
+      "isLocal": false,
+      "isAlive": true,
+      "playerInfo": "0x76d590c800",
+      "camp": 2,
+      "animationEventHandler": "0x77042c11e0",
+      "bipedReferences": "0x76f1c0fa00",
+      "spineCache": "0x0",
+      "headCache": "0x0",
+      "bipedHead": "0x0",
+      "spineArray": "0x77310eb0c0",
+      "spineLength": 0,
+      "spineItems": []
+    }
+  ]
+}

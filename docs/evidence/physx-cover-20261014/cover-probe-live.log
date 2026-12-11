@@ -1,0 +1,752 @@
+unity=0x7b7e90f000 il2cpp=0x7b392e1000
+sample=1 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=9 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.2201,0.7369,21.7310 screen=2081.34,1754.88 ray=blocked collider=0x7d6bdbed30 fraction=0.33270
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.2124,0.6017,21.7303 screen=2079.31,1830.27 ray=blocked collider=0x7d6bdbed30 fraction=0.33284
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0580,1.2132,18.0658 screen=258.80,1089.37 ray=blocked collider=0x7d6bdb71f0 fraction=0.78573
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0632,1.0760,18.0742 screen=268.03,1134.12 ray=blocked collider=0x7d6bdb71f0 fraction=0.71848
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-20.0879,0.9290,18.0922 screen=283.16,1179.42 ray=blocked collider=0x7d6bdb71f0 fraction=0.68599
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+sample=2 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=16 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.1549,0.7361,21.7882 screen=2140.43,1761.96 ray=blocked collider=0x7d6bdbed30 fraction=0.32241
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.1449,0.6019,21.7986 screen=2144.63,1837.17 ray=blocked collider=0x7d6bdbed30 fraction=0.32059
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0647,1.2023,17.7817 screen=160.03,1088.95 ray=clear collider=0x0 fraction=1.00000
+actor=0x7a1cdd1000 selected=head exposed=head fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0685,1.0658,17.7978 screen=172.94,1133.74 ray=clear collider=0x0 fraction=1.00000
+actor=0x7a1cdd1000 selected=chest exposed=chest fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-20.0937,0.9195,17.8204 screen=191.08,1178.94 ray=blocked collider=0x7d6bdb71f0 fraction=0.68539
+actor=0x7a1cdd1000 selected=abdomen exposed=left-elbow fallback=1
+sample=3 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=15 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.2973,0.7379,22.2066 screen=2307.04,1666.01 ray=blocked collider=0x7d6bdbed30 fraction=0.26287
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.2814,0.6026,22.2208 screen=2313.79,1738.30 ray=blocked collider=0x7d6bdbed30 fraction=0.26124
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-16.2805,0.4526,22.2290 screen=2311.57,1812.86 ray=blocked collider=0x7d6bdbed30 fraction=0.26030
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0591,1.2158,17.7903 screen=176.74,1071.72 ray=clear collider=0x0 fraction=1.00000
+actor=0x7a1cdd1000 selected=head exposed=head fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0585,1.0780,17.7930 screen=183.91,1117.62 ray=clear collider=0x0 fraction=1.00000
+actor=0x7a1cdd1000 selected=chest exposed=chest fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-20.0744,0.9293,17.8070 screen=197.84,1164.70 ray=blocked collider=0x7d6bdb71f0 fraction=0.68743
+actor=0x7a1cdd1000 selected=abdomen exposed=left-upper-arm fallback=1
+sample=4 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=14 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.2200,0.7308,21.9416 screen=2210.75,1716.50 ray=blocked collider=0x7d6bdbed30 fraction=0.29768
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.1965,0.5951,21.9484 screen=2217.14,1795.17 ray=blocked collider=0x7d6bdbed30 fraction=0.29668
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-16.1859,0.4453,21.9506 screen=2216.05,1876.61 ray=blocked collider=0x7d6bdbed30 fraction=0.29635
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0875,1.1854,17.9200 screen=240.50,1073.54 ray=clear collider=0x0 fraction=1.00000
+actor=0x7a1cdd1000 selected=head exposed=head fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0819,1.0494,17.9423 screen=254.25,1118.12 ray=blocked collider=0x7d6bdb71f0 fraction=0.70676
+actor=0x7a1cdd1000 selected=chest exposed=left-shoulder fallback=1
+actor=0x7a1cdd1000 part=abdomen world=-20.0962,0.9011,17.9611 screen=269.10,1164.45 ray=blocked collider=0x7d6bdb71f0 fraction=0.68512
+actor=0x7a1cdd1000 selected=abdomen exposed=left-shoulder fallback=1
+sample=5 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=14 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.2179,0.7356,21.9478 screen=2219.40,1715.46 ray=blocked collider=0x7d6bdbed30 fraction=0.29677
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.1960,0.5998,21.9546 screen=2225.19,1793.72 ray=blocked collider=0x7d6bdbed30 fraction=0.29576
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-16.1877,0.4498,21.9570 screen=2223.31,1874.49 ray=blocked collider=0x7d6bdbed30 fraction=0.29542
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0650,1.1953,18.3864 screen=420.35,1060.88 ray=blocked collider=0x7d6bdb71f0 fraction=0.77625
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0668,1.0588,18.4046 screen=432.10,1104.33 ray=blocked collider=0x7d6bdb71f0 fraction=0.71084
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-20.0899,0.9123,18.4286 screen=447.75,1148.33 ray=blocked collider=0x7d6bdb71f0 fraction=0.68579
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+sample=6 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.2411,0.7380,22.0595 screen=2268.47,1695.54 ray=blocked collider=0x7d6bdbed30 fraction=0.28112
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.2204,0.6017,22.0595 screen=2270.21,1773.17 ray=blocked collider=0x7d6bdbed30 fraction=0.28113
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-16.2133,0.4517,22.0562 screen=2264.83,1853.02 ray=blocked collider=0x7d6bdbed30 fraction=0.28157
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0441,1.2239,18.3945 screen=422.66,1051.56 ray=blocked collider=0x7d6bdb71f0 fraction=0.79148
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0504,1.0878,18.4120 screen=434.48,1094.68 ray=blocked collider=0x7d6bdb71f0 fraction=0.72382
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-20.0734,0.9398,18.4219 screen=445.09,1139.76 ray=blocked collider=0x7d6bdb71f0 fraction=0.68752
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+sample=7 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.4577,0.7218,22.7222 screen=2495.01,1587.67 ray=blocked collider=0x7d6bdbed30 fraction=0.21415
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.4411,0.5861,22.7354 screen=2500.28,1655.25 ray=blocked collider=0x7d6bdbed30 fraction=0.21313
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-16.4396,0.4362,22.7429 screen=2496.58,1725.18 ray=blocked collider=0x7d6bdbed30 fraction=0.21257
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0601,1.1913,18.2924 screen=390.94,1060.74 ray=blocked collider=0x7d6bdb71f0 fraction=0.77417
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0624,1.0539,18.3021 screen=399.83,1104.78 ray=blocked collider=0x7d6bdb71f0 fraction=0.70872
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-20.0843,0.9065,18.3206 screen=413.83,1149.47 ray=blocked collider=0x7d6bdb71f0 fraction=0.68637
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+sample=8 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6653 bytes=1006499 error=
+eye=-13.5818,2.6792,19.9406
+actor=0x7a24dfa000 part=head world=-16.5327,0.7225,22.9519 screen=2563.05,1553.04 ray=blocked collider=0x7d6bdbed30 fraction=0.19781
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-16.5139,0.5868,22.9664 screen=2569.25,1619.00 ray=blocked collider=0x7d6bdbed30 fraction=0.19687
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-16.5101,0.4372,22.9780 screen=2567.75,1687.07 ray=blocked collider=0x7d6bdbed30 fraction=0.19611
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-20.0506,1.2183,18.1880 screen=350.09,1055.28 ray=blocked collider=0x7d6bdb71f0 fraction=0.78847
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-20.0556,1.0811,18.1962 screen=358.93,1099.41 ray=blocked collider=0x7d6bdb71f0 fraction=0.72078
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-20.0803,0.9341,18.2140 screen=373.39,1144.08 ray=blocked collider=0x7d6bdb71f0 fraction=0.68680
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+sample=9 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6596 bytes=998455 error=
+eye=5.2930,-0.5095,16.6020
+actor=0x7a24dfa000 part=head world=-6.8695,2.8610,-26.3505 screen=2083.90,799.27 ray=blocked collider=0x7d6bd1a450 fraction=0.10673
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8959,2.6415,-26.3828 screen=2084.71,809.57 ray=blocked collider=0x7d6bd1a450 fraction=0.10669
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9042,2.4990,-26.4295 screen=2084.48,816.34 ray=blocked collider=0x7d6bd1a450 fraction=0.10656
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2558,1.8452,-26.3320 screen=1777.05,846.40 ray=blocked collider=0x7d6c0ce160 fraction=0.10005
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2817,1.6243,-26.3587 screen=1778.09,856.73 ray=blocked collider=0x7d6c0ce160 fraction=0.09999
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2863,1.4793,-26.3975 screen=1778.08,863.55 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6838,2.9799,-25.3534 screen=1993.45,789.89 ray=blocked collider=0x7d6bd1a450 fraction=0.10516
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.7046,2.7609,-25.3803 screen=1994.14,800.40 ray=blocked collider=0x7d6bd1a450 fraction=0.10513
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7075,2.6160,-25.4193 screen=1993.85,807.43 ray=blocked collider=0x7d6bd1a450 fraction=0.10502
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8735,2.8673,-25.4351 screen=2096.38,795.56 ray=blocked collider=0x7d6bd1a450 fraction=0.10964
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8991,2.6488,-25.4626 screen=2097.23,806.03 ray=blocked collider=0x7d6bd1a450 fraction=0.10961
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9061,2.5042,-25.5025 screen=2097.01,813.02 ray=blocked collider=0x7d6bd1a450 fraction=0.10950
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6840,2.9858,-26.3511 screen=1982.46,793.47 ray=blocked collider=0x7d6bd1a450 fraction=0.10226
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7049,2.7642,-26.3779 screen=1983.14,803.86 ray=blocked collider=0x7d6bd1a450 fraction=0.10222
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7076,2.6193,-26.4169 screen=1982.85,810.72 ray=blocked collider=0x7d6bd1a450 fraction=0.10212
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=10 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=13 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6113,16.6020
+actor=0x7a24dfa000 part=head world=-6.8888,2.9764,-26.3364 screen=2085.70,788.46 ray=blocked collider=0x7d6bd1a450 fraction=0.10681
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9070,2.7546,-26.3630 screen=2086.20,798.87 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9087,2.6096,-26.4018 screen=2085.77,805.74 ray=blocked collider=0x7d6bd1a450 fraction=0.10665
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2533,1.8417,-26.3334 screen=1777.59,841.19 ray=blocked collider=0x7d6c0ce160 fraction=0.10005
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2821,1.6211,-26.3595 screen=1778.77,851.51 ray=blocked collider=0x7d6c0ce160 fraction=0.09999
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2886,1.4759,-26.3975 screen=1778.85,858.34 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6900,2.9543,-25.3389 screen=1994.61,785.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10522
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.7076,2.7351,-25.3653 screen=1995.15,796.08 ray=blocked collider=0x7d6bd1a450 fraction=0.10518
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7086,2.5900,-25.4040 screen=1994.77,803.12 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8892,2.9741,-25.4364 screen=2097.82,785.01 ray=blocked collider=0x7d6bd1a450 fraction=0.10967
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9070,2.7546,-25.4630 screen=2098.31,795.52 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9087,2.6096,-25.5018 screen=2097.86,802.54 ray=blocked collider=0x7d6bd1a450 fraction=0.10951
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6903,2.9530,-26.3367 screen=1983.60,789.56 ray=blocked collider=0x7d6bd1a450 fraction=0.10231
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7079,2.7311,-26.3631 screen=1984.13,799.96 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7085,2.5860,-26.4018 screen=1983.75,806.83 ray=blocked collider=0x7d6bd1a450 fraction=0.10216
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=11 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=13 reads=6596 bytes=998455 error=
+eye=5.2930,-0.5843,16.6020
+actor=0x7a24dfa000 part=head world=-6.8914,2.9205,-26.3348 screen=2088.71,796.67 ray=blocked collider=0x7d6bd1a450 fraction=0.10682
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9080,2.6985,-26.3615 screen=2089.14,807.08 ray=blocked collider=0x7d6bd1a450 fraction=0.10678
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9086,2.5534,-26.4002 screen=2088.67,813.95 ray=blocked collider=0x7d6bd1a450 fraction=0.10666
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2507,1.8381,-26.3346 screen=1780.23,847.01 ray=blocked collider=0x7d6c0ce160 fraction=0.10004
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2826,1.6176,-26.3603 screen=1781.56,857.31 ray=blocked collider=0x7d6c0ce160 fraction=0.09998
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2911,1.4724,-26.3975 screen=1781.73,864.14 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6798,2.8774,-25.3492 screen=1996.84,794.91 ray=blocked collider=0x7d6bd1a450 fraction=0.10517
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6910,2.6563,-25.3642 screen=1997.21,805.48 ray=blocked collider=0x7d6bd1a450 fraction=0.10515
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7066,2.5103,-25.3956 screen=1997.60,812.53 ray=blocked collider=0x7d6bd1a450 fraction=0.10509
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8918,2.9181,-25.4349 screen=2100.85,793.30 ray=blocked collider=0x7d6bd1a450 fraction=0.10969
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9080,2.6985,-25.4615 screen=2101.26,803.82 ray=blocked collider=0x7d6bd1a450 fraction=0.10964
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9086,2.5534,-25.5002 screen=2100.77,810.84 ray=blocked collider=0x7d6bd1a450 fraction=0.10951
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6898,2.8678,-26.3355 screen=1986.41,799.14 ray=blocked collider=0x7d6bd1a450 fraction=0.10231
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7077,2.6460,-26.3622 screen=1986.96,809.54 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7085,2.5009,-26.4009 screen=1986.59,816.40 ray=blocked collider=0x7d6bd1a450 fraction=0.10216
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=12 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=14 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8839,2.8479,-26.3348 screen=2097.37,820.50 ray=blocked collider=0x7d6bd1a450 fraction=0.10681
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9051,2.6265,-26.3630 screen=2098.03,830.89 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9084,2.4815,-26.4018 screen=2097.70,837.75 ray=blocked collider=0x7d6bd1a450 fraction=0.10665
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2596,1.8483,-26.3470 screen=1789.32,867.09 ray=blocked collider=0x7d6c0ce160 fraction=0.10002
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2696,1.6246,-26.3634 screen=1789.71,877.52 ray=blocked collider=0x7d6c0ce160 fraction=0.09998
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2853,1.4786,-26.3949 screen=1790.27,884.37 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6773,2.8722,-25.3523 screen=2005.53,815.60 ray=blocked collider=0x7d6bd1a450 fraction=0.10515
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6511,-25.3681 screen=2006.05,826.17 ray=blocked collider=0x7d6bd1a450 fraction=0.10514
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7059,2.5049,-25.3991 screen=2006.43,833.23 ray=blocked collider=0x7d6bd1a450 fraction=0.10507
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8842,2.8456,-25.4348 screen=2109.51,817.14 ray=blocked collider=0x7d6bd1a450 fraction=0.10967
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9051,2.6265,-25.4630 screen=2110.16,827.64 ray=blocked collider=0x7d6bd1a450 fraction=0.10962
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9084,2.4815,-25.5018 screen=2109.81,834.66 ray=blocked collider=0x7d6bd1a450 fraction=0.10951
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6786,2.8763,-26.3321 screen=1994.78,819.22 ray=blocked collider=0x7d6bd1a450 fraction=0.10230
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7036,2.6552,-26.3602 screen=1995.67,829.59 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7088,2.5102,-26.3987 screen=1995.52,836.45 ray=blocked collider=0x7d6bd1a450 fraction=0.10217
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=13 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8757,2.8744,-26.3294 screen=2071.62,871.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10681
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9036,2.6531,-26.3597 screen=2072.63,881.88 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9105,2.5080,-26.3975 screen=2072.53,888.71 ray=blocked collider=0x7d6bd1a450 fraction=0.10667
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2571,1.8434,-26.3484 screen=1765.79,919.16 ray=blocked collider=0x7d6c0ce160 fraction=0.10001
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6195,-26.3672 screen=1766.31,929.58 ray=blocked collider=0x7d6c0ce160 fraction=0.09997
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2847,1.4733,-26.3983 screen=1766.85,936.41 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6746,2.8678,-25.3534 screen=1980.61,868.05 ray=blocked collider=0x7d6bd1a450 fraction=0.10515
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6465,-25.3715 screen=1981.29,878.58 ray=blocked collider=0x7d6bd1a450 fraction=0.10513
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7053,2.5002,-25.4023 screen=1981.68,885.60 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8762,2.8721,-25.4295 screen=2083.64,868.20 ray=blocked collider=0x7d6bd1a450 fraction=0.10967
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9036,2.6531,-25.4597 screen=2084.64,878.64 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9105,2.5080,-25.4975 screen=2084.53,885.61 ray=blocked collider=0x7d6bd1a450 fraction=0.10952
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6742,2.8730,-26.3299 screen=1969.90,871.57 ray=blocked collider=0x7d6bd1a450 fraction=0.10230
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7038,2.6520,-26.3599 screen=1971.04,881.89 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7113,2.5068,-26.3975 screen=1971.05,888.72 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=14 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=11 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8731,2.8716,-26.3303 screen=2031.96,886.95 ray=blocked collider=0x7d6bd1a450 fraction=0.10680
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9040,2.6500,-26.3604 screen=2033.11,897.24 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9128,2.5048,-26.3975 screen=2033.11,904.03 ray=blocked collider=0x7d6bd1a450 fraction=0.10668
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2550,1.8386,-26.3519 screen=1728.36,934.08 ray=blocked collider=0x7d6c0ce160 fraction=0.10000
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6145,-26.3709 screen=1728.98,944.49 ray=blocked collider=0x7d6c0ce160 fraction=0.09996
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2841,1.4682,-26.4017 screen=1729.49,951.31 ray=blocked collider=0x7d6c0ce160 fraction=0.09989
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6733,2.8658,-25.3549 screen=1941.84,883.30 ray=blocked collider=0x7d6bd1a450 fraction=0.10514
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6440,-25.3734 screen=1942.57,893.80 ray=blocked collider=0x7d6bd1a450 fraction=0.10512
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7050,2.4976,-25.4039 screen=1942.96,900.80 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8736,2.8693,-25.4304 screen=2043.85,883.63 ray=blocked collider=0x7d6bd1a450 fraction=0.10966
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9040,2.6500,-25.4604 screen=2045.00,894.03 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9128,2.5048,-25.4975 screen=2044.99,900.97 ray=blocked collider=0x7d6bd1a450 fraction=0.10953
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6718,2.8704,-26.3307 screen=1931.19,886.81 ray=blocked collider=0x7d6bd1a450 fraction=0.10229
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7042,2.6492,-26.3606 screen=1932.45,897.09 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7134,2.5039,-26.3975 screen=1932.55,903.89 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=15 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=11 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8716,2.8690,-26.3318 screen=2051.11,873.41 ray=blocked collider=0x7d6bd1a450 fraction=0.10679
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9043,2.6479,-26.3609 screen=2052.35,883.70 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9142,2.5026,-26.3975 screen=2052.40,890.51 ray=blocked collider=0x7d6bd1a450 fraction=0.10668
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2537,1.8355,-26.3552 screen=1746.42,920.86 ray=blocked collider=0x7d6c0ce160 fraction=0.10000
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6115,-26.3732 screen=1747.10,931.26 ray=blocked collider=0x7d6c0ce160 fraction=0.09995
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2837,1.4651,-26.4038 screen=1747.59,938.10 ray=blocked collider=0x7d6c0ce160 fraction=0.09988
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6740,2.8667,-25.3546 screen=1960.71,869.64 ray=blocked collider=0x7d6bd1a450 fraction=0.10514
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6451,-25.3726 screen=1961.41,880.16 ray=blocked collider=0x7d6bd1a450 fraction=0.10512
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7052,2.4988,-25.4032 screen=1961.79,887.17 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8721,2.8667,-25.4319 screen=2063.06,870.08 ray=blocked collider=0x7d6bd1a450 fraction=0.10965
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9043,2.6479,-25.4609 screen=2064.30,880.48 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9142,2.5026,-25.4975 screen=2064.34,887.44 ray=blocked collider=0x7d6bd1a450 fraction=0.10953
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6704,2.8683,-26.3321 screen=1949.89,873.31 ray=blocked collider=0x7d6bd1a450 fraction=0.10228
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7044,2.6475,-26.3611 screen=1951.24,883.60 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7147,2.5022,-26.3975 screen=1951.38,890.42 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=16 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=10 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8702,2.8675,-26.3315 screen=2095.54,880.49 ray=blocked collider=0x7d6bd1a450 fraction=0.10679
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9041,2.6472,-26.3613 screen=2096.87,890.80 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9148,2.5019,-26.3975 screen=2096.97,897.66 ray=blocked collider=0x7d6bd1a450 fraction=0.10668
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2538,1.8355,-26.3543 screen=1788.48,928.50 ray=blocked collider=0x7d6c0ce160 fraction=0.10000
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6118,-26.3730 screen=1789.17,938.92 ray=blocked collider=0x7d6c0ce160 fraction=0.09996
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2837,1.4655,-26.4035 screen=1789.68,945.77 ray=blocked collider=0x7d6c0ce160 fraction=0.09988
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6757,2.8702,-25.3506 screen=2004.37,876.62 ray=blocked collider=0x7d6bd1a450 fraction=0.10516
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6491,-25.3695 screen=2005.01,887.16 ray=blocked collider=0x7d6bd1a450 fraction=0.10513
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7057,2.5029,-25.4005 screen=2005.43,894.20 ray=blocked collider=0x7d6bd1a450 fraction=0.10507
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8707,2.8652,-25.4316 screen=2107.62,877.13 ray=blocked collider=0x7d6bd1a450 fraction=0.10965
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9041,2.6472,-25.4613 screen=2108.95,887.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9148,2.5019,-25.4975 screen=2109.05,894.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10953
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6693,2.8678,-26.3316 screen=1993.29,880.53 ray=blocked collider=0x7d6bd1a450 fraction=0.10228
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7039,2.6476,-26.3613 screen=1994.69,890.83 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7146,2.5022,-26.3975 screen=1994.87,897.68 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=17 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=10 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8689,2.8686,-26.3274 screen=2085.21,953.12 ray=blocked collider=0x7d6bd1a450 fraction=0.10680
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9035,2.6485,-26.3612 screen=2086.61,963.41 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9139,2.5032,-26.3975 screen=2086.77,970.25 ray=blocked collider=0x7d6bd1a450 fraction=0.10668
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2547,1.8385,-26.3476 screen=1779.24,1000.88 ray=blocked collider=0x7d6c0ce160 fraction=0.10001
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6150,-26.3706 screen=1779.91,1011.29 ray=blocked collider=0x7d6c0ce160 fraction=0.09996
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2841,1.4687,-26.4014 screen=1780.46,1018.15 ray=blocked collider=0x7d6c0ce160 fraction=0.09989
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6767,2.8750,-25.3426 screen=1994.42,949.03 ray=blocked collider=0x7d6bd1a450 fraction=0.10518
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6539,-25.3659 screen=1995.04,959.57 ray=blocked collider=0x7d6bd1a450 fraction=0.10514
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7063,2.5078,-25.3972 screen=1995.55,966.59 ray=blocked collider=0x7d6bd1a450 fraction=0.10508
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8694,2.8663,-25.4276 screen=2097.21,949.76 ray=blocked collider=0x7d6bd1a450 fraction=0.10966
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9035,2.6485,-25.4612 screen=2098.62,960.17 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9139,2.5032,-25.4975 screen=2098.78,967.15 ray=blocked collider=0x7d6bd1a450 fraction=0.10953
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6690,2.8695,-26.3271 screen=1983.30,953.09 ray=blocked collider=0x7d6bd1a450 fraction=0.10229
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7034,2.6494,-26.3610 screen=1984.73,963.38 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7133,2.5041,-26.3975 screen=1984.93,970.22 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=18 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8688,2.8680,-26.3176 screen=2176.78,1099.57 ray=blocked collider=0x7d6bd1a450 fraction=0.10683
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9032,2.6509,-26.3606 screen=2178.37,1109.94 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9122,2.5057,-26.3975 screen=2178.66,1116.91 ray=blocked collider=0x7d6bd1a450 fraction=0.10668
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2557,1.8413,-26.3349 screen=1864.95,1148.87 ray=blocked collider=0x7d6c0ce160 fraction=0.10004
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6201,-26.3667 screen=1865.70,1159.37 ray=blocked collider=0x7d6c0ce160 fraction=0.09997
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2848,1.4739,-26.3979 screen=1866.40,1166.33 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6769,2.8774,-25.3303 screen=2083.53,1095.57 ray=blocked collider=0x7d6bd1a450 fraction=0.10522
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6910,2.6589,-25.3622 screen=2084.31,1106.19 ray=blocked collider=0x7d6bd1a450 fraction=0.10515
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7069,2.5129,-25.3939 screen=2085.03,1113.33 ray=blocked collider=0x7d6bd1a450 fraction=0.10509
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8693,2.8657,-25.4179 screen=2189.03,1096.11 ray=blocked collider=0x7d6bd1a450 fraction=0.10969
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.9032,2.6509,-25.4606 screen=2190.63,1106.59 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9122,2.5057,-25.4975 screen=2190.92,1113.71 ray=blocked collider=0x7d6bd1a450 fraction=0.10953
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6700,2.8696,-26.3169 screen=2072.26,1099.85 ray=blocked collider=0x7d6bd1a450 fraction=0.10232
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7032,2.6522,-26.3602 screen=2073.80,1110.22 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7113,2.5070,-26.3975 screen=2074.07,1117.17 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=19 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=11 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8711,2.8676,-26.3113 screen=2305.69,1169.27 ray=blocked collider=0x7d6bd1a450 fraction=0.10685
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9031,2.6540,-26.3597 screen=2307.38,1179.78 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9099,2.5088,-26.3975 screen=2307.73,1186.93 ray=blocked collider=0x7d6bd1a450 fraction=0.10667
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2573,1.8440,-26.3267 screen=1983.72,1220.86 ray=blocked collider=0x7d6c0ce160 fraction=0.10006
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2696,1.6252,-26.3629 screen=1984.56,1231.46 ray=blocked collider=0x7d6c0ce160 fraction=0.09998
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2854,1.4792,-26.3945 screen=1985.44,1238.56 ray=blocked collider=0x7d6c0ce160 fraction=0.09991
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6744,2.8704,-25.3294 screen=2208.19,1165.97 ray=blocked collider=0x7d6bd1a450 fraction=0.10522
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6910,2.6551,-25.3651 screen=2209.31,1176.71 ray=blocked collider=0x7d6bd1a450 fraction=0.10514
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7064,2.5090,-25.3964 screen=2210.19,1184.02 ray=blocked collider=0x7d6bd1a450 fraction=0.10508
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8746,2.8744,-25.4259 screen=2318.32,1165.27 ray=blocked collider=0x7d6bd1a450 fraction=0.10968
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8910,2.6593,-25.4619 screen=2319.45,1176.02 ray=blocked collider=0x7d6bd1a450 fraction=0.10960
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9070,2.5134,-25.4935 screen=2320.35,1183.35 ray=blocked collider=0x7d6bd1a450 fraction=0.10953
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6723,2.8693,-26.3107 screen=2196.86,1170.06 ray=blocked collider=0x7d6bd1a450 fraction=0.10235
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7031,2.6550,-26.3594 screen=2198.50,1180.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7092,2.5099,-26.3975 screen=2198.83,1187.67 ray=blocked collider=0x7d6bd1a450 fraction=0.10217
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=20 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=11 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8744,2.8706,-26.3111 screen=2330.82,1142.85 ray=blocked collider=0x7d6bd1a450 fraction=0.10686
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.9030,2.6567,-26.3588 screen=2332.34,1153.38 ray=blocked collider=0x7d6bd1a450 fraction=0.10678
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9079,2.5117,-26.3975 screen=2332.56,1160.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10667
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2567,1.8422,-26.3296 screen=2006.75,1194.97 ray=blocked collider=0x7d6c0ce160 fraction=0.10006
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2696,1.6233,-26.3643 screen=2007.62,1205.57 ray=blocked collider=0x7d6c0ce160 fraction=0.09998
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2852,1.4773,-26.3957 screen=2008.48,1212.66 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6726,2.8650,-25.3350 screen=2232.35,1140.08 ray=blocked collider=0x7d6bd1a450 fraction=0.10520
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6498,-25.3690 screen=2233.57,1150.81 ray=blocked collider=0x7d6bd1a450 fraction=0.10513
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7058,2.5036,-25.4000 screen=2234.41,1158.13 ray=blocked collider=0x7d6bd1a450 fraction=0.10507
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8731,2.8694,-25.4311 screen=2343.27,1139.24 ray=blocked collider=0x7d6bd1a450 fraction=0.10966
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8910,2.6545,-25.4655 screen=2344.48,1150.00 ray=blocked collider=0x7d6bd1a450 fraction=0.10958
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9064,2.5084,-25.4968 screen=2345.34,1157.34 ray=blocked collider=0x7d6bd1a450 fraction=0.10952
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6757,2.8725,-26.3105 screen=2221.24,1143.74 ray=blocked collider=0x7d6bd1a450 fraction=0.10235
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7030,2.6578,-26.3585 screen=2222.70,1154.25 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7071,2.5129,-26.3975 screen=2222.90,1161.37 ray=blocked collider=0x7d6bd1a450 fraction=0.10217
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=21 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=10 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8741,2.8745,-26.3289 screen=2313.13,1140.88 ray=blocked collider=0x7d6bd1a450 fraction=0.10681
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8910,2.6569,-26.3637 screen=2314.24,1151.51 ray=blocked collider=0x7d6bd1a450 fraction=0.10673
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9067,2.5109,-26.3952 screen=2315.08,1158.67 ray=blocked collider=0x7d6bd1a450 fraction=0.10667
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2547,1.8371,-26.3340 screen=1990.70,1193.06 ray=blocked collider=0x7d6c0ce160 fraction=0.10005
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6180,-26.3683 screen=1991.65,1203.65 ray=blocked collider=0x7d6c0ce160 fraction=0.09997
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2845,1.4718,-26.3993 screen=1992.47,1210.73 ray=blocked collider=0x7d6c0ce160 fraction=0.09989
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6708,2.8609,-25.3386 screen=2215.38,1138.39 ray=blocked collider=0x7d6bd1a450 fraction=0.10518
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6455,-25.3723 screen=2216.66,1149.10 ray=blocked collider=0x7d6bd1a450 fraction=0.10512
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7052,2.4992,-25.4029 screen=2217.46,1156.40 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8710,2.8647,-25.4352 screen=2325.64,1137.66 ray=blocked collider=0x7d6bd1a450 fraction=0.10964
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8911,2.6497,-25.4691 screen=2326.93,1148.39 ray=blocked collider=0x7d6bd1a450 fraction=0.10957
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9057,2.5035,-25.5001 screen=2327.75,1155.71 ray=blocked collider=0x7d6bd1a450 fraction=0.10950
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6743,2.8711,-26.3114 screen=2204.37,1141.88 ray=blocked collider=0x7d6bd1a450 fraction=0.10235
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7032,2.6562,-26.3589 screen=2205.89,1152.37 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7084,2.5112,-26.3975 screen=2206.13,1159.48 ray=blocked collider=0x7d6bd1a450 fraction=0.10217
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=22 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=11 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8719,2.8690,-26.3333 screen=2323.55,1137.10 ray=blocked collider=0x7d6bd1a450 fraction=0.10679
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8911,2.6517,-26.3676 screen=2324.78,1147.73 ray=blocked collider=0x7d6bd1a450 fraction=0.10672
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9060,2.5055,-26.3987 screen=2325.59,1154.90 ray=blocked collider=0x7d6bd1a450 fraction=0.10666
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2529,1.8327,-26.3376 screen=2000.31,1189.39 ray=blocked collider=0x7d6c0ce160 fraction=0.10004
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6137,-26.3715 screen=2001.35,1199.97 ray=blocked collider=0x7d6c0ce160 fraction=0.09996
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2840,1.4674,-26.4022 screen=2002.15,1207.06 ray=blocked collider=0x7d6c0ce160 fraction=0.09989
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6746,2.8682,-25.3121 screen=2226.12,1133.89 ray=blocked collider=0x7d6bd1a450 fraction=0.10527
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.7032,2.6560,-25.3590 screen=2227.66,1144.51 ray=blocked collider=0x7d6bd1a450 fraction=0.10519
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7085,2.5110,-25.3975 screen=2227.92,1151.80 ray=blocked collider=0x7d6bd1a450 fraction=0.10508
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8693,2.8602,-25.4388 screen=2336.13,1133.83 ray=blocked collider=0x7d6bd1a450 fraction=0.10962
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8911,2.6454,-25.4723 screen=2337.52,1144.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10956
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9052,2.4991,-25.5030 screen=2338.32,1151.89 ray=blocked collider=0x7d6bd1a450 fraction=0.10949
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6718,2.8673,-26.3128 screen=2214.45,1138.05 ray=blocked collider=0x7d6bd1a450 fraction=0.10234
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7036,2.6529,-26.3597 screen=2216.13,1148.53 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7107,2.5077,-26.3975 screen=2216.48,1155.65 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=23 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8696,2.8642,-26.3364 screen=2297.80,1155.08 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8911,2.6469,-26.3713 screen=2299.14,1165.68 ray=blocked collider=0x7d6bd1a450 fraction=0.10671
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9054,2.5006,-26.4020 screen=2299.93,1172.84 ray=blocked collider=0x7d6bd1a450 fraction=0.10665
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2517,1.8301,-26.3389 screen=1976.65,1206.89 ray=blocked collider=0x7d6c0ce160 fraction=0.10003
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6112,-26.3734 screen=1977.75,1217.47 ray=blocked collider=0x7d6c0ce160 fraction=0.09995
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2836,1.4649,-26.4039 screen=1978.53,1224.56 ray=blocked collider=0x7d6c0ce160 fraction=0.09988
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6719,2.8648,-25.3127 screen=2201.10,1151.70 ray=blocked collider=0x7d6bd1a450 fraction=0.10526
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.7036,2.6527,-25.3598 screen=2202.80,1162.30 ray=blocked collider=0x7d6bd1a450 fraction=0.10519
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7109,2.5075,-25.3975 screen=2203.17,1169.57 ray=blocked collider=0x7d6bd1a450 fraction=0.10509
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8683,2.8588,-25.4392 screen=2310.37,1151.65 ray=blocked collider=0x7d6bd1a450 fraction=0.10962
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8911,2.6440,-25.4735 screen=2311.80,1162.35 ray=blocked collider=0x7d6bd1a450 fraction=0.10956
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9050,2.4976,-25.5040 screen=2312.59,1169.67 ray=blocked collider=0x7d6bd1a450 fraction=0.10949
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6693,2.8641,-26.3133 screen=2189.54,1155.83 ray=blocked collider=0x7d6bd1a450 fraction=0.10233
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.7041,2.6498,-26.3605 screen=2191.35,1166.28 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7129,2.5046,-26.3975 screen=2191.80,1173.38 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=24 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=11 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8688,2.8616,-26.3406 screen=2311.40,1117.45 ray=blocked collider=0x7d6bd1a450 fraction=0.10676
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8911,2.6441,-26.3734 screen=2312.74,1128.04 ray=blocked collider=0x7d6bd1a450 fraction=0.10671
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9050,2.4977,-26.4039 screen=2313.47,1135.19 ray=blocked collider=0x7d6bd1a450 fraction=0.10664
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2524,1.8317,-26.3399 screen=1989.45,1169.10 ray=blocked collider=0x7d6c0ce160 fraction=0.10003
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6123,-26.3726 screen=1990.49,1179.66 ray=blocked collider=0x7d6c0ce160 fraction=0.09996
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2838,1.4660,-26.4032 screen=1991.25,1186.73 ray=blocked collider=0x7d6c0ce160 fraction=0.09989
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6752,2.8715,-25.3319 screen=2214.43,1113.74 ray=blocked collider=0x7d6bd1a450 fraction=0.10521
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6910,2.6554,-25.3648 screen=2215.45,1124.46 ray=blocked collider=0x7d6bd1a450 fraction=0.10515
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7065,2.5093,-25.3962 screen=2216.27,1131.74 ray=blocked collider=0x7d6bd1a450 fraction=0.10508
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8698,2.8614,-25.4394 screen=2324.18,1113.75 ray=blocked collider=0x7d6bd1a450 fraction=0.10962
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8911,2.6461,-25.4718 screen=2325.50,1124.45 ray=blocked collider=0x7d6bd1a450 fraction=0.10956
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9053,2.4998,-25.5025 screen=2326.26,1131.77 ray=blocked collider=0x7d6bd1a450 fraction=0.10950
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6766,2.8776,-26.3287 screen=2203.04,1117.54 ray=blocked collider=0x7d6bd1a450 fraction=0.10230
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.6910,2.6589,-26.3623 screen=2203.97,1128.13 ray=blocked collider=0x7d6bd1a450 fraction=0.10224
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7069,2.5129,-26.3939 screen=2204.79,1135.24 ray=blocked collider=0x7d6bd1a450 fraction=0.10218
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=25 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=12 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8697,2.8630,-26.3418 screen=2308.07,1082.86 ray=blocked collider=0x7d6bd1a450 fraction=0.10676
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8911,2.6449,-26.3728 screen=2309.31,1093.44 ray=blocked collider=0x7d6bd1a450 fraction=0.10671
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9051,2.4985,-26.4033 screen=2310.00,1100.57 ray=blocked collider=0x7d6bd1a450 fraction=0.10664
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2543,1.8363,-26.3386 screen=1986.59,1134.16 ray=blocked collider=0x7d6c0ce160 fraction=0.10004
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2697,1.6163,-26.3696 screen=1987.50,1144.70 ray=blocked collider=0x7d6c0ce160 fraction=0.09996
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2843,1.4701,-26.4005 screen=1988.26,1151.74 ray=blocked collider=0x7d6c0ce160 fraction=0.09989
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6734,2.8666,-25.3380 screen=2211.14,1079.48 ray=blocked collider=0x7d6bd1a450 fraction=0.10519
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6501,-25.3688 screen=2212.22,1090.18 ray=blocked collider=0x7d6bd1a450 fraction=0.10513
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7058,2.5039,-25.3998 screen=2212.96,1097.44 ray=blocked collider=0x7d6bd1a450 fraction=0.10507
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8723,2.8667,-25.4375 screen=2320.96,1078.96 ray=blocked collider=0x7d6bd1a450 fraction=0.10963
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8911,2.6506,-25.4684 screen=2322.10,1089.67 ray=blocked collider=0x7d6bd1a450 fraction=0.10957
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9059,2.5045,-25.4994 screen=2322.83,1096.95 ray=blocked collider=0x7d6bd1a450 fraction=0.10951
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6750,2.8731,-26.3345 screen=2199.77,1083.24 ray=blocked collider=0x7d6bd1a450 fraction=0.10228
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.6910,2.6539,-26.3659 screen=2200.74,1093.81 ray=blocked collider=0x7d6bd1a450 fraction=0.10223
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7063,2.5078,-26.3972 screen=2201.49,1100.90 ray=blocked collider=0x7d6bd1a450 fraction=0.10217
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=26 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=10 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8713,2.8664,-26.3394 screen=2320.63,1075.17 ray=blocked collider=0x7d6bd1a450 fraction=0.10677
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8911,2.6483,-26.3702 screen=2321.80,1085.77 ray=blocked collider=0x7d6bd1a450 fraction=0.10671
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9056,2.5021,-26.4010 screen=2322.50,1092.91 ray=blocked collider=0x7d6bd1a450 fraction=0.10665
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2565,1.8415,-26.3347 screen=1998.12,1126.57 ray=blocked collider=0x7d6c0ce160 fraction=0.10004
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2696,1.6215,-26.3656 screen=1998.93,1137.13 ray=blocked collider=0x7d6c0ce160 fraction=0.09997
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2849,1.4755,-26.3969 screen=1999.72,1144.16 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6717,2.8619,-25.3419 screen=2223.11,1072.25 ray=blocked collider=0x7d6bd1a450 fraction=0.10517
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6457,-25.3721 screen=2224.27,1082.95 ray=blocked collider=0x7d6bd1a450 fraction=0.10512
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7052,2.4994,-25.4028 screen=2224.99,1090.23 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8745,2.8715,-25.4339 screen=2333.62,1071.18 ray=blocked collider=0x7d6bd1a450 fraction=0.10965
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8910,2.6555,-25.4648 screen=2334.65,1081.91 ray=blocked collider=0x7d6bd1a450 fraction=0.10959
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9065,2.5095,-25.4961 screen=2335.41,1089.20 ray=blocked collider=0x7d6bd1a450 fraction=0.10952
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6729,2.8676,-26.3391 screen=2211.67,1076.06 ray=blocked collider=0x7d6bd1a450 fraction=0.10227
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.6911,2.6487,-26.3698 screen=2212.75,1086.63 ray=blocked collider=0x7d6bd1a450 fraction=0.10222
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7056,2.5025,-26.4007 screen=2213.48,1093.73 ray=blocked collider=0x7d6bd1a450 fraction=0.10216
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=27 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=11 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8748,2.8705,-26.3392 screen=2425.10,995.80 ray=blocked collider=0x7d6bd1a450 fraction=0.10678
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8911,2.6535,-26.3663 screen=2426.08,1006.50 ray=blocked collider=0x7d6bd1a450 fraction=0.10673
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9062,2.5074,-26.3975 screen=2426.76,1013.74 ray=blocked collider=0x7d6bd1a450 fraction=0.10666
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2588,1.8456,-26.3353 screen=2092.75,1048.85 ray=blocked collider=0x7d6c0ce160 fraction=0.10004
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2696,1.6260,-26.3623 screen=2093.44,1059.45 ray=blocked collider=0x7d6c0ce160 fraction=0.09998
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2855,1.4801,-26.3939 screen=2094.24,1066.52 ray=blocked collider=0x7d6c0ce160 fraction=0.09991
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6718,2.8591,-25.3471 screen=2323.99,993.59 ray=blocked collider=0x7d6bd1a450 fraction=0.10516
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6439,-25.3735 screen=2325.13,1004.36 ray=blocked collider=0x7d6bd1a450 fraction=0.10512
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7050,2.4976,-25.4040 screen=2325.80,1011.73 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8769,2.8733,-25.4356 screen=2438.56,991.81 ray=blocked collider=0x7d6bd1a450 fraction=0.10965
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8910,2.6585,-25.4625 screen=2439.43,1002.64 ray=blocked collider=0x7d6bd1a450 fraction=0.10959
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9069,2.5126,-25.4941 screen=2440.16,1010.04 ray=blocked collider=0x7d6bd1a450 fraction=0.10953
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6722,2.8627,-26.3461 screen=2312.09,997.60 ray=blocked collider=0x7d6bd1a450 fraction=0.10225
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.6911,2.6449,-26.3727 screen=2313.20,1008.23 ray=blocked collider=0x7d6bd1a450 fraction=0.10221
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7051,2.4986,-26.4033 screen=2313.86,1015.43 ray=blocked collider=0x7d6bd1a450 fraction=0.10215
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+sample=28 world=0x7cc12c7000 game=0x7adebbba80 physics=0x7e9b793d60 actors=9 model=1 colliders=918 triangles=1596 ms=9 reads=6596 bytes=998455 error=
+eye=5.2930,-0.6339,16.6020
+actor=0x7a24dfa000 part=head world=-6.8789,2.8762,-26.3422 screen=2427.69,873.01 ray=blocked collider=0x7d6bd1a450 fraction=0.10678
+actor=0x7a24dfa000 selected=head exposed=none fallback=0
+actor=0x7a24dfa000 part=chest world=-6.8910,2.6585,-26.3625 screen=2428.25,883.72 ray=blocked collider=0x7d6bd1a450 fraction=0.10674
+actor=0x7a24dfa000 selected=chest exposed=none fallback=0
+actor=0x7a24dfa000 part=abdomen world=-6.9069,2.5125,-26.3941 screen=2428.76,890.96 ray=blocked collider=0x7d6bd1a450 fraction=0.10667
+actor=0x7a24dfa000 selected=abdomen exposed=none fallback=0
+actor=0x7a24f08000 part=head world=-0.2582,1.8426,-26.3450 screen=2093.78,926.51 ray=blocked collider=0x7d6c0ce160 fraction=0.10002
+actor=0x7a24f08000 selected=head exposed=none fallback=0
+actor=0x7a24f08000 part=chest world=-0.2696,1.6223,-26.3650 screen=2094.35,937.09 ray=blocked collider=0x7d6c0ce160 fraction=0.09997
+actor=0x7a24f08000 selected=chest exposed=none fallback=0
+actor=0x7a24f08000 part=abdomen world=-0.2850,1.4763,-26.3964 screen=2095.01,944.14 ray=blocked collider=0x7d6c0ce160 fraction=0.09990
+actor=0x7a24f08000 selected=abdomen exposed=none fallback=0
+actor=0x7a22c72000 part=head world=-4.6741,2.8614,-25.3526 screen=2326.39,870.98 ray=blocked collider=0x7d6bd1a450 fraction=0.10515
+actor=0x7a22c72000 selected=head exposed=none fallback=0
+actor=0x7a22c72000 part=chest world=-4.6911,2.6455,-25.3723 screen=2327.23,881.77 ray=blocked collider=0x7d6bd1a450 fraction=0.10512
+actor=0x7a22c72000 selected=chest exposed=none fallback=0
+actor=0x7a22c72000 part=abdomen world=-4.7052,2.4992,-25.4029 screen=2327.73,889.14 ray=blocked collider=0x7d6bd1a450 fraction=0.10506
+actor=0x7a22c72000 selected=abdomen exposed=none fallback=0
+actor=0x7a1cdd1000 part=head world=-6.8768,2.8688,-25.4462 screen=2440.95,869.55 ray=blocked collider=0x7d6bd1a450 fraction=0.10961
+actor=0x7a1cdd1000 selected=head exposed=none fallback=0
+actor=0x7a1cdd1000 part=chest world=-6.8911,2.6535,-25.4662 screen=2441.63,880.38 ray=blocked collider=0x7d6bd1a450 fraction=0.10958
+actor=0x7a1cdd1000 selected=chest exposed=none fallback=0
+actor=0x7a1cdd1000 part=abdomen world=-6.9062,2.5074,-25.4975 screen=2442.12,887.79 ray=blocked collider=0x7d6bd1a450 fraction=0.10951
+actor=0x7a1cdd1000 selected=abdomen exposed=none fallback=0
+actor=0x7a1c47c000 part=head world=-4.6734,2.8625,-26.3536 screen=2314.31,875.12 ray=blocked collider=0x7d6bd1a450 fraction=0.10223
+actor=0x7a1c47c000 selected=head exposed=none fallback=0
+actor=0x7a1c47c000 part=chest world=-4.6911,2.6441,-26.3734 screen=2315.17,885.77 ray=blocked collider=0x7d6bd1a450 fraction=0.10221
+actor=0x7a1c47c000 selected=chest exposed=none fallback=0
+actor=0x7a1c47c000 part=abdomen world=-4.7050,2.4977,-26.4039 screen=2315.66,892.97 ray=blocked collider=0x7d6bd1a450 fraction=0.10215
+actor=0x7a1c47c000 selected=abdomen exposed=none fallback=0
+summary samples=28 valid=28 models=28

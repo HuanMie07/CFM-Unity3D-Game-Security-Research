@@ -1,0 +1,36 @@
++ /Users/lxk/Library/Android/sdk/platform-tools/adb devices
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'pidof com.tencent.tmgp.cf'
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'mkdir -p /data/local/tmp/cfm_native_overlay'
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J push /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/bin/cfm_overlay /data/local/tmp/cfm_native_overlay/.cfm_overlay.866593ddf9ae35e9.pending
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'su -c '"'"'sha256sum /data/local/tmp/cfm_native_overlay/.cfm_overlay.866593ddf9ae35e9.pending'"'"''
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'su -c '"'"'chmod 755 /data/local/tmp/cfm_native_overlay/.cfm_overlay.866593ddf9ae35e9.pending'"'"''
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J push /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/bin/driver_probe /data/local/tmp/cfm_native_overlay/.driver_probe.cdee8c5a7cb1a2b5.pending
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'su -c '"'"'sha256sum /data/local/tmp/cfm_native_overlay/.driver_probe.cdee8c5a7cb1a2b5.pending'"'"''
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'su -c '"'"'chmod 755 /data/local/tmp/cfm_native_overlay/.driver_probe.cdee8c5a7cb1a2b5.pending'"'"''
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'pidof com.tencent.tmgp.cf'
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'su -c '"'"'pidof cfm_overlay'"'"''
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'pidof com.tencent.tmgp.cf'
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'su -c '"'"'mv -f /data/local/tmp/cfm_native_overlay/.cfm_overlay.866593ddf9ae35e9.pending /data/local/tmp/cfm_native_overlay/cfm_overlay'"'"''
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell -n 'su -c '"'"'mv -f /data/local/tmp/cfm_native_overlay/.driver_probe.cdee8c5a7cb1a2b5.pending /data/local/tmp/cfm_native_overlay/driver_probe'"'"''
++ /Users/lxk/Library/Android/sdk/platform-tools/adb -s HA2AG76J shell 'su -c '"'"'/data/local/tmp/cfm_native_overlay/cfm_overlay --live --pid 6929 --fps 120 --no-top-lines --no-names --menu'"'"''
+[1;38;5;141m
+  ██╗     ██╗   ██╗ ██████╗ ██╗   ██╗███████╗
+  ██║     ██║   ██║██╔═══██╗╚██╗ ██╔╝██╔════╝
+  ██║     ██║   ██║██║   ██║ ╚████╔╝ █████╗  
+  ██║     ██║   ██║██║   ██║  ╚██╔╝  ██╔══╝  
+  ███████╗╚██████╔╝╚██████╔╝   ██║   ███████╗
+  ╚══════╝ ╚═════╝  ╚═════╝    ╚═╝   ╚══════╝
+                 L U O Y E - C F M
+[0m
+──────── 公告 ────────
+
+──────────────────────
+请输入单码卡密：[验证成功] 到期时间：2026-10-15 05:05:45
+
+  1  有后台（保留终端日志）
+  2  无后台（脱离终端运行）
+请选择 [1/2]：[启动成功] HUANMIE-CFM PID=11424
+[日志] /data/adb/HuanMie-CFM/runtime.log
+[启动器退出] 绘制进程继续运行
+/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/bin/cfm_overlay: 1 file pushed, 0 skipped. 139.1 MB/s (21712768 bytes in 0.149s)
+/Users/lxk/Documents/Codex/2026-10-12/new-chat-5/outputs/CFM_NativeOverlay/bin/driver_probe: 1 file pushed, 0 skipped. 441.5 MB/s (647456 bytes in 0.001s)

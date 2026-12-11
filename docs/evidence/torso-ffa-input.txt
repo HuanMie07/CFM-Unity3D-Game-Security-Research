@@ -1,0 +1,59 @@
+  FocusedApplications:
+    displayId=0, name='ActivityRecord{195818520 u0 com.tencent.tmgp.cf/.AFMainActivity t8, isEmbedded=false}', dispatchingTimeout=5000ms
+  FocusedWindows:
+    displayId=0, name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity'
+  FocusRequests:
+
+  FocusedWindows:
+    displayId=0, name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity'
+  FocusRequests:
+    displayId=0, name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity' result='OK'
+  Pointer Capture Requested: false
+
+  FocusRequests:
+    displayId=0, name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity' result='OK'
+  Pointer Capture Requested: false
+  Current Window with Pointer Capture: None
+  TouchStatesByDisplay:
+
+    0 :     Windows:
+        0 : name='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity', targetFlags=FOREGROUND | SPLIT | WINDOW_IS_PARTIALLY_OBSCURED, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER), Pointer(id=1, FINGER)], downTimeInTarget=321811920000, hoveringPointers=[], pilferingPointerIds=<none>]
+        1 : name='[Gesture Monitor] GameHelperMonitorInput', targetFlags=SPLIT, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER), Pointer(id=1, FINGER)], downTimeInTarget=321811920000, hoveringPointers=[], pilferingPointerIds=<none>]
+        2 : name='[Gesture Monitor] swipe-up', targetFlags=SPLIT, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER), Pointer(id=1, FINGER)], downTimeInTarget=321811920000, hoveringPointers=[], pilferingPointerIds=<none>]
+        3 : name='[Gesture Monitor] edge-swipe', targetFlags=SPLIT, forwardingWindowToken=0x0, mDeviceStates=6:[touchingPointers=[Pointer(id=0, FINGER), Pointer(id=1, FINGER)], downTimeInTarget=321811920000, hoveringPointers=[], pilferingPointerIds=<none>]
+
+          0.0000  0.0000  1.0000
+      1: name=[BBQ] CFM Native Overlay#304#305, id=305, displayId=0, inputConfig=NO_INPUT_CHANNEL | TRUSTED_OVERLAY, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=8914, ownerUid=0, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+
+          0.0000  0.0000  1.0000
+      11: name=252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity, id=306, displayId=0, inputConfig=0x0, alpha=1, frame=[0,0][1904,3040], globalScale=1, applicationInfo.name=ActivityRecord{195818520 u0 com.tencent.tmgp.cf/.AFMainActivity t8, isEmbedded=false}, applicationInfo.token=0xb400007cdb80aed0, touchableRegion=[0,0][1904,3040], ownerPid=6929, ownerUid=10280, dispatchingTimeout=5000ms, token=0xb400007dfb832390, touchOcclusionMode=BLOCK_UNTRUSTED, canOccludePresentation
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+
+          0.0000  0.0000  1.0000
+      12: name=4972c68 SurfaceView[com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity](BLAST)#311, id=311, displayId=0, inputConfig=NO_INPUT_CHANNEL, alpha=1, frame=[1103,0][1904,1280], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=6929, ownerUid=10280, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED, canOccludePresentation
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+
+          0.0000  0.0000  1.0000
+      13: name=Background for 4972c68 SurfaceView[com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity]#312, id=312, displayId=0, inputConfig=NO_INPUT_CHANNEL, alpha=1, frame=[1904,0][1904,0], globalScale=1, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=<empty>, ownerPid=6929, ownerUid=10280, dispatchingTimeout=5000ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED, canOccludePresentation
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+
+          0.0000  0.0000  1.0000
+      14: name=f266e71 ActivityRecordInputSink com.tencent.tmgp.cf/.AFMainActivity, id=188, displayId=0, inputConfig=NO_INPUT_CHANNEL | NOT_FOCUSABLE, alpha=1, frame=[1904,0][1904,0], globalScale=0, applicationInfo.name=, applicationInfo.token=<null>, touchableRegion=[-17136,-30400][20944,30400], ownerPid=2828, ownerUid=1000, dispatchingTimeout=0ms, token=0x0, touchOcclusionMode=BLOCK_UNTRUSTED
+      transform (ROT_270) (ROTATE TRANSLATE)
+          0.0000  1.0000  0.0000
+          -1.0000  0.0000  1904.0000
+
+      InputState: mMotionMementos: {deviceId=6, hovering=0, downTime=321811920000}, 
+    768: channelName='252da06 com.tencent.tmgp.cf/com.tencent.tmgp.cf.AFMainActivity', status=NORMAL, monitor=false, responsive=true
+      WaitQueue: length=2
+          MotionEvent, seq=112920, targetFlags=FOREGROUND | SPLIT | WINDOW_IS_PARTIALLY_OBSCURED, age=9ms, wait=9ms
+          MotionEvent, seq=112925, targetFlags=FOREGROUND | SPLIT | WINDOW_IS_PARTIALLY_OBSCURED, age=4ms, wait=4ms

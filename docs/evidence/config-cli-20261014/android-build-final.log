@@ -1,0 +1,11 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android
+ninja: no work to do.
+
+Built native ARM64 executables:
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/cfm_overlay
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/driver_probe
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/reader_benchmark
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/cover_probe
+  /Users/lxk/Documents/Codex/2026-10-12/new-chat-5/work/build/android/auth_probe
