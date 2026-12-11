@@ -1,8 +1,8 @@
-# Unity3D Game Cheating Mechanisms Research
+# Unity3D Game Cheating Mechanisms Research — CrossFire Mobile (CFM)
 
 ## 免责声明 / Disclaimer
 
-本仓库仅用于**游戏安全研究与教育目的**，聚焦于理解 Unity 3D 游戏中的作弊机制，并促进反作弊与防御设计研究。
+本仓库针对腾讯《穿越火线：枪战王者》（CrossFire Mobile，简称 CFM）手游开展 Unity 3D 游戏安全研究，仅用于理解作弊机制并促进反作弊与防御设计。
 
 **仅限安全研究使用，严禁任何非法用途。**
 
@@ -13,7 +13,7 @@
 - 使用者须自行遵守所在司法辖区的法律法规及游戏/软件服务条款。
 - 使用者对其一切行为及其后果承担全部责任。
 
-This repository is intended **strictly for game security research and educational purposes**, focusing on understanding game cheating mechanisms and improving anti-cheat and defensive designs in Unity 3D.
+This repository focuses on security research of the Unity 3D mobile game **CrossFire Mobile (CFM)**. It is intended strictly for game security research and educational purposes, focusing on understanding game cheating mechanisms and improving anti-cheat and defensive designs.
 
 **For security research only. Illegal use is strictly prohibited.**
 
@@ -44,6 +44,7 @@ The author shall not be liable for any direct, indirect, incidental, special, or
 
 本项目聚焦于：
 
+- 穿越火线手游（CrossFire Mobile，CFM）的作弊机制与安全研究
 - Unity 3D 游戏作弊机制的高层分析
 - 反作弊与防御设计讨论
 - 游戏安全研究笔记
@@ -51,6 +52,7 @@ The author shall not be liable for any direct, indirect, incidental, special, or
 
 This project focuses on:
 
+- Cheating mechanisms and security research of CrossFire Mobile (CFM)
 - High-level analysis of game cheating mechanisms in Unity 3D
 - Anti-cheat and defensive design discussion
 - Game security research notes
